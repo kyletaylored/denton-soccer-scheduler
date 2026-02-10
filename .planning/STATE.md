@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-09)
 ## Current Position
 
 Phase: 4 of 7 (Drag-and-Drop Interactions)
-Plan: 1 of 4 in current phase
+Plan: 2 of 4 in current phase
 Status: ✓ Complete
-Last activity: 2026-02-10 — Completed Phase 4 plan 04-01 (Undo/Redo Foundation)
+Last activity: 2026-02-10 — Completed Phase 4 plan 04-02 (Drag-and-Drop Scheduling)
 
-Progress: [████████░░] ~73%
+Progress: [████████░░] ~75%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 11
+- Total plans completed: 12
 - Average duration: 2.6 min
-- Total execution time: 0.51 hours
+- Total execution time: 0.56 hours
 
 **By Phase:**
 
@@ -30,11 +30,11 @@ Progress: [████████░░] ~73%
 | 01-backend-foundation | 4 | 18 min | 4.5 min |
 | 02-state-data-flow | 3 | 5 min | 1.7 min |
 | 03-calendar-visualization | 3 | 6 min | 2.0 min |
-| 04-drag-drop-scheduling | 1 | 2.4 min | 2.4 min |
+| 04-drag-drop-scheduling | 2 | 5.7 min | 2.9 min |
 
 **Recent Trend:**
-- Last 5 plans: 03-01 (2 min), 03-02 (2 min), 03-03 (2 min), 04-01 (2.4 min)
-- Trend: Excellent velocity, consistent sub-3 minute average
+- Last 5 plans: 03-02 (2 min), 03-03 (2 min), 04-01 (2.4 min), 04-02 (3.3 min)
+- Trend: Excellent velocity, consistent sub-4 minute average
 
 *Updated after each plan completion*
 
@@ -77,6 +77,9 @@ Recent decisions affecting current work:
 - **04-01:** Built custom useHistoryReducer hook instead of react-use-history-reducer (React 19 compatibility)
 - **04-01:** Use checkpoint-based history with historyCheckpoint: true flag (prevents save/load from cluttering undo history)
 - **04-01:** Support both Ctrl+Y and Cmd+Shift+Z for redo (cross-platform keyboard shortcuts)
+- **04-02:** Add day selector tabs instead of showing entire week on single grid (provides precise drop targeting)
+- **04-02:** Use 8px distance activation constraint for PointerSensor (prevents accidental drags when clicking)
+- **04-02:** Use pointerWithin + rectIntersection collision detection (precise targeting with fallback)
 
 ### Pending Todos
 
@@ -89,8 +92,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-10
-Stopped at: Completed 04-01-PLAN.md (Undo/Redo Foundation)
-Resume file: .planning/phases/04-drag-drop-scheduling/04-01-SUMMARY.md
+Stopped at: Completed 04-02-PLAN.md (Drag-and-Drop Scheduling)
+Resume file: .planning/phases/04-drag-drop-scheduling/04-02-SUMMARY.md
 
 ## Phase 01 Status
 
@@ -132,10 +135,10 @@ Completed:
 
 Completed:
 - ✓ Undo/redo foundation with history tracking and keyboard shortcuts (04-01)
+- ✓ Drag-and-drop scheduling with three interaction patterns (04-02)
 
 In Progress:
-- [ ] Drag requests from sidebar to calendar
-- [ ] Drag events within calendar to reschedule
 - [ ] Visual feedback and collision detection
+- [ ] Conflict warnings and overlap prevention
 
-**Current status:** Undo/redo infrastructure complete with custom history reducer (React 19 compatible), 20-operation history limit, keyboard shortcuts (Ctrl+Z/Ctrl+Y), and checkpoint-based action filtering. Ready for drag-drop integration.
+**Current status:** Core drag-drop functionality complete. Admin can drag requests from sidebar to calendar (assign), drag events within calendar (reschedule), and drag events to sidebar (unassign). Day tabs allow precise single-day scheduling. All operations integrate with undo/redo and auto-save. Next: visual feedback during drag and collision detection.
