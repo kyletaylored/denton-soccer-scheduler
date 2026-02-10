@@ -8,6 +8,7 @@ import { RequestSidebar } from './components/RequestSidebar.jsx';
 import { SaveStatusBar } from './components/SaveStatusBar.jsx';
 import { CalendarGrid } from './components/Calendar/CalendarGrid.jsx';
 import { CalendarHeader } from './components/Calendar/CalendarHeader.jsx';
+import { EventDetailsModal } from './components/EventDetailsModal.jsx';
 import './styles/colors.css';
 import './App.css';
 
@@ -38,11 +39,23 @@ function App() {
     goToToday,
   } = useWeekNavigation();
 
-  // Event click handler (modal will be added in Plan 03-03)
+  // Event click handler and modal state
   const [selectedEvent, setSelectedEvent] = useState(null);
   const handleEventClick = (event) => {
     setSelectedEvent(event);
-    // Modal rendering will be added in Plan 03-03
+  };
+
+  // Modal action handlers
+  const handleEventUpdate = (eventId, updates) => {
+    actions.updateEvent(eventId, updates);
+  };
+
+  const handleEventDelete = (eventId) => {
+    actions.deleteEvent(eventId);
+  };
+
+  const handleCloseModal = () => {
+    setSelectedEvent(null);
   };
 
   // Fetch data when authenticated
@@ -170,6 +183,16 @@ function App() {
           </div>
         </div>
         </>
+      )}
+
+      {selectedEvent && (
+        <EventDetailsModal
+          event={selectedEvent}
+          fields={state.fields}
+          onUpdate={handleEventUpdate}
+          onDelete={handleEventDelete}
+          onClose={handleCloseModal}
+        />
       )}
     </div>
   );
