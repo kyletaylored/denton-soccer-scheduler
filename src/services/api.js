@@ -1,0 +1,271 @@
+/**
+ * API Service Module for Apps Script Web App Integration
+ *
+ * Provides functions for authenticating admin users and fetching/saving
+ * schedule data from Google Apps Script backend.
+ *
+ * All functions handle CORS, error responses, and data validation.
+ */
+
+import { hashPassword } from '../utils/crypto.js';
+
+// Get API URL from environment variables
+const API_URL = import.meta.env.VITE_API_URL;
+
+// Validate API URL is configured
+if (!API_URL) {
+  throw new Error(
+    'VITE_API_URL is not configured. Please add it to your .env.local file.\n' +
+    'Example: VITE_API_URL=https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec'
+  );
+}
+
+/**
+ * Make a GET request to the Apps Script API.
+ *
+ * @param {string} action - The action parameter (e.g., 'getSchedule', 'getFields')
+ * @returns {Promise<any>} Parsed JSON response
+ * @throws {Error} If request fails or response is invalid
+ */
+async function apiGet(action) {
+  try {
+    const url = `${API_URL}?action=${encodeURIComponent(action)}`;
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Accept': 'text/plain', // Apps Script returns text/plain to avoid CORS preflight
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+    }
+
+    const text = await response.text();
+    const data = JSON.parse(text);
+
+    return data;
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      throw new Error(`Invalid JSON response from API: ${error.message}`);
+    }
+    throw new Error(`API GET request failed: ${error.message}`);
+  }
+}
+
+/**
+ * Make a POST request to the Apps Script API.
+ *
+ * @param {object} payload - The request payload
+ * @returns {Promise<any>} Parsed JSON response
+ * @throws {Error} If request fails or response is invalid
+ */
+async function apiPost(payload) {
+  try {
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'text/plain', // Apps Script returns text/plain to avoid CORS preflight
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+    }
+
+    const text = await response.text();
+    const data = JSON.parse(text);
+
+    return data;
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      throw new Error(`Invalid JSON response from API: ${error.message}`);
+    }
+    throw new Error(`API POST request failed: ${error.message}`);
+  }
+}
+
+/**
+ * Authenticate admin user with password.
+ *
+ * Hashes password client-side before sending to server.
+ * On success, stores auth token in localStorage.
+ *
+ * @param {string} password - Plain text password
+ * @returns {Promise<{authenticated: boolean, message?: string}>}
+ *
+ * @example
+ * const result = await authenticateAdmin('myPassword123');
+ * if (result.authenticated) {
+ *   console.log('Login successful');
+ * }
+ */
+export async function authenticateAdmin(password) {
+  try {
+    // Hash password client-side
+    const passwordHash = await hashPassword(password);
+
+    // Send hash to server
+    const result = await apiPost({
+      action: 'authenticate',
+      passwordHash,
+    });
+
+    // Store auth token on success
+    if (result.authenticated) {
+      localStorage.setItem('schedulerAuthToken', 'true');
+      localStorage.setItem('schedulerPasswordHash', passwordHash);
+    }
+
+    return result;
+  } catch (error) {
+    return {
+      authenticated: false,
+      message: `Authentication failed: ${error.message}`,
+    };
+  }
+}
+
+/**
+ * Fetch all schedule assignments from Google Sheets.
+ *
+ * @returns {Promise<Array<object>>} Array of schedule assignments
+ *
+ * Schedule assignment structure:
+ * {
+ *   id: string,
+ *   requestId: string,
+ *   teamName: string,
+ *   division: string,
+ *   fieldId: string,
+ *   fieldName: string,
+ *   date: string,
+ *   startTime: string,
+ *   endTime: string,
+ *   duration: number,
+ *   notes: string,
+ *   assignedAt: string
+ * }
+ */
+export async function fetchSchedule() {
+  try {
+    const data = await apiGet('getSchedule');
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.error('Failed to fetch schedule:', error);
+    return { error: error.message };
+  }
+}
+
+/**
+ * Fetch all field resources from Google Sheets.
+ *
+ * @returns {Promise<Array<object>>} Array of field resources
+ *
+ * Field structure:
+ * {
+ *   fieldId: string,
+ *   fieldName: string,
+ *   capacity: number,
+ *   allowedDivisions: string
+ * }
+ */
+export async function fetchFields() {
+  try {
+    const data = await apiGet('getFields');
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.error('Failed to fetch fields:', error);
+    return { error: error.message };
+  }
+}
+
+/**
+ * Fetch all practice time requests from Google Sheets.
+ *
+ * @returns {Promise<Array<object>>} Array of practice requests
+ *
+ * Request structure:
+ * {
+ *   teamName: string,
+ *   division: string,
+ *   coachName: string,
+ *   coachEmail: string,
+ *   preferredDay: string,
+ *   preferredTime: string,
+ *   duration: number,
+ *   notes: string,
+ *   status: string
+ * }
+ */
+export async function fetchRequests() {
+  try {
+    const data = await apiGet('getRequests');
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.error('Failed to fetch requests:', error);
+    return { error: error.message };
+  }
+}
+
+/**
+ * Save schedule assignments to Google Sheets.
+ *
+ * Requires authentication. Uses stored password hash from localStorage.
+ *
+ * @param {Array<object>} assignments - Array of schedule assignments to save
+ * @returns {Promise<{success: boolean, message?: string}>}
+ *
+ * @example
+ * const assignments = [
+ *   {
+ *     requestId: 'req-001',
+ *     teamName: 'Lightning U10',
+ *     division: 'U10',
+ *     fieldId: 'field-001',
+ *     fieldName: 'North Field 1',
+ *     date: '2026-09-15',
+ *     startTime: '18:00',
+ *     endTime: '19:00',
+ *     duration: 60,
+ *     notes: ''
+ *   }
+ * ];
+ * const result = await saveSchedule(assignments);
+ */
+export async function saveSchedule(assignments) {
+  try {
+    // Check authentication
+    const passwordHash = localStorage.getItem('schedulerPasswordHash');
+    if (!passwordHash) {
+      return {
+        success: false,
+        message: 'Not authenticated. Please log in first.',
+      };
+    }
+
+    // Validate assignments
+    if (!Array.isArray(assignments)) {
+      return {
+        success: false,
+        message: 'Assignments must be an array',
+      };
+    }
+
+    // Send to server
+    const result = await apiPost({
+      action: 'saveSchedule',
+      passwordHash,
+      assignments,
+    });
+
+    return result;
+  } catch (error) {
+    return {
+      success: false,
+      message: `Failed to save schedule: ${error.message}`,
+    };
+  }
+}
