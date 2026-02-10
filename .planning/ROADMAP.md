@@ -12,7 +12,7 @@ This roadmap transforms spreadsheet-based soccer practice scheduling into a visu
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Backend Foundation** - Google Sheets database and Apps Script API with authentication
+- [x] **Phase 1: Backend Foundation** - Google Sheets database and Apps Script API with authentication
 - [ ] **Phase 2: State & Data Flow** - State management, data loading, and request import
 - [ ] **Phase 3: Calendar Visualization** - Read-only calendar with event display and details
 - [ ] **Phase 4: Drag-Drop Scheduling** - Interactive scheduling with undo/redo
@@ -35,10 +35,10 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 4 plans in 4 waves
 
 Plans:
-- [ ] 01-01-PLAN.md — Create Google Sheets database structure with sample data
-- [ ] 01-02-PLAN.md — Build and deploy Apps Script Web App API with CORS support
-- [ ] 01-03-PLAN.md — Implement frontend authentication and API integration
-- [ ] 01-04-PLAN.md — Wire authentication and data fetching into application UI (gap closure)
+- [x] 01-01-PLAN.md — Create Google Sheets database structure with sample data
+- [x] 01-02-PLAN.md — Build and deploy Apps Script Web App API with CORS support
+- [x] 01-03-PLAN.md — Implement frontend authentication and API integration
+- [x] 01-04-PLAN.md — Wire authentication and data fetching into application UI (gap closure)
 
 ### Phase 2: State & Data Flow
 **Goal**: Application manages schedule state with optimistic updates, dirty tracking, and request import
@@ -141,7 +141,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Backend Foundation | 0/3 | Ready to execute | - |
+| 1. Backend Foundation | 4/4 | ✓ Complete | 2026-02-10 |
 | 2. State & Data Flow | 0/TBD | Not started | - |
 | 3. Calendar Visualization | 0/TBD | Not started | - |
 | 4. Drag-Drop Scheduling | 0/TBD | Not started | - |
