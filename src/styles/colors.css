@@ -1,0 +1,14 @@
+/**
+ * CSS custom properties for division colors
+ * These match the JavaScript DIVISION_COLORS border values for consistency
+ */
+:root {
+  --color-u6: #4CAF50;
+  --color-u8: #2196F3;
+  --color-u10: #FF9800;
+  --color-u12: #9C27B0;
+  --color-u14: #F44336;
+  --color-u16: #00BCD4;
+  --color-u19: #E91E63;
+  --color-default: #9E9E9E;
+}
