@@ -173,8 +173,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | BACKEND-03 | Phase 1 | Pending |
 | BACKEND-04 | Phase 1 | Pending |
 | BACKEND-05 | Phase 1 | Pending |
-| BACKEND-06 | Phase 1 | Pending |
-| BACKEND-07 | Phase 1 | Pending |
+| BACKEND-06 | Phase 2 | Pending |
+| BACKEND-07 | Phase 5 | Pending |
 | BACKEND-08 | Phase 1 | Pending |
 | AUTH-01 | Phase 1 | Pending |
 | AUTH-02 | Phase 1 | Pending |

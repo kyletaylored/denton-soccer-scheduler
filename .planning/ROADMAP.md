@@ -25,7 +25,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 ### Phase 1: Backend Foundation
 **Goal**: Admin can authenticate and the application can read/write schedule data from Google Sheets
 **Depends on**: Nothing (first phase)
-**Requirements**: BACKEND-01, BACKEND-02, BACKEND-03, BACKEND-04, BACKEND-05, BACKEND-06, BACKEND-07, BACKEND-08, AUTH-01, AUTH-02, AUTH-03, AUTH-04
+**Requirements**: BACKEND-01, BACKEND-02, BACKEND-03, BACKEND-04, BACKEND-05, BACKEND-08, AUTH-01, AUTH-02, AUTH-03, AUTH-04
 **Success Criteria** (what must be TRUE):
   1. Google Sheets database exists with four tabs (Requests, Fields, Schedule, Config) containing sample data
   2. Admin can authenticate with shared password and receive authentication token
@@ -42,7 +42,7 @@ Plans:
 ### Phase 2: State & Data Flow
 **Goal**: Application manages schedule state with optimistic updates, dirty tracking, and request import
 **Depends on**: Phase 1
-**Requirements**: STATE-01, STATE-02, STATE-03, STATE-04, STATE-05, STATE-06, STATE-07, IMPORT-01, IMPORT-02, IMPORT-03, IMPORT-04, IMPORT-05
+**Requirements**: STATE-01, STATE-02, STATE-03, STATE-04, STATE-05, STATE-06, STATE-07, IMPORT-01, IMPORT-02, IMPORT-03, IMPORT-04, IMPORT-05, BACKEND-06
 **Success Criteria** (what must be TRUE):
   1. Application loads current schedule from Google Sheets on mount with loading spinner
   2. Coach requests from Google Form are imported and appear in unassigned sidebar
@@ -88,7 +88,7 @@ Plans:
 ### Phase 5: Validation & Rules
 **Goal**: System prevents scheduling conflicts and enforces division-to-field restrictions
 **Depends on**: Phase 4
-**Requirements**: CONFLICT-01, CONFLICT-02, CONFLICT-03, CONFLICT-04, CONFLICT-05, CONFLICT-06, CONFLICT-07, RULES-01, RULES-02, RULES-03, RULES-04
+**Requirements**: CONFLICT-01, CONFLICT-02, CONFLICT-03, CONFLICT-04, CONFLICT-05, CONFLICT-06, CONFLICT-07, RULES-01, RULES-02, RULES-03, RULES-04, BACKEND-07
 **Success Criteria** (what must be TRUE):
   1. System detects time overlap conflicts (same field, overlapping times) in real-time
   2. Conflicting drop zones show red visual indicator during drag operation
