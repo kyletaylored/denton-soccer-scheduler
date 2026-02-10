@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from './hooks/useAuth.js';
 import { useScheduleState } from './hooks/useScheduleState.js';
 import { fetchSchedule, fetchFields, fetchRequests, saveSchedule } from './services/api.js';
+import { RequestSidebar } from './components/RequestSidebar.jsx';
 import './App.css';
 
 function App() {
@@ -90,6 +91,18 @@ function App() {
     );
   }
 
+  // Filter requests to show only unassigned ones in sidebar
+  // An "assigned" request has a matching requestId in the assignments array
+  const assignedRequestIds = new Set(
+    state.assignments
+      .map(a => a.requestId)
+      .filter(Boolean)
+  );
+
+  const unassignedRequests = state.requests.filter(
+    r => !assignedRequestIds.has(r.id || r.teamName)
+  );
+
   // Render authenticated view
   return (
     <div className="container">
@@ -110,44 +123,53 @@ function App() {
       {state.loadError && <p className="error">Error loading data: {state.loadError}</p>}
 
       {!state.isLoading && !state.loadError && (
-        <div className="data-display">
-          <div className="data-item">
-            <h3>Schedule</h3>
-            <p>{state.assignments.length} assignments</p>
-          </div>
+        <div className="app-layout">
+          <RequestSidebar
+            requests={unassignedRequests}
+            totalCount={state.requests.length}
+          />
 
-          <div className="data-item">
-            <h3>Fields</h3>
-            <p>{state.fields.length} available</p>
-          </div>
+          <div className="main-content">
+            <div className="data-display">
+              <div className="data-item">
+                <h3>Schedule</h3>
+                <p>{state.assignments.length} assignments</p>
+              </div>
 
-          <div className="data-item">
-            <h3>Requests</h3>
-            <p>{state.requests.length} pending</p>
+              <div className="data-item">
+                <h3>Fields</h3>
+                <p>{state.fields.length} available</p>
+              </div>
+
+              <div className="data-item">
+                <h3>Requests</h3>
+                <p>{state.requests.length} pending</p>
+              </div>
+            </div>
+
+            <div className="actions">
+              <button
+                onClick={handleTestSave}
+                disabled={state.isSaving || !isAuthenticated}
+              >
+                {state.isSaving ? 'Saving...' : 'Test Save'}
+              </button>
+
+              {state.saveError && (
+                <p className="error">
+                  {state.saveError}
+                </p>
+              )}
+
+              {state.lastSavedAt && !state.saveError && (
+                <p className="success">
+                  Last saved at {new Date(state.lastSavedAt).toLocaleTimeString()}
+                </p>
+              )}
+            </div>
           </div>
         </div>
       )}
-
-      <div className="actions">
-        <button
-          onClick={handleTestSave}
-          disabled={state.isSaving || !isAuthenticated}
-        >
-          {state.isSaving ? 'Saving...' : 'Test Save'}
-        </button>
-
-        {state.saveError && (
-          <p className="error">
-            {state.saveError}
-          </p>
-        )}
-
-        {state.lastSavedAt && !state.saveError && (
-          <p className="success">
-            Last saved at {new Date(state.lastSavedAt).toLocaleTimeString()}
-          </p>
-        )}
-      </div>
     </div>
   );
 }

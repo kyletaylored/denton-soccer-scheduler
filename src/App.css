@@ -2,7 +2,6 @@
   max-width: 1280px;
   margin: 0 auto;
   padding: 2rem;
-  text-align: center;
 }
 
 .logo {
@@ -59,4 +58,123 @@
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+
+/* Sidebar Layout */
+.app-layout {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Request Sidebar */
+.request-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+}
+
+.request-sidebar h3 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.request-count-badge {
+  background: #1976d2;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: normal;
+}
+
+.request-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-y: auto;
+  max-height: calc(100vh - 250px);
+}
+
+.sidebar-empty {
+  text-align: center;
+  color: #666;
+  padding: 1rem;
+  font-style: italic;
+}
+
+/* Request Card */
+.request-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.request-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.request-team-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.division-badge {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.division-u6 { background: #e8f5e9; color: #2e7d32; }
+.division-u8 { background: #e3f2fd; color: #1565c0; }
+.division-u10 { background: #fff3e0; color: #e65100; }
+.division-u12 { background: #f3e5f5; color: #7b1fa2; }
+.division-u14 { background: #ffebee; color: #c62828; }
+.division-default { background: #f5f5f5; color: #616161; }
+
+.request-coach {
+  color: #666;
+  font-size: 0.8rem;
+  margin-bottom: 0.25rem;
+}
+
+.request-preferences {
+  font-size: 0.8rem;
+  color: #444;
+}
+
+.request-preferences .pref-label {
+  color: #888;
+  font-size: 0.75rem;
+}
+
+.request-duration {
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 0.25rem;
+}
+
+.request-notes {
+  font-size: 0.75rem;
+  color: #888;
+  font-style: italic;
+  margin-top: 0.25rem;
 }
