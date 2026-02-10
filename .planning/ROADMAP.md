@@ -32,12 +32,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Application can fetch schedule data from Google Sheets via Apps Script endpoint
   4. Application can save schedule assignments to Google Sheets via Apps Script endpoint
   5. Apps Script API uses proper CORS headers to avoid browser errors
-**Plans**: 3 plans in 3 waves
+**Plans**: 4 plans in 4 waves
 
 Plans:
 - [ ] 01-01-PLAN.md — Create Google Sheets database structure with sample data
 - [ ] 01-02-PLAN.md — Build and deploy Apps Script Web App API with CORS support
 - [ ] 01-03-PLAN.md — Implement frontend authentication and API integration
+- [ ] 01-04-PLAN.md — Wire authentication and data fetching into application UI (gap closure)
 
 ### Phase 2: State & Data Flow
 **Goal**: Application manages schedule state with optimistic updates, dirty tracking, and request import
