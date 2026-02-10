@@ -168,13 +168,85 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| *To be populated during roadmap creation* | | |
+| BACKEND-01 | Phase 1 | Pending |
+| BACKEND-02 | Phase 1 | Pending |
+| BACKEND-03 | Phase 1 | Pending |
+| BACKEND-04 | Phase 1 | Pending |
+| BACKEND-05 | Phase 1 | Pending |
+| BACKEND-06 | Phase 1 | Pending |
+| BACKEND-07 | Phase 1 | Pending |
+| BACKEND-08 | Phase 1 | Pending |
+| AUTH-01 | Phase 1 | Pending |
+| AUTH-02 | Phase 1 | Pending |
+| AUTH-03 | Phase 1 | Pending |
+| AUTH-04 | Phase 1 | Pending |
+| STATE-01 | Phase 2 | Pending |
+| STATE-02 | Phase 2 | Pending |
+| STATE-03 | Phase 2 | Pending |
+| STATE-04 | Phase 2 | Pending |
+| STATE-05 | Phase 2 | Pending |
+| STATE-06 | Phase 2 | Pending |
+| STATE-07 | Phase 2 | Pending |
+| IMPORT-01 | Phase 2 | Pending |
+| IMPORT-02 | Phase 2 | Pending |
+| IMPORT-03 | Phase 2 | Pending |
+| IMPORT-04 | Phase 2 | Pending |
+| IMPORT-05 | Phase 2 | Pending |
+| CAL-01 | Phase 3 | Pending |
+| CAL-02 | Phase 3 | Pending |
+| CAL-03 | Phase 3 | Pending |
+| CAL-04 | Phase 3 | Pending |
+| CAL-05 | Phase 3 | Pending |
+| CAL-06 | Phase 3 | Pending |
+| CAL-07 | Phase 3 | Pending |
+| EVENT-01 | Phase 3 | Pending |
+| EVENT-02 | Phase 3 | Pending |
+| EVENT-03 | Phase 3 | Pending |
+| EVENT-04 | Phase 3 | Pending |
+| EVENT-05 | Phase 3 | Pending |
+| DRAG-01 | Phase 4 | Pending |
+| DRAG-02 | Phase 4 | Pending |
+| DRAG-03 | Phase 4 | Pending |
+| DRAG-04 | Phase 4 | Pending |
+| DRAG-05 | Phase 4 | Pending |
+| DRAG-06 | Phase 4 | Pending |
+| DRAG-07 | Phase 4 | Pending |
+| UNDO-01 | Phase 4 | Pending |
+| UNDO-02 | Phase 4 | Pending |
+| UNDO-03 | Phase 4 | Pending |
+| UNDO-04 | Phase 4 | Pending |
+| CONFLICT-01 | Phase 5 | Pending |
+| CONFLICT-02 | Phase 5 | Pending |
+| CONFLICT-03 | Phase 5 | Pending |
+| CONFLICT-04 | Phase 5 | Pending |
+| CONFLICT-05 | Phase 5 | Pending |
+| CONFLICT-06 | Phase 5 | Pending |
+| CONFLICT-07 | Phase 5 | Pending |
+| RULES-01 | Phase 5 | Pending |
+| RULES-02 | Phase 5 | Pending |
+| RULES-03 | Phase 5 | Pending |
+| RULES-04 | Phase 5 | Pending |
+| PUBLIC-01 | Phase 6 | Pending |
+| PUBLIC-02 | Phase 6 | Pending |
+| PUBLIC-03 | Phase 6 | Pending |
+| PUBLIC-04 | Phase 6 | Pending |
+| PUBLIC-05 | Phase 6 | Pending |
+| PUBLIC-06 | Phase 6 | Pending |
+| PUBLIC-07 | Phase 6 | Pending |
+| PUBLIC-08 | Phase 6 | Pending |
+| UI-01 | Phase 7 | Pending |
+| UI-02 | Phase 7 | Pending |
+| UI-03 | Phase 7 | Pending |
+| UI-04 | Phase 7 | Pending |
+| UI-05 | Phase 7 | Pending |
+| UI-06 | Phase 7 | Pending |
+| UI-07 | Phase 7 | Pending |
 
 **Coverage:**
 - v1 requirements: 62 total
-- Mapped to phases: 0 (pending roadmap)
-- Unmapped: 62 ⚠️
+- Mapped to phases: 62
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-09*
-*Last updated: 2026-02-09 after initial definition*
+*Last updated: 2026-02-09 after roadmap creation*
