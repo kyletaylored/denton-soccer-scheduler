@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-09)
 
 **Core value:** Administrators must be able to visually assign practice times without spreadsheet errors, and parents must instantly see accurate schedules.
-**Current focus:** Phase 3 - Calendar Visualization
+**Current focus:** Phase 4 - Drag-and-Drop Interactions
 
 ## Current Position
 
-Phase: 3 of 7 (Calendar Visualization)
-Plan: 3 of 3 in current phase
+Phase: 4 of 7 (Drag-and-Drop Interactions)
+Plan: 1 of 4 in current phase
 Status: ✓ Complete
-Last activity: 2026-02-10 — Completed Phase 3 plan 03-03 (Event Details Modal with Edit/Delete)
+Last activity: 2026-02-10 — Completed Phase 4 plan 04-01 (Undo/Redo Foundation)
 
-Progress: [███████░░░] ~70%
+Progress: [████████░░] ~73%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 10
+- Total plans completed: 11
 - Average duration: 2.6 min
-- Total execution time: 0.47 hours
+- Total execution time: 0.51 hours
 
 **By Phase:**
 
@@ -30,10 +30,11 @@ Progress: [███████░░░] ~70%
 | 01-backend-foundation | 4 | 18 min | 4.5 min |
 | 02-state-data-flow | 3 | 5 min | 1.7 min |
 | 03-calendar-visualization | 3 | 6 min | 2.0 min |
+| 04-drag-drop-scheduling | 1 | 2.4 min | 2.4 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-03 (2 min), 03-01 (2 min), 03-02 (2 min), 03-03 (2 min)
-- Trend: Excellent velocity, consistent 2 minute average
+- Last 5 plans: 03-01 (2 min), 03-02 (2 min), 03-03 (2 min), 04-01 (2.4 min)
+- Trend: Excellent velocity, consistent sub-3 minute average
 
 *Updated after each plan completion*
 
@@ -73,6 +74,9 @@ Recent decisions affecting current work:
 - **03-03:** DELETE_EVENT removes assignment permanently, distinct from UNASSIGN_REQUEST which restores to requests
 - **03-03:** Use browser confirm() dialog for delete confirmation (simple and accessible)
 - **03-03:** Form-based modal with defaultValue for simpler code and better performance
+- **04-01:** Built custom useHistoryReducer hook instead of react-use-history-reducer (React 19 compatibility)
+- **04-01:** Use checkpoint-based history with historyCheckpoint: true flag (prevents save/load from cluttering undo history)
+- **04-01:** Support both Ctrl+Y and Cmd+Shift+Z for redo (cross-platform keyboard shortcuts)
 
 ### Pending Todos
 
@@ -85,8 +89,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-10
-Stopped at: Completed 03-03-PLAN.md (Event Details Modal with Edit/Delete)
-Resume file: .planning/phases/03-calendar-visualization/03-03-SUMMARY.md
+Stopped at: Completed 04-01-PLAN.md (Undo/Redo Foundation)
+Resume file: .planning/phases/04-drag-drop-scheduling/04-01-SUMMARY.md
 
 ## Phase 01 Status
 
@@ -122,4 +126,16 @@ Completed:
 
 **Phase goal achieved:** Visual calendar with event management (view, edit, delete) is fully functional. Admin can click events to view details, edit properties, or delete events. All changes auto-save after 5-second debounce.
 
-**Next:** Phase 04 - Drag-and-Drop Interactions
+## Phase 04 Status
+
+**Phase 04 (Drag-and-Drop Interactions) is IN PROGRESS.**
+
+Completed:
+- ✓ Undo/redo foundation with history tracking and keyboard shortcuts (04-01)
+
+In Progress:
+- [ ] Drag requests from sidebar to calendar
+- [ ] Drag events within calendar to reschedule
+- [ ] Visual feedback and collision detection
+
+**Current status:** Undo/redo infrastructure complete with custom history reducer (React 19 compatible), 20-operation history limit, keyboard shortcuts (Ctrl+Z/Ctrl+Y), and checkpoint-based action filtering. Ready for drag-drop integration.
