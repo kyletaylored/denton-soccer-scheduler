@@ -230,14 +230,12 @@ function doGet(e) {
         };
     }
 
-    // Return JSON with CORS headers and text/plain MIME type
+    // Return JSON with text/plain MIME type
     // text/plain prevents browser preflight OPTIONS request
+    // CORS is automatically handled by Apps Script when deployed with "Anyone" access
     return ContentService
       .createTextOutput(JSON.stringify(result))
-      .setMimeType(ContentService.MimeType.TEXT)
-      .setHeader('Access-Control-Allow-Origin', '*')
-      .setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-      .setHeader('Access-Control-Allow-Headers', 'Content-Type');
+      .setMimeType(ContentService.MimeType.TEXT);
 
   } catch (error) {
     Logger.log(`Error in doGet: ${error.message}`);
@@ -246,8 +244,7 @@ function doGet(e) {
         error: error.message,
         stack: error.stack
       }))
-      .setMimeType(ContentService.MimeType.TEXT)
-      .setHeader('Access-Control-Allow-Origin', '*');
+      .setMimeType(ContentService.MimeType.TEXT);
   }
 }
 
@@ -297,13 +294,11 @@ function doPost(e) {
         };
     }
 
-    // Return JSON with CORS headers and text/plain MIME type
+    // Return JSON with text/plain MIME type
+    // CORS is automatically handled by Apps Script when deployed with "Anyone" access
     return ContentService
       .createTextOutput(JSON.stringify(result))
-      .setMimeType(ContentService.MimeType.TEXT)
-      .setHeader('Access-Control-Allow-Origin', '*')
-      .setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-      .setHeader('Access-Control-Allow-Headers', 'Content-Type');
+      .setMimeType(ContentService.MimeType.TEXT);
 
   } catch (error) {
     Logger.log(`Error in doPost: ${error.message}`);
@@ -312,24 +307,20 @@ function doPost(e) {
         error: error.message,
         stack: error.stack
       }))
-      .setMimeType(ContentService.MimeType.TEXT)
-      .setHeader('Access-Control-Allow-Origin', '*');
+      .setMimeType(ContentService.MimeType.TEXT);
   }
 }
 
 /**
  * Handle OPTIONS requests for CORS preflight
  * Required even though text/plain MIME type should prevent preflight
- * @returns {TextOutput} - Empty response with CORS headers
+ * CORS is automatically handled by Apps Script when deployed with "Anyone" access
+ * @returns {TextOutput} - Empty response
  */
 function doOptions() {
   return ContentService
     .createTextOutput('')
-    .setMimeType(ContentService.MimeType.TEXT)
-    .setHeader('Access-Control-Allow-Origin', '*')
-    .setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-    .setHeader('Access-Control-Allow-Headers', 'Content-Type')
-    .setHeader('Access-Control-Max-Age', '3600');
+    .setMimeType(ContentService.MimeType.TEXT);
 }
 
 // ============================================================================
