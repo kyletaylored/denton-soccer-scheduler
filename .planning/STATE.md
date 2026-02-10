@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-09)
 
 **Core value:** Administrators must be able to visually assign practice times without spreadsheet errors, and parents must instantly see accurate schedules.
-**Current focus:** Phase 2 - State & Data Flow
+**Current focus:** Phase 3 - Calendar Visualization
 
 ## Current Position
 
-Phase: 2 of 7 (State & Data Flow)
-Plan: 3 of 3 in current phase
+Phase: 3 of 7 (Calendar Visualization)
+Plan: 1 of 3 in current phase
 Status: ✓ Complete
-Last activity: 2026-02-10 — Completed Phase 2 plan 02-03 (Auto-Save with Rollback and Status UI)
+Last activity: 2026-02-10 — Completed Phase 3 plan 03-01 (Calendar Grid Foundation)
 
-Progress: [████░░░░░░] ~47%
+Progress: [█████░░░░░] ~53%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
-- Average duration: 3.1 min
-- Total execution time: 0.38 hours
+- Total plans completed: 8
+- Average duration: 2.9 min
+- Total execution time: 0.41 hours
 
 **By Phase:**
 
@@ -29,10 +29,11 @@ Progress: [████░░░░░░] ~47%
 |-------|-------|-------|----------|
 | 01-backend-foundation | 4 | 18 min | 4.5 min |
 | 02-state-data-flow | 3 | 5 min | 1.7 min |
+| 03-calendar-visualization | 1 | 2 min | 2.0 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-04 (2 min), 02-01 (2 min), 02-02 (1 min), 02-03 (2 min)
-- Trend: Excellent velocity, Phase 2 plans averaging 1.7 minutes
+- Last 5 plans: 02-01 (2 min), 02-02 (1 min), 02-03 (2 min), 03-01 (2 min)
+- Trend: Excellent velocity, maintaining ~2 minute average
 
 *Updated after each plan completion*
 
@@ -58,6 +59,11 @@ Recent decisions affecting current work:
 - **02-03:** Call rollback() after saveFailure() to preserve error message before state revert
 - **02-03:** Skip auto-save on initial mount using hasMountedRef to prevent saving stale data
 - **02-03:** 5-second debounce delay for auto-save to balance responsiveness with server load
+- **03-01:** Use Monday (weekStartsOn: 1) as week start for soccer scheduling (practices run Mon-Fri)
+- **03-01:** Pre-compute TIME_SLOTS array at module load for better render performance
+- **03-01:** Display time labels only on the hour to reduce visual clutter
+- **03-01:** Use CSS Grid with dynamic --field-count variable for responsive calendar layout
+- **03-01:** Reuse App.css division color palette and extend to U16/U19 for consistency
 
 ### Pending Todos
 
@@ -70,8 +76,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-10
-Stopped at: Completed 02-03-PLAN.md (Auto-Save with Rollback and Status UI)
-Resume file: .planning/phases/02-state-data-flow/02-03-SUMMARY.md
+Stopped at: Completed 03-01-PLAN.md (Calendar Grid Foundation)
+Resume file: .planning/phases/03-calendar-visualization/03-01-SUMMARY.md
 
 ## Phase 01 Status
 
@@ -96,4 +102,17 @@ Completed:
 
 **Phase goal achieved:** State management with auto-save, rollback on failure, and visual feedback is fully functional
 
-**Next:** Phase 03 - Calendar & Schedule UI
+## Phase 03 Status
+
+**Phase 03 (Calendar Visualization) is IN PROGRESS.**
+
+Completed:
+- ✓ Calendar grid foundation with date utilities and week navigation (03-01)
+
+In Progress:
+- [ ] Event rendering and positioning (03-02)
+- [ ] Drag-and-drop interactions (03-03)
+
+**Phase goal:** Build visual calendar with drag-and-drop assignment capability
+
+**Next:** Phase 03 Plan 02 - Event rendering
