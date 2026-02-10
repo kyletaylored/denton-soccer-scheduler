@@ -97,6 +97,29 @@ export function useScheduleState() {
     }, [dispatch]),
 
     /**
+     * Update an existing event's properties
+     * @param {string} eventId - Assignment ID
+     * @param {object} updates - Object with fields to update
+     */
+    updateEvent: useCallback((eventId, updates) => {
+      dispatch({
+        type: 'UPDATE_EVENT',
+        payload: { eventId, updates },
+      });
+    }, [dispatch]),
+
+    /**
+     * Delete an event from the schedule
+     * @param {string} eventId - Assignment ID to remove
+     */
+    deleteEvent: useCallback((eventId) => {
+      dispatch({
+        type: 'DELETE_EVENT',
+        payload: { eventId },
+      });
+    }, [dispatch]),
+
+    /**
      * Start save operation
      */
     startSave: useCallback(() => {

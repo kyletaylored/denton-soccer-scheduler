@@ -161,6 +161,28 @@ export function scheduleReducer(state, action) {
         saveError: null,
       };
 
+    case 'UPDATE_EVENT': {
+      const { eventId, updates } = action.payload;
+      return {
+        ...state,
+        assignments: state.assignments.map(assignment =>
+          assignment.id === eventId
+            ? { ...assignment, ...updates }
+            : assignment
+        ),
+        isDirty: true,
+      };
+    }
+
+    case 'DELETE_EVENT': {
+      const { eventId } = action.payload;
+      return {
+        ...state,
+        assignments: state.assignments.filter(a => a.id !== eventId),
+        isDirty: true,
+      };
+    }
+
     default:
       return state;
   }
