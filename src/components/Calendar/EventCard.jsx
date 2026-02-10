@@ -1,3 +1,4 @@
+import { useDraggable } from '@dnd-kit/core';
 import { getEventCardStyle } from '../../utils/colorScheme.js';
 
 /**
@@ -14,9 +15,28 @@ export function EventCard({ event, onClick, style }) {
   const divisionMatch = event.division?.match(/U\d+/i);
   const divisionLabel = divisionMatch ? divisionMatch[0].toUpperCase() : event.division;
 
-  // Combine color styles with grid positioning styles
+  // Make card draggable
+  const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
+    id: `event-${event.id}`,
+    data: {
+      type: 'assigned-event',
+      event,
+      assignmentId: event.id,
+    }
+  });
+
+  // Combine color styles with grid positioning styles and drag transform
   const colorStyle = getEventCardStyle(event.division);
-  const combinedStyle = { ...colorStyle, ...style };
+  const dragStyle = transform ? {
+    transform: `translate3d(${transform.x}px, ${transform.y}px, 0)`,
+    zIndex: 100,
+  } : {};
+  const combinedStyle = {
+    ...colorStyle,
+    ...style,
+    ...dragStyle,
+    opacity: isDragging ? 0.5 : undefined,
+  };
 
   // Handle keyboard events for accessibility
   const handleKeyDown = (e) => {
@@ -28,6 +48,9 @@ export function EventCard({ event, onClick, style }) {
 
   return (
     <div
+      ref={setNodeRef}
+      {...listeners}
+      {...attributes}
       className="event-card"
       style={combinedStyle}
       onClick={() => onClick(event)}

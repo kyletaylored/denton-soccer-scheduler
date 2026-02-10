@@ -5,6 +5,8 @@
  * preferences, and division-specific visual badge.
  */
 
+import { useDraggable } from '@dnd-kit/core';
+
 /**
  * Maps division string to CSS class for badge styling
  * @param {string} division - Division string (e.g., "U10", "U8")
@@ -51,8 +53,29 @@ export function RequestCard({ request }) {
     ? notes.substring(0, 50) + '...'
     : notes;
 
+  // Make card draggable
+  const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
+    id: `request-${request.id || request.teamName}`,
+    data: {
+      type: 'unassigned-request',
+      request,
+    }
+  });
+
+  const style = {
+    transform: transform ? `translate3d(${transform.x}px, ${transform.y}px, 0)` : undefined,
+    opacity: isDragging ? 0.5 : undefined,
+    cursor: 'grab',
+  };
+
   return (
-    <div className="request-card">
+    <div
+      ref={setNodeRef}
+      style={style}
+      {...listeners}
+      {...attributes}
+      className="request-card"
+    >
       <div className="request-card-header">
         <span className="request-team-name">{teamName}</span>
         <span className={`division-badge ${divisionClass}`}>
