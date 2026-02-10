@@ -31,11 +31,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Admin can authenticate with shared password and receive authentication token
   3. Application can fetch schedule data from Google Sheets via Apps Script endpoint
   4. Application can save schedule assignments to Google Sheets via Apps Script endpoint
-  5. Apps Script API uses text/plain MIME type to avoid browser CORS errors
-**Plans**: TBD
+  5. Apps Script API uses proper CORS headers to avoid browser errors
+**Plans**: 3 plans in 3 waves
 
 Plans:
-- [ ] 01-01: [Brief description]
+- [ ] 01-01-PLAN.md — Create Google Sheets database structure with sample data
+- [ ] 01-02-PLAN.md — Build and deploy Apps Script Web App API with CORS support
+- [ ] 01-03-PLAN.md — Implement frontend authentication and API integration
 
 ### Phase 2: State & Data Flow
 **Goal**: Application manages schedule state with optimistic updates, dirty tracking, and request import
@@ -138,7 +140,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Backend Foundation | 0/TBD | Not started | - |
+| 1. Backend Foundation | 0/3 | Ready to execute | - |
 | 2. State & Data Flow | 0/TBD | Not started | - |
 | 3. Calendar Visualization | 0/TBD | Not started | - |
 | 4. Drag-Drop Scheduling | 0/TBD | Not started | - |
