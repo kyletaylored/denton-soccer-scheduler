@@ -5,8 +5,9 @@
  * Provides convenient interface for managing schedule state.
  */
 
-import { useReducer, useCallback } from 'react';
+import { useCallback } from 'react';
 import { scheduleReducer, initialState } from '../reducers/scheduleReducer.js';
+import { useHistoryReducer } from './useHistoryReducer.js';
 
 /**
  * Custom hook for schedule state management.
@@ -15,7 +16,9 @@ import { scheduleReducer, initialState } from '../reducers/scheduleReducer.js';
  * @returns {{
  *   state: object,
  *   dispatch: function,
- *   actions: object
+ *   actions: object,
+ *   canUndo: boolean,
+ *   canRedo: boolean
  * }}
  *
  * @example
@@ -33,7 +36,11 @@ import { scheduleReducer, initialState } from '../reducers/scheduleReducer.js';
  * }
  */
 export function useScheduleState() {
-  const [state, dispatch] = useReducer(scheduleReducer, initialState);
+  const [state, dispatch, history] = useHistoryReducer(
+    scheduleReducer,
+    initialState,
+    { max: 20, useCheckpoints: true }
+  );
 
   // Memoized action functions
   const actions = {
@@ -82,6 +89,7 @@ export function useScheduleState() {
       dispatch({
         type: 'ASSIGN_REQUEST',
         payload: { request, fieldId, fieldName, day, startTime, endTime, duration },
+        historyCheckpoint: true,
       });
     }, [dispatch]),
 
@@ -93,6 +101,7 @@ export function useScheduleState() {
       dispatch({
         type: 'UNASSIGN_REQUEST',
         payload: { assignmentId },
+        historyCheckpoint: true,
       });
     }, [dispatch]),
 
@@ -105,6 +114,7 @@ export function useScheduleState() {
       dispatch({
         type: 'UPDATE_EVENT',
         payload: { eventId, updates },
+        historyCheckpoint: true,
       });
     }, [dispatch]),
 
@@ -116,6 +126,7 @@ export function useScheduleState() {
       dispatch({
         type: 'DELETE_EVENT',
         payload: { eventId },
+        historyCheckpoint: true,
       });
     }, [dispatch]),
 
@@ -150,11 +161,23 @@ export function useScheduleState() {
     rollback: useCallback(() => {
       dispatch({ type: 'ROLLBACK' });
     }, [dispatch]),
+
+    /**
+     * Undo the last action
+     */
+    undo: useCallback(() => history.undo(), [history]),
+
+    /**
+     * Redo the last undone action
+     */
+    redo: useCallback(() => history.redo(), [history]),
   };
 
   return {
     state,
     dispatch,
     actions,
+    canUndo: history.canUndo,
+    canRedo: history.canRedo,
   };
 }
