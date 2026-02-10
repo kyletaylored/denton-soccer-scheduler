@@ -67,10 +67,12 @@ Plans:
   3. Calendar defaults to current week and allows navigation to previous/next weeks
   4. Admin can click any event to view details panel showing team, division, field, time, duration, notes
   5. Admin can edit event details or delete events from details panel
-**Plans**: TBD
+**Plans**: 3 plans in 3 waves
 
 Plans:
-- [ ] 03-01: [Brief description]
+- [ ] 03-01-PLAN.md — Calendar grid foundation: install date-fns, create date/calendar/color utilities, build CalendarGrid and CalendarHeader with week navigation
+- [ ] 03-02-PLAN.md — Event display: create EventCard component with division color-coding, position events on grid, integrate calendar into App.jsx
+- [ ] 03-03-PLAN.md — Event details modal: view/edit/delete events, extend reducer with UPDATE_EVENT and DELETE_EVENT actions
 
 ### Phase 4: Drag-Drop Scheduling
 **Goal**: Admin can assign practices by dragging from sidebar to calendar with full undo/redo support
@@ -145,7 +147,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 |-------|----------------|--------|-----------|
 | 1. Backend Foundation | 4/4 | ✓ Complete | 2026-02-10 |
 | 2. State & Data Flow | 0/3 | Planned | - |
-| 3. Calendar Visualization | 0/TBD | Not started | - |
+| 3. Calendar Visualization | 0/3 | Planned | - |
 | 4. Drag-Drop Scheduling | 0/TBD | Not started | - |
 | 5. Validation & Rules | 0/TBD | Not started | - |
 | 6. Public View | 0/TBD | Not started | - |
