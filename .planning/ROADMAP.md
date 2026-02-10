@@ -85,10 +85,12 @@ Plans:
   4. Dragged events show ghost preview at drop location during drag operation
   5. Admin can undo last 20 drag-drop operations using Ctrl+Z or undo button
   6. Admin can redo previously undone operations using Ctrl+Y or redo button
-**Plans**: TBD
+**Plans**: 3 plans in 3 waves
 
 Plans:
-- [ ] 04-01: [Brief description]
+- [ ] 04-01-PLAN.md — Install dnd-kit and history reducer, wrap useScheduleState with undo/redo (max 20), add toolbar buttons and keyboard shortcuts
+- [ ] 04-02-PLAN.md — Core drag-and-drop: DndContext, draggable RequestCard/EventCard, droppable TimeSlotCell, day tabs, sidebar unassign zone, handleDragEnd routing
+- [ ] 04-03-PLAN.md — Ghost preview with DragOverlay, drop zone visual feedback, drag-drop styling polish
 
 ### Phase 5: Validation & Rules
 **Goal**: System prevents scheduling conflicts and enforces division-to-field restrictions
@@ -148,7 +150,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 1. Backend Foundation | 4/4 | ✓ Complete | 2026-02-10 |
 | 2. State & Data Flow | 0/3 | Planned | - |
 | 3. Calendar Visualization | 0/3 | Planned | - |
-| 4. Drag-Drop Scheduling | 0/TBD | Not started | - |
+| 4. Drag-Drop Scheduling | 0/3 | Planned | - |
 | 5. Validation & Rules | 0/TBD | Not started | - |
 | 6. Public View | 0/TBD | Not started | - |
 | 7. Polish & Usability | 0/TBD | Not started | - |
