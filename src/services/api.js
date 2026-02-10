@@ -65,10 +65,10 @@ async function apiPost(payload) {
     const response = await fetch(API_URL, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'text/plain', // Apps Script returns text/plain to avoid CORS preflight
+        'Content-Type': 'text/plain', // Use text/plain to avoid CORS preflight
+        'Accept': 'text/plain',
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(payload), // Still send JSON, just with text/plain Content-Type
     });
 
     if (!response.ok) {
