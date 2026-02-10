@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from './hooks/useAuth.js';
+import { useScheduleState } from './hooks/useScheduleState.js';
 import { fetchSchedule, fetchFields, fetchRequests, saveSchedule } from './services/api.js';
 import './App.css';
 
@@ -10,54 +11,32 @@ function App() {
   // Password input state
   const [password, setPassword] = useState('');
 
-  // Data fetching state
-  const [scheduleData, setScheduleData] = useState([]);
-  const [fieldsData, setFieldsData] = useState([]);
-  const [requestsData, setRequestsData] = useState([]);
-  const [dataLoading, setDataLoading] = useState(false);
-  const [dataError, setDataError] = useState(null);
-
-  // Save operation state
-  const [saveMessage, setSaveMessage] = useState(null);
-  const [saveLoading, setSaveLoading] = useState(false);
+  // Schedule state management
+  const { state, actions } = useScheduleState();
 
   // Fetch data when authenticated
   useEffect(() => {
     if (isAuthenticated) {
-      setDataLoading(true);
-      setDataError(null);
+      actions.startLoading();
 
-      // Fetch all data sources in parallel
       Promise.all([
         fetchSchedule(),
         fetchFields(),
         fetchRequests()
       ])
         .then(([schedule, fields, requests]) => {
-          // Handle potential error objects
-          if (schedule.error) {
-            throw new Error(`Schedule: ${schedule.error}`);
-          }
-          if (fields.error) {
-            throw new Error(`Fields: ${fields.error}`);
-          }
-          if (requests.error) {
-            throw new Error(`Requests: ${requests.error}`);
-          }
+          if (schedule.error) throw new Error(`Schedule: ${schedule.error}`);
+          if (fields.error) throw new Error(`Fields: ${fields.error}`);
+          if (requests.error) throw new Error(`Requests: ${requests.error}`);
 
-          setScheduleData(schedule);
-          setFieldsData(fields);
-          setRequestsData(requests);
+          actions.loadData(schedule, fields, requests);
         })
         .catch((err) => {
-          setDataError(err.message);
+          actions.loadError(err.message);
           console.error('Data fetch error:', err);
-        })
-        .finally(() => {
-          setDataLoading(false);
         });
     }
-  }, [isAuthenticated]);
+  }, [isAuthenticated, actions]);
 
   // Handle login form submission
   const handleLogin = (e) => {
@@ -67,20 +46,17 @@ function App() {
 
   // Handle test save operation
   const handleTestSave = async () => {
-    setSaveLoading(true);
-    setSaveMessage(null);
+    actions.startSave();
 
     try {
-      const result = await saveSchedule([]);
+      const result = await saveSchedule(state.assignments);
       if (result.success) {
-        setSaveMessage('Save test successful!');
+        actions.saveSuccess();
       } else {
-        setSaveMessage(`Save failed: ${result.message || 'Unknown error'}`);
+        actions.saveFailure(result.message || 'Unknown error');
       }
     } catch (err) {
-      setSaveMessage(`Save error: ${err.message}`);
-    } finally {
-      setSaveLoading(false);
+      actions.saveFailure(err.message);
     }
   };
 
@@ -124,25 +100,30 @@ function App() {
 
       <h2>Dashboard</h2>
 
-      {dataLoading && <p className="loading">Loading data...</p>}
+      {state.isLoading && (
+        <div className="loading-spinner">
+          <div className="spinner"></div>
+          <p>Loading schedule data...</p>
+        </div>
+      )}
 
-      {dataError && <p className="error">Error loading data: {dataError}</p>}
+      {state.loadError && <p className="error">Error loading data: {state.loadError}</p>}
 
-      {!dataLoading && !dataError && (
+      {!state.isLoading && !state.loadError && (
         <div className="data-display">
           <div className="data-item">
             <h3>Schedule</h3>
-            <p>{scheduleData.length} assignments</p>
+            <p>{state.assignments.length} assignments</p>
           </div>
 
           <div className="data-item">
             <h3>Fields</h3>
-            <p>{fieldsData.length} available</p>
+            <p>{state.fields.length} available</p>
           </div>
 
           <div className="data-item">
             <h3>Requests</h3>
-            <p>{requestsData.length} pending</p>
+            <p>{state.requests.length} pending</p>
           </div>
         </div>
       )}
@@ -150,14 +131,20 @@ function App() {
       <div className="actions">
         <button
           onClick={handleTestSave}
-          disabled={saveLoading || !isAuthenticated}
+          disabled={state.isSaving || !isAuthenticated}
         >
-          {saveLoading ? 'Saving...' : 'Test Save'}
+          {state.isSaving ? 'Saving...' : 'Test Save'}
         </button>
 
-        {saveMessage && (
-          <p className={saveMessage.includes('successful') ? 'success' : 'error'}>
-            {saveMessage}
+        {state.saveError && (
+          <p className="error">
+            {state.saveError}
+          </p>
+        )}
+
+        {state.lastSavedAt && !state.saveError && (
+          <p className="success">
+            Last saved at {new Date(state.lastSavedAt).toLocaleTimeString()}
           </p>
         )}
       </div>
