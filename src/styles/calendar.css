@@ -133,3 +133,41 @@
   color: #666;
   font-size: 1rem;
 }
+
+/* Event cards */
+.event-card {
+  position: relative;
+  padding: 2px 4px;
+  border-radius: 3px;
+  border-left: 3px solid;
+  cursor: pointer;
+  overflow: hidden;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.event-card:hover {
+  opacity: 0.85;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.event-card:focus {
+  outline: 2px solid #1976d2;
+  outline-offset: 1px;
+}
+
+.event-team {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.event-division {
+  font-size: 0.65rem;
+  opacity: 0.8;
+}

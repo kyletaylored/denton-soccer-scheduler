@@ -1,18 +1,55 @@
-import { TIME_SLOTS } from '../../utils/calendarHelpers.js';
+import { useMemo } from 'react';
+import { TIME_SLOTS, getEventGridRow, getEventRowSpan, getFieldColumn } from '../../utils/calendarHelpers.js';
 import { formatDayHeader } from '../../utils/dateHelpers.js';
+import { EventCard } from './EventCard.jsx';
 import '../../styles/calendar.css';
 import '../../styles/colors.css';
 
 /**
+ * Parse event start time into a Date object
+ * Handles both ISO strings and date + time string combinations
+ * @param {Object} event - Assignment object with date and startTime
+ * @returns {Date} Parsed start time
+ */
+function parseEventStartTime(event) {
+  // Handle ISO format (if date already includes time)
+  if (event.date.includes('T')) {
+    return new Date(event.date);
+  }
+
+  // Handle separate date and time strings
+  // Normalize time format (handle both "15:00" and "3:00 PM" formats)
+  let timeString = event.startTime;
+
+  // If time includes AM/PM, convert to 24-hour format
+  if (timeString.includes('AM') || timeString.includes('PM')) {
+    const isPM = timeString.includes('PM');
+    const timeMatch = timeString.match(/(\d{1,2}):(\d{2})/);
+    if (timeMatch) {
+      let hours = parseInt(timeMatch[1], 10);
+      const minutes = timeMatch[2];
+
+      if (isPM && hours !== 12) hours += 12;
+      if (!isPM && hours === 12) hours = 0;
+
+      timeString = `${hours.toString().padStart(2, '0')}:${minutes}`;
+    }
+  }
+
+  // Combine date and time
+  return new Date(`${event.date}T${timeString}`);
+}
+
+/**
  * CalendarGrid component
  * Renders a CSS Grid calendar with time slots (3pm-9:30pm) as rows and fields as columns
- * This is the empty grid shell - events will be added in Plan 03-02
+ * Displays event cards positioned at correct time/field locations
  *
  * @param {Object} props
  * @param {Array} props.fields - Array of field objects
- * @param {Array} props.assignments - Array of assignment objects (not used yet)
+ * @param {Array} props.assignments - Array of assignment objects
  * @param {Array} props.weekDays - Array of 7 Date objects for the current week
- * @param {Function} props.onEventClick - Event click handler (not used yet)
+ * @param {Function} props.onEventClick - Event click handler
  */
 export function CalendarGrid({ fields, assignments, weekDays, onEventClick }) {
   // Handle empty fields case
@@ -23,6 +60,21 @@ export function CalendarGrid({ fields, assignments, weekDays, onEventClick }) {
       </div>
     );
   }
+
+  // Filter assignments to only those in the current week
+  const visibleAssignments = useMemo(() => {
+    if (!assignments || !weekDays || weekDays.length === 0) {
+      return [];
+    }
+
+    const weekStart = weekDays[0];
+    const weekEnd = weekDays[6];
+
+    return assignments.filter(assignment => {
+      const eventDate = new Date(assignment.date);
+      return eventDate >= weekStart && eventDate <= weekEnd;
+    });
+  }, [assignments, weekDays]);
 
   return (
     <div
@@ -73,6 +125,31 @@ export function CalendarGrid({ fields, assignments, weekDays, onEventClick }) {
             ))}
           </div>
         );
+      })}
+
+      {/* Render event cards with grid positioning */}
+      {visibleAssignments.map(assignment => {
+        try {
+          const startTime = parseEventStartTime(assignment);
+          const gridRow = getEventGridRow(startTime);
+          const rowSpan = getEventRowSpan(assignment.duration);
+          const gridColumn = getFieldColumn(assignment.fieldId, fields);
+
+          return (
+            <EventCard
+              key={assignment.id}
+              event={assignment}
+              onClick={onEventClick}
+              style={{
+                gridRow: `${gridRow} / span ${rowSpan}`,
+                gridColumn: gridColumn,
+              }}
+            />
+          );
+        } catch (error) {
+          console.error('Error rendering event:', assignment, error);
+          return null;
+        }
       })}
     </div>
   );
