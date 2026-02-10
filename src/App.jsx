@@ -20,7 +20,7 @@ function App() {
   const [password, setPassword] = useState('');
 
   // Schedule state management
-  const { state, actions } = useScheduleState();
+  const { state, actions, canUndo, canRedo } = useScheduleState();
 
   // Auto-save functionality
   const { performSave } = useAutoSave(state, actions, {
@@ -57,6 +57,28 @@ function App() {
   const handleCloseModal = () => {
     setSelectedEvent(null);
   };
+
+  // Keyboard shortcuts for undo/redo
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      // Ctrl+Z or Cmd+Z for undo
+      if ((event.ctrlKey || event.metaKey) && event.key === 'z' && !event.shiftKey) {
+        if (canUndo) {
+          event.preventDefault();
+          actions.undo();
+        }
+      }
+      // Ctrl+Y or Cmd+Shift+Z for redo
+      if ((event.ctrlKey || event.metaKey) && (event.key === 'y' || (event.shiftKey && event.key === 'z'))) {
+        if (canRedo) {
+          event.preventDefault();
+          actions.redo();
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [canUndo, canRedo, actions]);
 
   // Fetch data when authenticated
   useEffect(() => {
@@ -159,6 +181,25 @@ function App() {
             onRetry={performSave}
             onManualSave={performSave}
           />
+
+          <div className="undo-redo-toolbar">
+            <button
+              className="btn-secondary undo-btn"
+              onClick={actions.undo}
+              disabled={!canUndo}
+              title="Undo (Ctrl+Z)"
+            >
+              Undo
+            </button>
+            <button
+              className="btn-secondary redo-btn"
+              onClick={actions.redo}
+              disabled={!canRedo}
+              title="Redo (Ctrl+Y)"
+            >
+              Redo
+            </button>
+          </div>
 
           <div className="app-layout">
           <RequestSidebar

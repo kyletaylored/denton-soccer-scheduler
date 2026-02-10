@@ -191,6 +191,23 @@
   margin-bottom: 1rem;
 }
 
+/* Undo/Redo Toolbar */
+.undo-redo-toolbar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.undo-redo-toolbar button {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.undo-redo-toolbar button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .save-status-bar.saving {
   background: #e3f2fd;
   color: #1565c0;
