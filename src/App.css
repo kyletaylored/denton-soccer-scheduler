@@ -178,3 +178,67 @@
   font-style: italic;
   margin-top: 0.25rem;
 }
+
+/* Save Status Bar */
+.save-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.save-status-bar.saving {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.save-status-bar.error {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.save-status-bar.dirty {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.save-status-bar.saved {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.save-status-bar .status-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.save-status-bar .status-message {
+  flex: 1;
+}
+
+.save-status-bar button {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.save-status-bar button:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.spinner-small {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #bbdefb;
+  border-top-color: #1565c0;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}

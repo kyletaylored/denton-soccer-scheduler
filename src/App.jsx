@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from './hooks/useAuth.js';
 import { useScheduleState } from './hooks/useScheduleState.js';
-import { fetchSchedule, fetchFields, fetchRequests, saveSchedule } from './services/api.js';
+import { useAutoSave } from './hooks/useAutoSave.js';
+import { fetchSchedule, fetchFields, fetchRequests } from './services/api.js';
 import { RequestSidebar } from './components/RequestSidebar.jsx';
+import { SaveStatusBar } from './components/SaveStatusBar.jsx';
 import './App.css';
 
 function App() {
@@ -14,6 +16,12 @@ function App() {
 
   // Schedule state management
   const { state, actions } = useScheduleState();
+
+  // Auto-save functionality
+  const { performSave } = useAutoSave(state, actions, {
+    delay: 5000,
+    enabled: isAuthenticated,
+  });
 
   // Fetch data when authenticated
   useEffect(() => {
@@ -43,22 +51,6 @@ function App() {
   const handleLogin = (e) => {
     e.preventDefault();
     login(password);
-  };
-
-  // Handle test save operation
-  const handleTestSave = async () => {
-    actions.startSave();
-
-    try {
-      const result = await saveSchedule(state.assignments);
-      if (result.success) {
-        actions.saveSuccess();
-      } else {
-        actions.saveFailure(result.message || 'Unknown error');
-      }
-    } catch (err) {
-      actions.saveFailure(err.message);
-    }
   };
 
   // Render login form when not authenticated
@@ -123,7 +115,17 @@ function App() {
       {state.loadError && <p className="error">Error loading data: {state.loadError}</p>}
 
       {!state.isLoading && !state.loadError && (
-        <div className="app-layout">
+        <>
+          <SaveStatusBar
+            isDirty={state.isDirty}
+            isSaving={state.isSaving}
+            saveError={state.saveError}
+            lastSavedAt={state.lastSavedAt}
+            onRetry={performSave}
+            onManualSave={performSave}
+          />
+
+          <div className="app-layout">
           <RequestSidebar
             requests={unassignedRequests}
             totalCount={state.requests.length}
@@ -146,29 +148,9 @@ function App() {
                 <p>{state.requests.length} pending</p>
               </div>
             </div>
-
-            <div className="actions">
-              <button
-                onClick={handleTestSave}
-                disabled={state.isSaving || !isAuthenticated}
-              >
-                {state.isSaving ? 'Saving...' : 'Test Save'}
-              </button>
-
-              {state.saveError && (
-                <p className="error">
-                  {state.saveError}
-                </p>
-              )}
-
-              {state.lastSavedAt && !state.saveError && (
-                <p className="success">
-                  Last saved at {new Date(state.lastSavedAt).toLocaleTimeString()}
-                </p>
-              )}
-            </div>
           </div>
         </div>
+        </>
       )}
     </div>
   );
