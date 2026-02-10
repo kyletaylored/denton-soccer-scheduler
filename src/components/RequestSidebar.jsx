@@ -5,6 +5,7 @@
  * with count badge and empty state handling.
  */
 
+import { useDroppable } from '@dnd-kit/core';
 import { RequestCard } from './RequestCard.jsx';
 
 /**
@@ -14,6 +15,12 @@ import { RequestCard } from './RequestCard.jsx';
  * @param {number} props.totalCount - Total number of requests (assigned + unassigned)
  */
 export function RequestSidebar({ requests, totalCount }) {
+  // Droppable zone for unassigning events
+  const { isOver: isOverUnassign, setNodeRef: setUnassignRef } = useDroppable({
+    id: 'sidebar-unassign-zone',
+    data: { type: 'sidebar-unassign' }
+  });
+
   return (
     <div className="request-sidebar">
       <h3>
@@ -37,6 +44,13 @@ export function RequestSidebar({ requests, totalCount }) {
           ))}
         </div>
       )}
+
+      <div
+        ref={setUnassignRef}
+        className={`unassign-zone ${isOverUnassign ? 'drag-over' : ''}`}
+      >
+        Drop here to unassign
+      </div>
     </div>
   );
 }

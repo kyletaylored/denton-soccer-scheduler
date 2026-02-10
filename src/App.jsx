@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { DndContext, PointerSensor, KeyboardSensor, useSensor, useSensors, pointerWithin, rectIntersection } from '@dnd-kit/core';
 import { useAuth } from './hooks/useAuth.js';
 import { useScheduleState } from './hooks/useScheduleState.js';
 import { useAutoSave } from './hooks/useAutoSave.js';
@@ -38,6 +39,82 @@ function App() {
     goToNextWeek,
     goToToday,
   } = useWeekNavigation();
+
+  // Selected day state for calendar
+  const [selectedDay, setSelectedDay] = useState(null);
+
+  // Initialize selectedDay when weekDays change
+  useEffect(() => {
+    if (weekDays.length > 0) {
+      const today = new Date();
+      const todayInWeek = weekDays.find(d => d.toDateString() === today.toDateString());
+      setSelectedDay(todayInWeek || weekDays[0]);
+    }
+  }, [weekDays]);
+
+  // Configure drag-and-drop sensors
+  const pointerSensor = useSensor(PointerSensor, {
+    activationConstraint: { distance: 8 },
+  });
+  const keyboardSensor = useSensor(KeyboardSensor);
+  const sensors = useSensors(pointerSensor, keyboardSensor);
+
+  // Custom collision detection for grid precision
+  function customCollisionDetection(args) {
+    const pointerCollisions = pointerWithin(args);
+    if (pointerCollisions.length > 0) return pointerCollisions;
+    return rectIntersection(args);
+  }
+
+  // Handle drag end events
+  const handleDragEnd = (event) => {
+    const { active, over } = event;
+    if (!over) return; // Dropped outside any droppable
+
+    const draggedItem = active.data.current;
+    const dropTarget = over.data.current;
+
+    if (draggedItem.type === 'unassigned-request' && dropTarget.type === 'calendar-slot') {
+      // Sidebar -> Calendar: assign request
+      const request = draggedItem.request;
+      const duration = request.duration || 60; // default 60 min
+      const startTime = dropTarget.time;
+      // Calculate end time from duration
+      const [startH, startM] = startTime.split(':').map(Number);
+      const endMinutes = startH * 60 + startM + duration;
+      const endH = Math.floor(endMinutes / 60);
+      const endM = endMinutes % 60;
+      const endTime = `${endH}:${endM.toString().padStart(2, '0')}`;
+
+      actions.assignRequest(
+        request,
+        dropTarget.fieldId,
+        dropTarget.fieldName,
+        dropTarget.day,
+        startTime,
+        endTime,
+        duration
+      );
+    } else if (draggedItem.type === 'assigned-event' && dropTarget.type === 'calendar-slot') {
+      // Calendar -> Calendar: reschedule
+      actions.updateEvent(draggedItem.assignmentId, {
+        fieldId: dropTarget.fieldId,
+        fieldName: dropTarget.fieldName,
+        date: dropTarget.day,
+        startTime: dropTarget.time,
+        // Recalculate endTime based on existing duration
+        endTime: (() => {
+          const duration = draggedItem.event.duration || 60;
+          const [h, m] = dropTarget.time.split(':').map(Number);
+          const endMin = h * 60 + m + duration;
+          return `${Math.floor(endMin / 60)}:${(endMin % 60).toString().padStart(2, '0')}`;
+        })(),
+      });
+    } else if (draggedItem.type === 'assigned-event' && dropTarget.type === 'sidebar-unassign') {
+      // Calendar -> Sidebar: unassign
+      actions.unassignRequest(draggedItem.assignmentId);
+    }
+  };
 
   // Event click handler and modal state
   const [selectedEvent, setSelectedEvent] = useState(null);
@@ -201,28 +278,38 @@ function App() {
             </button>
           </div>
 
-          <div className="app-layout">
-          <RequestSidebar
-            requests={unassignedRequests}
-            totalCount={state.requests.length}
-          />
+          <DndContext
+            sensors={sensors}
+            collisionDetection={customCollisionDetection}
+            onDragEnd={handleDragEnd}
+          >
+            <div className="app-layout">
+              <RequestSidebar
+                requests={unassignedRequests}
+                totalCount={state.requests.length}
+              />
 
-          <div className="main-content">
-            <CalendarHeader
-              weekLabel={weekLabel}
-              isCurrentWeek={isCurrentWeek}
-              onPrevWeek={goToPreviousWeek}
-              onNextWeek={goToNextWeek}
-              onToday={goToToday}
-            />
-            <CalendarGrid
-              fields={state.fields}
-              assignments={state.assignments}
-              weekDays={weekDays}
-              onEventClick={handleEventClick}
-            />
-          </div>
-        </div>
+              <div className="main-content">
+                <CalendarHeader
+                  weekLabel={weekLabel}
+                  isCurrentWeek={isCurrentWeek}
+                  onPrevWeek={goToPreviousWeek}
+                  onNextWeek={goToNextWeek}
+                  onToday={goToToday}
+                  weekDays={weekDays}
+                  currentDay={selectedDay}
+                  onDaySelect={setSelectedDay}
+                />
+                <CalendarGrid
+                  fields={state.fields}
+                  assignments={state.assignments}
+                  weekDays={weekDays}
+                  currentDay={selectedDay}
+                  onEventClick={handleEventClick}
+                />
+              </div>
+            </div>
+          </DndContext>
         </>
       )}
 

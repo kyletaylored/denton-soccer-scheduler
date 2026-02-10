@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { TIME_SLOTS, getEventGridRow, getEventRowSpan, getFieldColumn } from '../../utils/calendarHelpers.js';
 import { formatDayHeader } from '../../utils/dateHelpers.js';
 import { EventCard } from './EventCard.jsx';
+import { TimeSlotCell } from './TimeSlotCell.jsx';
 import '../../styles/calendar.css';
 import '../../styles/colors.css';
 
@@ -49,9 +50,10 @@ function parseEventStartTime(event) {
  * @param {Array} props.fields - Array of field objects
  * @param {Array} props.assignments - Array of assignment objects
  * @param {Array} props.weekDays - Array of 7 Date objects for the current week
+ * @param {Date} props.currentDay - Currently selected day
  * @param {Function} props.onEventClick - Event click handler
  */
-export function CalendarGrid({ fields, assignments, weekDays, onEventClick }) {
+export function CalendarGrid({ fields, assignments, weekDays, currentDay, onEventClick }) {
   // Handle empty fields case
   if (!fields || fields.length === 0) {
     return (
@@ -61,20 +63,22 @@ export function CalendarGrid({ fields, assignments, weekDays, onEventClick }) {
     );
   }
 
-  // Filter assignments to only those in the current week
+  // Filter assignments to only those on the current day
   const visibleAssignments = useMemo(() => {
-    if (!assignments || !weekDays || weekDays.length === 0) {
+    if (!assignments || !currentDay) {
       return [];
     }
 
-    const weekStart = weekDays[0];
-    const weekEnd = weekDays[6];
+    const dayStr = currentDay.toISOString().split('T')[0];
 
     return assignments.filter(assignment => {
-      const eventDate = new Date(assignment.date);
-      return eventDate >= weekStart && eventDate <= weekEnd;
+      const eventDate = new Date(assignment.date).toISOString().split('T')[0];
+      return eventDate === dayStr;
     });
-  }, [assignments, weekDays]);
+  }, [assignments, currentDay]);
+
+  // Format current day as ISO date string for TimeSlotCell
+  const currentDayStr = currentDay ? currentDay.toISOString().split('T')[0] : '';
 
   return (
     <div
@@ -113,15 +117,15 @@ export function CalendarGrid({ fields, assignments, weekDays, onEventClick }) {
 
             {/* Time slot cells for each field (columns 2+) */}
             {fields.map((field, fieldIndex) => (
-              <div
+              <TimeSlotCell
                 key={`${slot.hour}-${slot.minute}-${field.id}`}
-                className={`time-slot ${isHourStart ? 'hour-start' : 'half-hour'}`}
+                fieldId={field.id}
+                fieldName={field.name}
+                time={`${slot.hour}:${slot.minute.toString().padStart(2, '0')}`}
+                day={currentDayStr}
+                isHourStart={isHourStart}
                 style={{ gridRow, gridColumn: fieldIndex + 2 }}
-                data-field-id={field.id}
-                data-time={`${slot.hour}:${slot.minute.toString().padStart(2, '0')}`}
-              >
-                {/* Empty cell - events will be rendered here in Plan 03-02 */}
-              </div>
+              />
             ))}
           </div>
         );

@@ -384,3 +384,27 @@
   font-size: 0.85rem;
 }
 .btn-secondary:hover { background: #f0f0f0; }
+
+/* Unassign Zone */
+.unassign-zone {
+  margin-top: 0.75rem;
+  padding: 1rem;
+  border: 2px dashed #ccc;
+  border-radius: 6px;
+  text-align: center;
+  color: #999;
+  font-size: 0.8rem;
+  transition: all 200ms ease;
+}
+
+.unassign-zone.drag-over {
+  border-color: #e65100;
+  background: #fff3e0;
+  color: #e65100;
+}
+
+/* Drag-over state for time slots */
+.time-slot.drag-over {
+  background: #e3f2fd;
+  border: 2px solid #1976d2;
+}
