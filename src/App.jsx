@@ -2,9 +2,13 @@ import { useState, useEffect } from 'react';
 import { useAuth } from './hooks/useAuth.js';
 import { useScheduleState } from './hooks/useScheduleState.js';
 import { useAutoSave } from './hooks/useAutoSave.js';
+import { useWeekNavigation } from './hooks/useWeekNavigation.js';
 import { fetchSchedule, fetchFields, fetchRequests } from './services/api.js';
 import { RequestSidebar } from './components/RequestSidebar.jsx';
 import { SaveStatusBar } from './components/SaveStatusBar.jsx';
+import { CalendarGrid } from './components/Calendar/CalendarGrid.jsx';
+import { CalendarHeader } from './components/Calendar/CalendarHeader.jsx';
+import './styles/colors.css';
 import './App.css';
 
 function App() {
@@ -22,6 +26,24 @@ function App() {
     delay: 5000,
     enabled: isAuthenticated,
   });
+
+  // Week navigation for calendar
+  const {
+    currentWeekStart,
+    weekDays,
+    weekLabel,
+    isCurrentWeek,
+    goToPreviousWeek,
+    goToNextWeek,
+    goToToday,
+  } = useWeekNavigation();
+
+  // Event click handler (modal will be added in Plan 03-03)
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const handleEventClick = (event) => {
+    setSelectedEvent(event);
+    // Modal rendering will be added in Plan 03-03
+  };
 
   // Fetch data when authenticated
   useEffect(() => {
@@ -132,22 +154,19 @@ function App() {
           />
 
           <div className="main-content">
-            <div className="data-display">
-              <div className="data-item">
-                <h3>Schedule</h3>
-                <p>{state.assignments.length} assignments</p>
-              </div>
-
-              <div className="data-item">
-                <h3>Fields</h3>
-                <p>{state.fields.length} available</p>
-              </div>
-
-              <div className="data-item">
-                <h3>Requests</h3>
-                <p>{state.requests.length} pending</p>
-              </div>
-            </div>
+            <CalendarHeader
+              weekLabel={weekLabel}
+              isCurrentWeek={isCurrentWeek}
+              onPrevWeek={goToPreviousWeek}
+              onNextWeek={goToNextWeek}
+              onToday={goToToday}
+            />
+            <CalendarGrid
+              fields={state.fields}
+              assignments={state.assignments}
+              weekDays={weekDays}
+              onEventClick={handleEventClick}
+            />
           </div>
         </div>
         </>
