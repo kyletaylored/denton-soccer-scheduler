@@ -50,10 +50,12 @@ Plans:
   3. Visual indicator shows when there are unsaved changes
   4. Failed saves automatically roll back UI to previous state with error message
   5. Successful saves display "Last saved" timestamp
-**Plans**: TBD
+**Plans**: 3 plans in 3 waves
 
 Plans:
-- [ ] 02-01: [Brief description]
+- [ ] 02-01-PLAN.md — State foundation: schedule reducer, useScheduleState hook, and App.jsx integration with loading spinner
+- [ ] 02-02-PLAN.md — Request import: RequestCard/RequestSidebar components with unassigned filtering and sidebar layout
+- [ ] 02-03-PLAN.md — Auto-save and dirty tracking: useDebounce, useAutoSave hooks, SaveStatusBar with rollback on failure
 
 ### Phase 3: Calendar Visualization
 **Goal**: Admin can view schedule as a visual calendar grid with event details
@@ -142,7 +144,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Backend Foundation | 4/4 | ✓ Complete | 2026-02-10 |
-| 2. State & Data Flow | 0/TBD | Not started | - |
+| 2. State & Data Flow | 0/3 | Planned | - |
 | 3. Calendar Visualization | 0/TBD | Not started | - |
 | 4. Drag-Drop Scheduling | 0/TBD | Not started | - |
 | 5. Validation & Rules | 0/TBD | Not started | - |
