@@ -1,0 +1,426 @@
+/**
+ * Public Schedule View Styles
+ * Mobile-first responsive design with 768px breakpoint
+ * Mobile: list view, Desktop: calendar grid view
+ */
+
+/* ======================
+   Mobile-First Base Styles
+   ====================== */
+
+.public-schedule-container {
+  padding: 1rem;
+  max-width: 100%;
+  min-height: 100vh;
+  background: #f8f9fa;
+}
+
+/* Header */
+.public-header {
+  text-align: center;
+  background: white;
+  padding: 1.5rem 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1rem;
+}
+
+.public-header h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+  color: #1976d2;
+}
+
+.public-header .subtitle {
+  margin: 0 0 0.25rem 0;
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.public-header .timezone-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #888;
+  font-style: italic;
+}
+
+/* Schedule Filters */
+.schedule-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.filter-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.filter-group select {
+  min-height: 44px; /* Touch target */
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  background: white;
+  cursor: pointer;
+}
+
+.filter-group select:focus {
+  outline: 2px solid #1976d2;
+  outline-offset: 1px;
+}
+
+.clear-filters-btn {
+  padding: 0.5rem 1rem;
+  background: #f44336;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.clear-filters-btn:hover {
+  background: #d32f2f;
+}
+
+/* Week Navigation */
+.public-week-nav {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.public-week-nav button {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+  min-height: 44px; /* Touch target */
+}
+
+.public-week-nav button:hover {
+  background: #f0f0f0;
+}
+
+.public-week-nav .week-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+/* Day Tabs */
+.public-day-tabs {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.25rem;
+}
+
+.public-day-tabs .day-tab {
+  padding: 0.5rem 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+  min-width: fit-content;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.public-day-tabs .day-tab:hover {
+  background: #f0f0f0;
+}
+
+.public-day-tabs .day-tab.active {
+  background: #1976d2;
+  color: white;
+  border-color: #1976d2;
+  font-weight: 600;
+}
+
+/* Mobile Schedule List (visible on mobile) */
+.mobile-schedule-list {
+  display: block;
+}
+
+.date-group {
+  margin-bottom: 1.5rem;
+}
+
+.date-header {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1976d2;
+  border-bottom: 2px solid #1976d2;
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.schedule-list-item {
+  background: white;
+  border-left: 4px solid;
+  border-radius: 4px;
+  padding: 1rem;
+  min-height: 80px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.schedule-list-item .event-time {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #1976d2;
+}
+
+.schedule-list-item .event-team {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #333;
+}
+
+.schedule-list-item .event-field {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.schedule-list-item .event-division-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.8;
+  margin-top: 0.25rem;
+}
+
+/* Public Calendar Grid (hidden on mobile) */
+.public-calendar-grid {
+  display: none;
+}
+
+/* Public Time Slot (read-only, no hover effects) */
+.public-time-slot {
+  background: white;
+  position: relative;
+  min-height: 48px;
+  border-top: 1px dashed #e8e8e8;
+}
+
+.public-time-slot.hour-start {
+  border-top: 1px solid #ccc;
+}
+
+/* Public Event Card (read-only, no cursor) */
+.public-event-card {
+  position: relative;
+  padding: 4px 6px;
+  border-radius: 3px;
+  border-left: 3px solid;
+  overflow: hidden;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.public-event-card .event-team {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.public-event-card .event-division {
+  font-size: 0.65rem;
+  opacity: 0.8;
+}
+
+.public-event-card .event-time-range {
+  font-size: 0.65rem;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+/* Last Updated */
+.last-updated {
+  text-align: center;
+  color: #888;
+  font-size: 0.85rem;
+  margin: 1rem 0;
+}
+
+/* Footer */
+.public-footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  margin-top: 2rem;
+}
+
+.public-footer a {
+  color: #1976d2;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.public-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Loading State */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  gap: 1rem;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e0e0e0;
+  border-top-color: #1976d2;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Error State */
+.error-container {
+  text-align: center;
+  padding: 2rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin: 2rem auto;
+  max-width: 500px;
+}
+
+.error-container h2 {
+  color: #f44336;
+  margin-bottom: 1rem;
+}
+
+.error-container button {
+  margin-top: 1rem;
+  padding: 0.5rem 1.5rem;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.error-container button:hover {
+  background: #1565c0;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #666;
+  font-size: 1rem;
+}
+
+/* ======================
+   Tablet/Desktop Breakpoint
+   ====================== */
+
+@media (min-width: 768px) {
+  .public-schedule-container {
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .public-header h1 {
+    font-size: 2rem;
+  }
+
+  .schedule-filters {
+    flex-direction: row;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .filter-group {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .filter-group select {
+    min-width: 200px;
+  }
+
+  .public-day-tabs {
+    overflow-x: visible;
+  }
+
+  .public-day-tabs .day-tab {
+    padding: 0.6rem 1.2rem;
+  }
+
+  /* Hide mobile list, show calendar grid */
+  .mobile-schedule-list {
+    display: none;
+  }
+
+  .public-calendar-grid {
+    display: grid;
+    grid-template-columns: 80px repeat(var(--field-count), minmax(120px, 1fr));
+    grid-template-rows: 48px repeat(14, 48px);
+    gap: 1px;
+    background-color: #e0e0e0;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    overflow-x: auto;
+    margin-bottom: 1rem;
+  }
+}
+
+/* ======================
+   Large Desktop
+   ====================== */
+
+@media (min-width: 1200px) {
+  .public-header h1 {
+    font-size: 2.5rem;
+  }
+}
