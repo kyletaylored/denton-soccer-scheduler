@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-09)
 ## Current Position
 
 Phase: 5 of 7 (Validation Rules)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: ✓ Complete
-Last activity: 2026-02-11 — Completed Phase 5 plan 05-01 (Core Validation Engine)
+Last activity: 2026-02-11 — Completed Phase 5 plan 05-02 (Conflict Panel UI & Auto-Save Blocking)
 
-Progress: [████████░░] ~80%
+Progress: [████████░░] ~83%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 14
+- Total plans completed: 15
 - Average duration: 2.6 min
-- Total execution time: 0.69 hours
+- Total execution time: 0.73 hours
 
 **By Phase:**
 
@@ -31,11 +31,11 @@ Progress: [████████░░] ~80%
 | 02-state-data-flow | 3 | 5 min | 1.7 min |
 | 03-calendar-visualization | 3 | 6 min | 2.0 min |
 | 04-drag-drop-scheduling | 3 | 7.8 min | 2.6 min |
-| 05-validation-rules | 1 | 5 min | 5.0 min |
+| 05-validation-rules | 2 | 7.4 min | 3.7 min |
 
 **Recent Trend:**
-- Last 5 plans: 04-01 (2.4 min), 04-02 (3.3 min), 04-03 (2.1 min), 05-01 (5.0 min)
-- Trend: Excellent velocity, TDD plan slightly longer due to test setup but still under 6 minutes
+- Last 5 plans: 04-02 (3.3 min), 04-03 (2.1 min), 05-01 (5.0 min), 05-02 (2.4 min)
+- Trend: Excellent velocity, phase 5 averaging under 4 minutes per plan
 
 *Updated after each plan completion*
 
@@ -88,6 +88,11 @@ Recent decisions affecting current work:
 - **05-01:** Use synchronous data.current mutation in onDragOver to avoid race conditions with isOver state changes
 - **05-01:** Default droppable isValid to true so slots without evaluation show as valid
 - **05-01:** Add vitest as test framework (Vite-native, faster than Jest for ESM projects)
+- **05-02:** Place ConflictPanel between SaveStatusBar and undo-redo toolbar for visual hierarchy
+- **05-02:** Use same hasConflicts variable in both guard clause and debounce effect for consistency
+- **05-02:** Block manual "Save now" button with same guard as auto-save to prevent any save when conflicts exist
+- **05-02:** Keep undo/redo enabled when conflicts exist so users can undo their way out
+- **05-02:** Server conflict handling returns structured error message (client ready for future BACKEND-07)
 
 ### Pending Todos
 
@@ -100,8 +105,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-11
-Stopped at: Completed 05-01-PLAN.md (Core Validation Engine)
-Resume file: .planning/phases/05-validation-rules/05-01-SUMMARY.md
+Stopped at: Completed 05-02-PLAN.md (Conflict Panel UI & Auto-Save Blocking)
+Resume file: .planning/phases/05-validation-rules/05-02-SUMMARY.md
 
 ## Phase 01 Status
 
@@ -154,9 +159,9 @@ Completed:
 
 Completed:
 - ✓ Core validation engine with time overlap detection and field restrictions (05-01)
+- ✓ Conflict panel UI with auto-save blocking (05-02)
 
 In Progress:
-- [ ] Conflict panel UI (05-02)
-- [ ] Auto-save blocking when conflicts exist (05-03)
+- [ ] Future enhancements (05-03 if needed)
 
-**Current status:** Validation engine complete with TDD coverage (24 tests). Real-time drag validation shows green checkmark for valid drops, red X for invalid (time overlaps or field restrictions). Conflicts array automatically maintained in state. Self-overlap excluded when rescheduling. Next: conflict panel UI and auto-save blocking.
+**Current status:** Validation engine complete with TDD coverage (24 tests). Real-time drag validation shows green checkmark for valid drops, red X for invalid. ConflictPanel displays all scheduling conflicts with accessible UI (role="alert", type badges). Auto-save blocked when conflicts exist (hasConflicts guard). SaveStatusBar shows "Save blocked" warning. Undo/redo remains enabled. Server conflict response handling ready for BACKEND-07. Phase 5 core functionality complete.
