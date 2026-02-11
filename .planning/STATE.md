@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-09)
 ## Current Position
 
 Phase: 6 of 7 (Public View)
-Plan: 1 of 2 in current phase
+Plan: 2 of 2 in current phase
 Status: ✓ Complete
-Last activity: 2026-02-11 — Completed Phase 6 plan 06-01 (Routing Foundation)
+Last activity: 2026-02-11 — Completed Phase 6 plan 06-02 (Public Schedule View)
 
-Progress: [█████████░] ~88%
+Progress: [█████████░] ~94%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 16
+- Total plans completed: 17
 - Average duration: 2.6 min
-- Total execution time: 0.78 hours
+- Total execution time: 0.83 hours
 
 **By Phase:**
 
@@ -32,10 +32,10 @@ Progress: [█████████░] ~88%
 | 03-calendar-visualization | 3 | 6 min | 2.0 min |
 | 04-drag-drop-scheduling | 3 | 7.8 min | 2.6 min |
 | 05-validation-rules | 2 | 7.4 min | 3.7 min |
-| 06-public-view | 1 | 2.8 min | 2.8 min |
+| 06-public-view | 2 | 5.8 min | 2.9 min |
 
 **Recent Trend:**
-- Last 5 plans: 04-03 (2.1 min), 05-01 (5.0 min), 05-02 (2.4 min), 06-01 (2.8 min)
+- Last 5 plans: 05-01 (5.0 min), 05-02 (2.4 min), 06-01 (2.8 min), 06-02 (3.0 min)
 - Trend: Consistent velocity, excellent execution speed maintained
 
 *Updated after each plan completion*
@@ -98,6 +98,10 @@ Recent decisions affecting current work:
 - **06-01:** Delete App.jsx entirely rather than keeping as re-export wrapper
 - **06-01:** Place AdminRoute.jsx in routes/ subdirectory with updated import paths
 - **06-01:** Root (/) redirects to /public, unknown paths also redirect to /public
+- **06-02:** Use CSS-only responsive toggle (display: none/block) instead of JavaScript window.innerWidth for layout switching
+- **06-02:** Both mobile list and desktop calendar always render in DOM; CSS controls visibility at 768px breakpoint
+- **06-02:** 30-second polling interval for auto-refresh balances freshness with server load
+- **06-02:** Natural sort for divisions (parse number from string) ensures U6 < U10 < U16 order
 
 ### Pending Todos
 
@@ -110,8 +114,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-11
-Stopped at: Completed 06-01-PLAN.md (Routing Foundation)
-Resume file: .planning/phases/06-public-view/06-01-SUMMARY.md
+Stopped at: Completed 06-02-PLAN.md (Public Schedule View)
+Resume file: .planning/phases/06-public-view/06-02-SUMMARY.md
 
 ## Phase 01 Status
 
@@ -173,12 +177,10 @@ In Progress:
 
 ## Phase 06 Status
 
-**Phase 06 (Public View) is IN PROGRESS.**
+**Phase 06 (Public View) is COMPLETE.**
 
 Completed:
 - ✓ Routing foundation with multi-route architecture (06-01)
+- ✓ Public schedule view with responsive layout and auto-refresh (06-02)
 
-In Progress:
-- [ ] Public schedule view implementation (06-02)
-
-**Current status:** Multi-route architecture established with react-router-dom v7. BrowserRouter configured with /admin (existing admin dashboard), /public (placeholder), and root redirect to /public. AdminRoute.jsx contains all admin functionality from App.jsx with updated import paths. App.jsx deleted (clean break). All routes verified working. Admin functionality (auth, drag-drop, save, validation) remains fully functional at /admin. Ready for PUBLIC-01 (public view) implementation.
+**Phase goal achieved:** Public schedule view fully functional at /public with mobile-responsive design, team/division filters, 30-second auto-refresh polling, and week navigation. All PUBLIC-01 through PUBLIC-08 requirements satisfied. No authentication required. Admin functionality at /admin completely unaffected.
