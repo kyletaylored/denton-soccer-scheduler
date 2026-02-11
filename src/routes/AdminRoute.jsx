@@ -1,22 +1,22 @@
 import { useState, useEffect } from 'react';
 import { DndContext, DragOverlay, PointerSensor, KeyboardSensor, useSensor, useSensors, pointerWithin, rectIntersection } from '@dnd-kit/core';
-import { useAuth } from './hooks/useAuth.js';
-import { useScheduleState } from './hooks/useScheduleState.js';
-import { useAutoSave } from './hooks/useAutoSave.js';
-import { useWeekNavigation } from './hooks/useWeekNavigation.js';
-import { fetchSchedule, fetchFields, fetchRequests } from './services/api.js';
-import { validateDrop } from './utils/validationHelpers.js';
-import { RequestSidebar } from './components/RequestSidebar.jsx';
-import { SaveStatusBar } from './components/SaveStatusBar.jsx';
-import { ConflictPanel } from './components/ConflictPanel.jsx';
-import { CalendarGrid } from './components/Calendar/CalendarGrid.jsx';
-import { CalendarHeader } from './components/Calendar/CalendarHeader.jsx';
-import { EventDetailsModal } from './components/EventDetailsModal.jsx';
-import { DragPreview } from './components/DragPreview.jsx';
-import './styles/colors.css';
-import './App.css';
+import { useAuth } from '../hooks/useAuth.js';
+import { useScheduleState } from '../hooks/useScheduleState.js';
+import { useAutoSave } from '../hooks/useAutoSave.js';
+import { useWeekNavigation } from '../hooks/useWeekNavigation.js';
+import { fetchSchedule, fetchFields, fetchRequests } from '../services/api.js';
+import { validateDrop } from '../utils/validationHelpers.js';
+import { RequestSidebar } from '../components/RequestSidebar.jsx';
+import { SaveStatusBar } from '../components/SaveStatusBar.jsx';
+import { ConflictPanel } from '../components/ConflictPanel.jsx';
+import { CalendarGrid } from '../components/Calendar/CalendarGrid.jsx';
+import { CalendarHeader } from '../components/Calendar/CalendarHeader.jsx';
+import { EventDetailsModal } from '../components/EventDetailsModal.jsx';
+import { DragPreview } from '../components/DragPreview.jsx';
+import '../styles/colors.css';
+import '../App.css';
 
-function App() {
+function AdminRoute() {
   // Authentication state
   const { isAuthenticated, isLoading, error, login, logout } = useAuth();
 
@@ -398,4 +398,4 @@ function App() {
   );
 }
 
-export default App;
+export default AdminRoute;
