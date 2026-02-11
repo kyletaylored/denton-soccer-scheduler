@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-09)
 
 **Core value:** Administrators must be able to visually assign practice times without spreadsheet errors, and parents must instantly see accurate schedules.
-**Current focus:** Phase 4 - Drag-and-Drop Interactions
+**Current focus:** Phase 5 - Validation Rules
 
 ## Current Position
 
-Phase: 4 of 7 (Drag-and-Drop Interactions)
-Plan: 3 of 4 in current phase
+Phase: 5 of 7 (Validation Rules)
+Plan: 1 of 3 in current phase
 Status: ✓ Complete
-Last activity: 2026-02-11 — Completed Phase 4 plan 04-03 (Visual Feedback & Drop Zone Highlighting)
+Last activity: 2026-02-11 — Completed Phase 5 plan 05-01 (Core Validation Engine)
 
-Progress: [████████░░] ~78%
+Progress: [████████░░] ~80%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 13
-- Average duration: 2.5 min
-- Total execution time: 0.60 hours
+- Total plans completed: 14
+- Average duration: 2.6 min
+- Total execution time: 0.69 hours
 
 **By Phase:**
 
@@ -31,10 +31,11 @@ Progress: [████████░░] ~78%
 | 02-state-data-flow | 3 | 5 min | 1.7 min |
 | 03-calendar-visualization | 3 | 6 min | 2.0 min |
 | 04-drag-drop-scheduling | 3 | 7.8 min | 2.6 min |
+| 05-validation-rules | 1 | 5 min | 5.0 min |
 
 **Recent Trend:**
-- Last 5 plans: 03-03 (2 min), 04-01 (2.4 min), 04-02 (3.3 min), 04-03 (2.1 min)
-- Trend: Excellent velocity, consistent sub-4 minute average
+- Last 5 plans: 04-01 (2.4 min), 04-02 (3.3 min), 04-03 (2.1 min), 05-01 (5.0 min)
+- Trend: Excellent velocity, TDD plan slightly longer due to test setup but still under 6 minutes
 
 *Updated after each plan completion*
 
@@ -82,6 +83,11 @@ Recent decisions affecting current work:
 - **04-02:** Use pointerWithin + rectIntersection collision detection (precise targeting with fallback)
 - **04-03:** Use dropAnimation={null} for DragOverlay (prevents jitter since grid positioning is instant via reducer)
 - **04-03:** Render DragOverlay unconditionally with conditional children (per dnd-kit docs for proper animation)
+- **05-01:** Use strict less-than for overlap detection: adjacent events (16:00-17:00 and 17:00-18:00) do NOT overlap
+- **05-01:** Recalculate entire conflicts array on every mutation instead of incremental updates for correctness
+- **05-01:** Use synchronous data.current mutation in onDragOver to avoid race conditions with isOver state changes
+- **05-01:** Default droppable isValid to true so slots without evaluation show as valid
+- **05-01:** Add vitest as test framework (Vite-native, faster than Jest for ESM projects)
 
 ### Pending Todos
 
@@ -94,8 +100,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-11
-Stopped at: Completed 04-03-PLAN.md (Visual Feedback & Drop Zone Highlighting)
-Resume file: .planning/phases/04-drag-drop-scheduling/04-03-SUMMARY.md
+Stopped at: Completed 05-01-PLAN.md (Core Validation Engine)
+Resume file: .planning/phases/05-validation-rules/05-01-SUMMARY.md
 
 ## Phase 01 Status
 
@@ -133,14 +139,24 @@ Completed:
 
 ## Phase 04 Status
 
-**Phase 04 (Drag-and-Drop Interactions) is IN PROGRESS.**
+**Phase 04 (Drag-and-Drop Interactions) is COMPLETE.**
 
 Completed:
 - ✓ Undo/redo foundation with history tracking and keyboard shortcuts (04-01)
 - ✓ Drag-and-drop scheduling with three interaction patterns (04-02)
 - ✓ Visual feedback with ghost preview and drop zone highlighting (04-03)
 
-In Progress:
-- [ ] Conflict warnings and overlap prevention
+**Phase goal achieved:** Full drag-and-drop interaction system with undo/redo, three drop patterns (sidebar→calendar, calendar→calendar, calendar→sidebar), visual feedback with ghost preview and drop zone highlighting. All operations integrate with state management and auto-save.
 
-**Current status:** Complete drag-drop UX with visual feedback. Admin sees ghost preview following cursor during drag, drop zones highlight with color feedback (blue for time slots, orange for unassign zone), and source items show reduced opacity. Grab cursors indicate draggability. All operations integrate with undo/redo and auto-save. Next: collision detection and conflict warnings.
+## Phase 05 Status
+
+**Phase 05 (Validation Rules) is IN PROGRESS.**
+
+Completed:
+- ✓ Core validation engine with time overlap detection and field restrictions (05-01)
+
+In Progress:
+- [ ] Conflict panel UI (05-02)
+- [ ] Auto-save blocking when conflicts exist (05-03)
+
+**Current status:** Validation engine complete with TDD coverage (24 tests). Real-time drag validation shows green checkmark for valid drops, red X for invalid (time overlaps or field restrictions). Conflicts array automatically maintained in state. Self-overlap excluded when rescheduling. Next: conflict panel UI and auto-save blocking.
