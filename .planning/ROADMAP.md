@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 2: State & Data Flow** - State management, data loading, and request import
 - [ ] **Phase 3: Calendar Visualization** - Read-only calendar with event display and details
 - [x] **Phase 4: Drag-Drop Scheduling** - Interactive scheduling with undo/redo
-- [ ] **Phase 5: Validation & Rules** - Conflict detection and division rules enforcement
+- [x] **Phase 5: Validation & Rules** - Conflict detection and division rules enforcement
 - [ ] **Phase 6: Public View** - Mobile-responsive public schedule viewing
 - [ ] **Phase 7: Polish & Usability** - Final UX improvements and print support
 
@@ -107,6 +107,10 @@ Plans:
 **Plans**: 2 plans in 2 waves
 
 Plans:
+- [x] 05-01-PLAN.md — Core validation engine with TDD, real-time drag feedback, and conflict detection
+- [x] 05-02-PLAN.md — ConflictPanel UI with auto-save blocking and server validation handling
+
+Plans:
 - [ ] 05-01-PLAN.md — Core validation engine (TDD), real-time drag feedback with valid/invalid indicators, reducer conflict tracking
 - [ ] 05-02-PLAN.md — ConflictPanel UI, auto-save blocking when conflicts exist, server validation response handling
 
@@ -152,6 +156,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 2. State & Data Flow | 0/3 | Planned | - |
 | 3. Calendar Visualization | 0/3 | Planned | - |
 | 4. Drag-Drop Scheduling | 3/3 | ✓ Complete | 2026-02-10 |
-| 5. Validation & Rules | 0/TBD | Not started | - |
+| 5. Validation & Rules | 2/2 | ✓ Complete | 2026-02-11 |
 | 6. Public View | 0/TBD | Not started | - |
 | 7. Polish & Usability | 0/TBD | Not started | - |
