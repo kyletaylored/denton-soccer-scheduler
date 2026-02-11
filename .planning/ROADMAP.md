@@ -104,10 +104,11 @@ Plans:
   5. Conflict summary panel lists all violations and blocks publish until resolved
   6. System enforces division-to-field restrictions (e.g., U10 cannot use U6 fields)
   7. Server-side validation prevents saving conflicting assignments even if client bypassed
-**Plans**: TBD
+**Plans**: 2 plans in 2 waves
 
 Plans:
-- [ ] 05-01: [Brief description]
+- [ ] 05-01-PLAN.md — Core validation engine (TDD), real-time drag feedback with valid/invalid indicators, reducer conflict tracking
+- [ ] 05-02-PLAN.md — ConflictPanel UI, auto-save blocking when conflicts exist, server validation response handling
 
 ### Phase 6: Public View
 **Goal**: Parents and coaches can view schedules on mobile devices without authentication
