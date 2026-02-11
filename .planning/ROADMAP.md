@@ -124,10 +124,11 @@ Plans:
   3. Parents can filter schedule by team name or division
   4. Schedule displays as list format on mobile (<768px) and calendar grid on tablet/desktop (≥768px)
   5. Public view automatically updates when admin saves schedule changes
-**Plans**: TBD
+**Plans**: 2 plans in 2 waves
 
 Plans:
-- [ ] 06-01: [Brief description]
+- [ ] 06-01-PLAN.md — Install react-router-dom, refactor App.jsx into AdminRoute, configure BrowserRouter with /admin and /public routes
+- [ ] 06-02-PLAN.md — Build PublicRoute with responsive mobile list/desktop calendar, team/division filters, 30-second polling, week navigation
 
 ### Phase 7: Polish & Usability
 **Goal**: Application provides professional UX with print support, search, and helpful empty states
@@ -157,5 +158,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 3. Calendar Visualization | 0/3 | Planned | - |
 | 4. Drag-Drop Scheduling | 3/3 | ✓ Complete | 2026-02-10 |
 | 5. Validation & Rules | 2/2 | ✓ Complete | 2026-02-11 |
-| 6. Public View | 0/TBD | Not started | - |
+| 6. Public View | 0/2 | Planned | - |
 | 7. Polish & Usability | 0/TBD | Not started | - |
