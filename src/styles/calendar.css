@@ -145,6 +145,13 @@
   background: #fafafa;
 }
 
+/* Drop zone visual feedback during drag */
+.time-slot.drag-over {
+  background-color: #e3f2fd;
+  border: 2px dashed #1976d2;
+  transition: background-color 150ms ease, border 150ms ease;
+}
+
 /* Hour vs half-hour visual distinction */
 .time-slot.hour-start {
   border-top: 1px solid #ccc;
@@ -168,7 +175,7 @@
   padding: 2px 4px;
   border-radius: 3px;
   border-left: 3px solid;
-  cursor: pointer;
+  cursor: grab;
   overflow: hidden;
   font-size: 0.75rem;
   line-height: 1.2;
@@ -176,6 +183,14 @@
   display: flex;
   flex-direction: column;
   gap: 1px;
+}
+
+.event-card:active {
+  cursor: grabbing;
+}
+
+.event-card.dragging {
+  opacity: 0.4;
 }
 
 .event-card:hover {

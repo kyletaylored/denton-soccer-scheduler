@@ -123,6 +123,15 @@
   border-radius: 6px;
   padding: 0.75rem;
   font-size: 0.85rem;
+  cursor: grab;
+}
+
+.request-card:active {
+  cursor: grabbing;
+}
+
+.request-card[data-dragging="true"] {
+  opacity: 0.4;
 }
 
 .request-card-header {
@@ -407,4 +416,47 @@
 .time-slot.drag-over {
   background: #e3f2fd;
   border: 2px solid #1976d2;
+}
+
+/* Drag Preview (ghost overlay) */
+.drag-preview {
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  font-size: 0.8rem;
+  pointer-events: none;
+  min-width: 140px;
+  max-width: 200px;
+}
+
+.drag-preview-request {
+  background: white;
+  border: 2px solid #1976d2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.drag-preview-event {
+  border-left: 3px solid;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.drag-preview-team {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.drag-preview-division {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+.drag-preview-duration {
+  font-size: 0.7rem;
+  color: #666;
 }
