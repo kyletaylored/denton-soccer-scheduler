@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { DndContext, PointerSensor, KeyboardSensor, useSensor, useSensors, pointerWithin, rectIntersection } from '@dnd-kit/core';
+import { DndContext, DragOverlay, PointerSensor, KeyboardSensor, useSensor, useSensors, pointerWithin, rectIntersection } from '@dnd-kit/core';
 import { useAuth } from './hooks/useAuth.js';
 import { useScheduleState } from './hooks/useScheduleState.js';
 import { useAutoSave } from './hooks/useAutoSave.js';
@@ -10,6 +10,7 @@ import { SaveStatusBar } from './components/SaveStatusBar.jsx';
 import { CalendarGrid } from './components/Calendar/CalendarGrid.jsx';
 import { CalendarHeader } from './components/Calendar/CalendarHeader.jsx';
 import { EventDetailsModal } from './components/EventDetailsModal.jsx';
+import { DragPreview } from './components/DragPreview.jsx';
 import './styles/colors.css';
 import './App.css';
 
@@ -52,6 +53,9 @@ function App() {
     }
   }, [weekDays]);
 
+  // Active drag item state for DragOverlay
+  const [activeDragItem, setActiveDragItem] = useState(null);
+
   // Configure drag-and-drop sensors
   const pointerSensor = useSensor(PointerSensor, {
     activationConstraint: { distance: 8 },
@@ -66,8 +70,14 @@ function App() {
     return rectIntersection(args);
   }
 
+  // Handle drag start events
+  const handleDragStart = (event) => {
+    setActiveDragItem(event.active.data.current);
+  };
+
   // Handle drag end events
   const handleDragEnd = (event) => {
+    setActiveDragItem(null); // Clear preview first
     const { active, over } = event;
     if (!over) return; // Dropped outside any droppable
 
@@ -114,6 +124,11 @@ function App() {
       // Calendar -> Sidebar: unassign
       actions.unassignRequest(draggedItem.assignmentId);
     }
+  };
+
+  // Handle drag cancel events
+  const handleDragCancel = () => {
+    setActiveDragItem(null);
   };
 
   // Event click handler and modal state
@@ -281,7 +296,9 @@ function App() {
           <DndContext
             sensors={sensors}
             collisionDetection={customCollisionDetection}
+            onDragStart={handleDragStart}
             onDragEnd={handleDragEnd}
+            onDragCancel={handleDragCancel}
           >
             <div className="app-layout">
               <RequestSidebar
@@ -309,6 +326,9 @@ function App() {
                 />
               </div>
             </div>
+            <DragOverlay dropAnimation={null}>
+              {activeDragItem ? <DragPreview activeItem={activeDragItem} /> : null}
+            </DragOverlay>
           </DndContext>
         </>
       )}
