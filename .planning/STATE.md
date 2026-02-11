@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-09)
 ## Current Position
 
 Phase: 4 of 7 (Drag-and-Drop Interactions)
-Plan: 2 of 4 in current phase
+Plan: 3 of 4 in current phase
 Status: ✓ Complete
-Last activity: 2026-02-10 — Completed Phase 4 plan 04-02 (Drag-and-Drop Scheduling)
+Last activity: 2026-02-11 — Completed Phase 4 plan 04-03 (Visual Feedback & Drop Zone Highlighting)
 
-Progress: [████████░░] ~75%
+Progress: [████████░░] ~78%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
-- Average duration: 2.6 min
-- Total execution time: 0.56 hours
+- Total plans completed: 13
+- Average duration: 2.5 min
+- Total execution time: 0.60 hours
 
 **By Phase:**
 
@@ -30,10 +30,10 @@ Progress: [████████░░] ~75%
 | 01-backend-foundation | 4 | 18 min | 4.5 min |
 | 02-state-data-flow | 3 | 5 min | 1.7 min |
 | 03-calendar-visualization | 3 | 6 min | 2.0 min |
-| 04-drag-drop-scheduling | 2 | 5.7 min | 2.9 min |
+| 04-drag-drop-scheduling | 3 | 7.8 min | 2.6 min |
 
 **Recent Trend:**
-- Last 5 plans: 03-02 (2 min), 03-03 (2 min), 04-01 (2.4 min), 04-02 (3.3 min)
+- Last 5 plans: 03-03 (2 min), 04-01 (2.4 min), 04-02 (3.3 min), 04-03 (2.1 min)
 - Trend: Excellent velocity, consistent sub-4 minute average
 
 *Updated after each plan completion*
@@ -80,6 +80,8 @@ Recent decisions affecting current work:
 - **04-02:** Add day selector tabs instead of showing entire week on single grid (provides precise drop targeting)
 - **04-02:** Use 8px distance activation constraint for PointerSensor (prevents accidental drags when clicking)
 - **04-02:** Use pointerWithin + rectIntersection collision detection (precise targeting with fallback)
+- **04-03:** Use dropAnimation={null} for DragOverlay (prevents jitter since grid positioning is instant via reducer)
+- **04-03:** Render DragOverlay unconditionally with conditional children (per dnd-kit docs for proper animation)
 
 ### Pending Todos
 
@@ -91,9 +93,9 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-10
-Stopped at: Completed 04-02-PLAN.md (Drag-and-Drop Scheduling)
-Resume file: .planning/phases/04-drag-drop-scheduling/04-02-SUMMARY.md
+Last session: 2026-02-11
+Stopped at: Completed 04-03-PLAN.md (Visual Feedback & Drop Zone Highlighting)
+Resume file: .planning/phases/04-drag-drop-scheduling/04-03-SUMMARY.md
 
 ## Phase 01 Status
 
@@ -136,9 +138,9 @@ Completed:
 Completed:
 - ✓ Undo/redo foundation with history tracking and keyboard shortcuts (04-01)
 - ✓ Drag-and-drop scheduling with three interaction patterns (04-02)
+- ✓ Visual feedback with ghost preview and drop zone highlighting (04-03)
 
 In Progress:
-- [ ] Visual feedback and collision detection
 - [ ] Conflict warnings and overlap prevention
 
-**Current status:** Core drag-drop functionality complete. Admin can drag requests from sidebar to calendar (assign), drag events within calendar (reschedule), and drag events to sidebar (unassign). Day tabs allow precise single-day scheduling. All operations integrate with undo/redo and auto-save. Next: visual feedback during drag and collision detection.
+**Current status:** Complete drag-drop UX with visual feedback. Admin sees ghost preview following cursor during drag, drop zones highlight with color feedback (blue for time slots, orange for unassign zone), and source items show reduced opacity. Grab cursors indicate draggability. All operations integrate with undo/redo and auto-save. Next: collision detection and conflict warnings.
