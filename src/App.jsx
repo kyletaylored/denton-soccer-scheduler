@@ -8,6 +8,7 @@ import { fetchSchedule, fetchFields, fetchRequests } from './services/api.js';
 import { validateDrop } from './utils/validationHelpers.js';
 import { RequestSidebar } from './components/RequestSidebar.jsx';
 import { SaveStatusBar } from './components/SaveStatusBar.jsx';
+import { ConflictPanel } from './components/ConflictPanel.jsx';
 import { CalendarGrid } from './components/Calendar/CalendarGrid.jsx';
 import { CalendarHeader } from './components/Calendar/CalendarHeader.jsx';
 import { EventDetailsModal } from './components/EventDetailsModal.jsx';
@@ -320,6 +321,8 @@ function App() {
             onRetry={performSave}
             onManualSave={performSave}
           />
+
+          <ConflictPanel conflicts={state.conflicts} />
 
           <div className="undo-redo-toolbar">
             <button
