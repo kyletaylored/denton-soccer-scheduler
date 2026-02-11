@@ -7,6 +7,7 @@
  */
 
 import { createSnapshot } from '../utils/stateHelpers.js';
+import { detectAllConflicts } from '../utils/validationHelpers.js';
 
 /**
  * Initial state for schedule reducer
@@ -15,6 +16,7 @@ export const initialState = {
   assignments: [],     // Current schedule assignments from Schedule tab
   requests: [],        // All requests (unfiltered - filtering done in components)
   fields: [],          // Available field resources
+  conflicts: [],       // Current validation conflicts (time overlaps, field restrictions)
   lastSaved: null,     // Snapshot of last saved state (for dirty comparison)
   isDirty: false,      // Has unsaved changes flag
   isSaving: false,     // Save operation in progress
@@ -41,8 +43,8 @@ export function scheduleReducer(state, action) {
         loadError: null,
       };
 
-    case 'LOAD_DATA':
-      return {
+    case 'LOAD_DATA': {
+      const newState = {
         ...state,
         assignments: action.payload.schedule,
         requests: action.payload.requests,
@@ -55,6 +57,10 @@ export function scheduleReducer(state, action) {
         isLoading: false,
         loadError: null,
       };
+      // Recalculate conflicts after loading data
+      newState.conflicts = detectAllConflicts(newState.assignments, newState.fields);
+      return newState;
+    }
 
     case 'LOAD_ERROR':
       return {
@@ -86,12 +92,16 @@ export function scheduleReducer(state, action) {
       // Remove request from requests array
       const updatedRequests = state.requests.filter(r => r !== request);
 
-      return {
+      const newState = {
         ...state,
         assignments: [...state.assignments, newAssignment],
         requests: updatedRequests,
         isDirty: true,
       };
+
+      // Recalculate conflicts after assignment
+      newState.conflicts = detectAllConflicts(newState.assignments, state.fields);
+      return newState;
     }
 
     case 'UNASSIGN_REQUEST': {
@@ -115,12 +125,16 @@ export function scheduleReducer(state, action) {
       // Remove from assignments
       const updatedAssignments = state.assignments.filter(a => a.id !== assignmentId);
 
-      return {
+      const newState = {
         ...state,
         assignments: updatedAssignments,
         requests: [...state.requests, restoredRequest],
         isDirty: true,
       };
+
+      // Recalculate conflicts after unassignment
+      newState.conflicts = detectAllConflicts(newState.assignments, state.fields);
+      return newState;
     }
 
     case 'SAVE_START':
@@ -163,7 +177,7 @@ export function scheduleReducer(state, action) {
 
     case 'UPDATE_EVENT': {
       const { eventId, updates } = action.payload;
-      return {
+      const newState = {
         ...state,
         assignments: state.assignments.map(assignment =>
           assignment.id === eventId
@@ -172,16 +186,29 @@ export function scheduleReducer(state, action) {
         ),
         isDirty: true,
       };
+      // Recalculate conflicts after update
+      newState.conflicts = detectAllConflicts(newState.assignments, state.fields);
+      return newState;
     }
 
     case 'DELETE_EVENT': {
       const { eventId } = action.payload;
-      return {
+      const newState = {
         ...state,
         assignments: state.assignments.filter(a => a.id !== eventId),
         isDirty: true,
       };
+      // Recalculate conflicts after deletion
+      newState.conflicts = detectAllConflicts(newState.assignments, state.fields);
+      return newState;
     }
+
+    case 'VALIDATE_CONFLICTS':
+      // Explicit conflict validation (e.g., triggered by external event)
+      return {
+        ...state,
+        conflicts: detectAllConflicts(state.assignments, state.fields),
+      };
 
     default:
       return state;

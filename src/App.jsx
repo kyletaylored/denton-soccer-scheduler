@@ -5,6 +5,7 @@ import { useScheduleState } from './hooks/useScheduleState.js';
 import { useAutoSave } from './hooks/useAutoSave.js';
 import { useWeekNavigation } from './hooks/useWeekNavigation.js';
 import { fetchSchedule, fetchFields, fetchRequests } from './services/api.js';
+import { validateDrop } from './utils/validationHelpers.js';
 import { RequestSidebar } from './components/RequestSidebar.jsx';
 import { SaveStatusBar } from './components/SaveStatusBar.jsx';
 import { CalendarGrid } from './components/Calendar/CalendarGrid.jsx';
@@ -75,6 +76,47 @@ function App() {
     setActiveDragItem(event.active.data.current);
   };
 
+  // Handle drag over events for real-time validation
+  const handleDragOver = (event) => {
+    const { active, over } = event;
+    if (!over || over.data.current.type !== 'calendar-slot') return;
+
+    const draggedItem = active.data.current;
+    const dropTarget = over.data.current;
+
+    // Get division and duration from dragged item
+    const division = draggedItem.type === 'unassigned-request'
+      ? draggedItem.request.division
+      : draggedItem.event.division;
+    const duration = draggedItem.type === 'unassigned-request'
+      ? (draggedItem.request.duration || 60)
+      : (draggedItem.event.duration || 60);
+
+    // Calculate end time
+    const [h, m] = dropTarget.time.split(':').map(Number);
+    const endMin = h * 60 + m + duration;
+    const endTime = `${Math.floor(endMin / 60)}:${(endMin % 60).toString().padStart(2, '0')}`;
+
+    // Build hypothetical assignment
+    const hypothetical = {
+      fieldId: dropTarget.fieldId,
+      date: dropTarget.day,
+      startTime: dropTarget.time,
+      endTime,
+      division,
+    };
+
+    // Exclude self when rescheduling (assignmentId is set for assigned-event type)
+    const excludeId = draggedItem.assignmentId || null;
+
+    // Validate
+    const result = validateDrop(hypothetical, state.assignments, state.fields, excludeId);
+
+    // Store in droppable data.current (synchronous, avoids race conditions)
+    dropTarget.isValid = result.isValid;
+    dropTarget.conflictReason = result.reason;
+  };
+
   // Handle drag end events
   const handleDragEnd = (event) => {
     setActiveDragItem(null); // Clear preview first
@@ -83,6 +125,11 @@ function App() {
 
     const draggedItem = active.data.current;
     const dropTarget = over.data.current;
+
+    // Check if drop is valid (set by onDragOver)
+    if (dropTarget.type === 'calendar-slot' && dropTarget.isValid === false) {
+      return; // Prevent invalid drop silently (visual feedback already shown during drag)
+    }
 
     if (draggedItem.type === 'unassigned-request' && dropTarget.type === 'calendar-slot') {
       // Sidebar -> Calendar: assign request
@@ -297,6 +344,7 @@ function App() {
             sensors={sensors}
             collisionDetection={customCollisionDetection}
             onDragStart={handleDragStart}
+            onDragOver={handleDragOver}
             onDragEnd={handleDragEnd}
             onDragCancel={handleDragCancel}
           >
