@@ -308,6 +308,11 @@
   color: #c62828;
 }
 
+.save-status-bar.conflict {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
 .save-status-bar.dirty {
   background: #fff3e0;
   color: #e65100;

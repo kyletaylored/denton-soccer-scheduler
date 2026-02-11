@@ -46,6 +46,7 @@ function formatTimeAgo(isoString) {
  * @param {boolean} props.isSaving - Save in progress
  * @param {string|null} props.saveError - Last save error message
  * @param {string|null} props.lastSavedAt - ISO timestamp of last successful save
+ * @param {boolean} props.hasConflicts - Scheduling conflicts exist
  * @param {function} props.onRetry - Callback to retry failed save
  * @param {function} props.onManualSave - Callback to trigger immediate save
  */
@@ -54,10 +55,11 @@ export function SaveStatusBar({
   isSaving,
   saveError,
   lastSavedAt,
+  hasConflicts,
   onRetry,
   onManualSave,
 }) {
-  // State priority order: Saving > Error > Dirty > Saved > Hidden
+  // State priority order: Saving > Error > Conflicts > Dirty > Saved > Hidden
 
   // 1. Saving state
   if (isSaving) {
@@ -84,7 +86,19 @@ export function SaveStatusBar({
     );
   }
 
-  // 3. Dirty state (unsaved changes)
+  // 3. Conflict blocked state (cannot save)
+  if (hasConflicts) {
+    return (
+      <div className="save-status-bar conflict">
+        <span className="status-icon">&#9888;</span>
+        <span className="status-message">
+          Save blocked — resolve conflicts first
+        </span>
+      </div>
+    );
+  }
+
+  // 4. Dirty state (unsaved changes)
   if (isDirty) {
     return (
       <div className="save-status-bar dirty">
@@ -95,7 +109,7 @@ export function SaveStatusBar({
     );
   }
 
-  // 4. Saved state (show last saved timestamp)
+  // 5. Saved state (show last saved timestamp)
   if (lastSavedAt) {
     return (
       <div className="save-status-bar saved">
@@ -105,6 +119,6 @@ export function SaveStatusBar({
     );
   }
 
-  // 5. Default state - no bar shown
+  // 6. Default state - no bar shown
   return null;
 }

@@ -261,6 +261,15 @@ export async function saveSchedule(assignments) {
       assignments,
     });
 
+    // Handle server-side conflict detection
+    if (result.conflicts && result.conflicts.length > 0) {
+      return {
+        success: false,
+        message: `Server detected ${result.conflicts.length} conflict(s). ${result.message || ''}`,
+        conflicts: result.conflicts,
+      };
+    }
+
     return result;
   } catch (error) {
     return {

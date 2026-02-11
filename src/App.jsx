@@ -27,7 +27,7 @@ function App() {
   const { state, actions, canUndo, canRedo } = useScheduleState();
 
   // Auto-save functionality
-  const { performSave } = useAutoSave(state, actions, {
+  const { performSave, hasConflicts } = useAutoSave(state, actions, {
     delay: 5000,
     enabled: isAuthenticated,
   });
@@ -318,6 +318,7 @@ function App() {
             isSaving={state.isSaving}
             saveError={state.saveError}
             lastSavedAt={state.lastSavedAt}
+            hasConflicts={hasConflicts}
             onRetry={performSave}
             onManualSave={performSave}
           />
