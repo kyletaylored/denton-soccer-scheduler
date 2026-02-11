@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-09)
 
 **Core value:** Administrators must be able to visually assign practice times without spreadsheet errors, and parents must instantly see accurate schedules.
-**Current focus:** Phase 5 - Validation Rules
+**Current focus:** Phase 6 - Public View
 
 ## Current Position
 
-Phase: 5 of 7 (Validation Rules)
-Plan: 2 of 3 in current phase
+Phase: 6 of 7 (Public View)
+Plan: 1 of 2 in current phase
 Status: ✓ Complete
-Last activity: 2026-02-11 — Completed Phase 5 plan 05-02 (Conflict Panel UI & Auto-Save Blocking)
+Last activity: 2026-02-11 — Completed Phase 6 plan 06-01 (Routing Foundation)
 
-Progress: [████████░░] ~83%
+Progress: [█████████░] ~88%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 15
+- Total plans completed: 16
 - Average duration: 2.6 min
-- Total execution time: 0.73 hours
+- Total execution time: 0.78 hours
 
 **By Phase:**
 
@@ -32,10 +32,11 @@ Progress: [████████░░] ~83%
 | 03-calendar-visualization | 3 | 6 min | 2.0 min |
 | 04-drag-drop-scheduling | 3 | 7.8 min | 2.6 min |
 | 05-validation-rules | 2 | 7.4 min | 3.7 min |
+| 06-public-view | 1 | 2.8 min | 2.8 min |
 
 **Recent Trend:**
-- Last 5 plans: 04-02 (3.3 min), 04-03 (2.1 min), 05-01 (5.0 min), 05-02 (2.4 min)
-- Trend: Excellent velocity, phase 5 averaging under 4 minutes per plan
+- Last 5 plans: 04-03 (2.1 min), 05-01 (5.0 min), 05-02 (2.4 min), 06-01 (2.8 min)
+- Trend: Consistent velocity, excellent execution speed maintained
 
 *Updated after each plan completion*
 
@@ -93,6 +94,10 @@ Recent decisions affecting current work:
 - **05-02:** Block manual "Save now" button with same guard as auto-save to prevent any save when conflicts exist
 - **05-02:** Keep undo/redo enabled when conflicts exist so users can undo their way out
 - **05-02:** Server conflict handling returns structured error message (client ready for future BACKEND-07)
+- **06-01:** Use BrowserRouter for client-side routing with /admin, /public, and root redirect
+- **06-01:** Delete App.jsx entirely rather than keeping as re-export wrapper
+- **06-01:** Place AdminRoute.jsx in routes/ subdirectory with updated import paths
+- **06-01:** Root (/) redirects to /public, unknown paths also redirect to /public
 
 ### Pending Todos
 
@@ -105,8 +110,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-11
-Stopped at: Completed 05-02-PLAN.md (Conflict Panel UI & Auto-Save Blocking)
-Resume file: .planning/phases/05-validation-rules/05-02-SUMMARY.md
+Stopped at: Completed 06-01-PLAN.md (Routing Foundation)
+Resume file: .planning/phases/06-public-view/06-01-SUMMARY.md
 
 ## Phase 01 Status
 
@@ -165,3 +170,15 @@ In Progress:
 - [ ] Future enhancements (05-03 if needed)
 
 **Current status:** Validation engine complete with TDD coverage (24 tests). Real-time drag validation shows green checkmark for valid drops, red X for invalid. ConflictPanel displays all scheduling conflicts with accessible UI (role="alert", type badges). Auto-save blocked when conflicts exist (hasConflicts guard). SaveStatusBar shows "Save blocked" warning. Undo/redo remains enabled. Server conflict response handling ready for BACKEND-07. Phase 5 core functionality complete.
+
+## Phase 06 Status
+
+**Phase 06 (Public View) is IN PROGRESS.**
+
+Completed:
+- ✓ Routing foundation with multi-route architecture (06-01)
+
+In Progress:
+- [ ] Public schedule view implementation (06-02)
+
+**Current status:** Multi-route architecture established with react-router-dom v7. BrowserRouter configured with /admin (existing admin dashboard), /public (placeholder), and root redirect to /public. AdminRoute.jsx contains all admin functionality from App.jsx with updated import paths. App.jsx deleted (clean break). All routes verified working. Admin functionality (auth, drag-drop, save, validation) remains fully functional at /admin. Ready for PUBLIC-01 (public view) implementation.
