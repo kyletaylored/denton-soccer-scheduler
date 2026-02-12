@@ -160,26 +160,90 @@ export async function fetchSchedule() {
 }
 
 /**
+ * Normalize field data from API response
+ * Transforms space-separated property names to camelCase
+ */
+function normalizeField(field) {
+  return {
+    id: field['Field ID'],
+    name: field['Field Name'],
+    capacity: field['Capacity'],
+    allowedDivisions: field['Allowed Divisions'] ? field['Allowed Divisions'].split(',').map(d => d.trim()) : []
+  };
+}
+
+/**
  * Fetch all field resources from Google Sheets.
  *
  * @returns {Promise<Array<object>>} Array of field resources
  *
  * Field structure:
  * {
- *   fieldId: string,
- *   fieldName: string,
- *   capacity: number,
- *   allowedDivisions: string
+ *   id: string,
+ *   name: string,
+ *   capacity: string,
+ *   allowedDivisions: string[]
  * }
  */
 export async function fetchFields() {
   try {
     const data = await apiGet('getFields');
-    return Array.isArray(data) ? data : [];
+    if (Array.isArray(data)) {
+      return data.map(normalizeField);
+    }
+    return [];
   } catch (error) {
     console.error('Failed to fetch fields:', error);
     return { error: error.message };
   }
+}
+
+/**
+ * Normalize request data from API response
+ * Transforms space-separated property names to camelCase
+ * Calculates duration from start/end times
+ */
+function normalizeRequest(request) {
+  // Parse time from ISO string (format: "1899-12-31T01:30:00.000Z")
+  const parseTime = (isoString) => {
+    if (!isoString) return null;
+    const date = new Date(isoString);
+    const hours = date.getUTCHours();
+    const minutes = date.getUTCMinutes();
+    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+  };
+
+  // Calculate duration in minutes from start/end times
+  const calculateDuration = (startIso, endIso) => {
+    if (!startIso || !endIso) return 60; // Default 60 minutes
+    const start = new Date(startIso);
+    const end = new Date(endIso);
+    return (end - start) / (1000 * 60); // Convert ms to minutes
+  };
+
+  const firstStartTime = parseTime(request['Practice Start Time (First choice)']);
+  const firstEndTime = parseTime(request['Practice End Time (First choice)']);
+  const duration = calculateDuration(
+    request['Practice Start Time (First choice)'],
+    request['Practice End Time (First choice)']
+  );
+
+  return {
+    id: request['Team Name'], // Use team name as ID since no unique ID provided
+    teamName: request['Team Name'],
+    division: request['Age Division'],
+    coachName: request['Coach Name (First and Last)'],
+    coachEmail: request['Coach Email'],
+    firstPreference: request['Practice Days (first choice)'],
+    firstStartTime: firstStartTime,
+    firstEndTime: firstEndTime,
+    secondPreference: request['Practice Days (second choice)'],
+    secondStartTime: parseTime(request['Practice Start Time (second choice)']),
+    secondEndTime: parseTime(request['Practice End Time (second choice)']),
+    duration: duration,
+    notes: request['Comments'] || '',
+    status: request['Status'] || ''
+  };
 }
 
 /**
@@ -189,12 +253,17 @@ export async function fetchFields() {
  *
  * Request structure:
  * {
+ *   id: string,
  *   teamName: string,
  *   division: string,
  *   coachName: string,
  *   coachEmail: string,
- *   preferredDay: string,
- *   preferredTime: string,
+ *   firstPreference: string,
+ *   firstStartTime: string,
+ *   firstEndTime: string,
+ *   secondPreference: string,
+ *   secondStartTime: string,
+ *   secondEndTime: string,
  *   duration: number,
  *   notes: string,
  *   status: string
@@ -203,7 +272,10 @@ export async function fetchFields() {
 export async function fetchRequests() {
   try {
     const data = await apiGet('getRequests');
-    return Array.isArray(data) ? data : [];
+    if (Array.isArray(data)) {
+      return data.map(normalizeRequest);
+    }
+    return [];
   } catch (error) {
     console.error('Failed to fetch requests:', error);
     return { error: error.message };
