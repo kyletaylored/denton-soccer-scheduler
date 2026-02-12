@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { DndContext, DragOverlay, PointerSensor, KeyboardSensor, useSensor, useSensors, pointerWithin, rectIntersection } from '@dnd-kit/core';
 import { Container, Stack, Paper, Group, Title, Button, Box, LoadingOverlay, PasswordInput, Alert } from '@mantine/core';
 import { useAuth } from '../hooks/useAuth.js';
@@ -222,8 +222,13 @@ function AdminRoute() {
   }, [canUndo, canRedo, actions]);
 
   // Fetch data when authenticated
+  // Track if we've already loaded data to prevent repeated fetches
+  const hasLoadedRef = useRef(false);
+
   useEffect(() => {
-    if (isAuthenticated) {
+    // Only fetch once per authentication session
+    if (isAuthenticated && !hasLoadedRef && !state.assignments.length) {
+      hasLoadedRef.current = true;
       actions.startLoading();
 
       Promise.all([
@@ -243,7 +248,7 @@ function AdminRoute() {
           console.error('Data fetch error:', err);
         });
     }
-  }, [isAuthenticated, actions]);
+  }, [isAuthenticated]); // Only depend on isAuthenticated, not actions
 
   // Handle login form submission
   const handleLogin = (e) => {
