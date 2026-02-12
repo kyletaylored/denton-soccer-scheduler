@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
 import { format, parseISO } from 'date-fns';
+import { Paper, Stack, Text, Badge, Group, Center } from '@mantine/core';
+import { IconCalendarOff } from '@tabler/icons-react';
 import { getEventCardStyle } from '../../utils/colorScheme.js';
 
 /**
@@ -68,9 +70,17 @@ export default function MobileScheduleList({ schedule, fields, currentDay, weekD
   if (sortedDates.length === 0) {
     return (
       <div className="mobile-schedule-list">
-        <div className="empty-state">
-          <p>No events scheduled for this day</p>
-        </div>
+        <Paper withBorder p="xl" radius="md" style={{ minHeight: 300 }}>
+          <Center style={{ height: 250, flexDirection: 'column' }}>
+            <IconCalendarOff size={48} stroke={1.5} color="#aaa" />
+            <Text size="lg" fw={500} mt="md" c="dimmed">
+              No practices scheduled for this day
+            </Text>
+            <Text size="sm" c="dimmed" mt="xs">
+              Check another day or contact your coach
+            </Text>
+          </Center>
+        </Paper>
       </div>
     );
   }
@@ -82,29 +92,38 @@ export default function MobileScheduleList({ schedule, fields, currentDay, weekD
         const dateLabel = format(parseISO(dateKey), 'EEEE, MMMM d');
 
         return (
-          <div key={dateKey} className="date-group">
-            <h2 className="date-header">{dateLabel}</h2>
-            <div className="events-list">
+          <Stack key={dateKey} gap="sm" mb="lg">
+            <Text size="lg" fw={600} c="blue" pb="xs" style={{ borderBottom: '2px solid #1976d2' }}>
+              {dateLabel}
+            </Text>
+            <Stack gap="xs">
               {events.map(event => {
                 const cardStyle = getEventCardStyle(event.division);
 
                 return (
-                  <div
+                  <Paper
                     key={event.id}
-                    className="schedule-list-item"
-                    style={cardStyle}
+                    shadow="sm"
+                    p="md"
+                    radius="md"
+                    withBorder
+                    style={{ borderLeftWidth: 4, borderLeftColor: cardStyle.borderLeftColor }}
                   >
-                    <div className="event-time">
-                      {formatTime(event.startTime)} - {formatTime(event.endTime)}
-                    </div>
-                    <div className="event-team">{event.teamName}</div>
-                    <div className="event-field">{event.fieldName}</div>
-                    <div className="event-division-badge">{event.division}</div>
-                  </div>
+                    <Stack gap="xs">
+                      <Text size="sm" fw={600} c="blue">
+                        {formatTime(event.startTime)} - {formatTime(event.endTime)}
+                      </Text>
+                      <Text size="md" fw={600}>{event.teamName}</Text>
+                      <Text size="sm" c="dimmed">{event.fieldName}</Text>
+                      <Badge size="sm" variant="light" style={{ alignSelf: 'flex-start' }}>
+                        {event.division}
+                      </Badge>
+                    </Stack>
+                  </Paper>
                 );
               })}
-            </div>
-          </div>
+            </Stack>
+          </Stack>
         );
       })}
     </div>

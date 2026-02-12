@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
 import { format } from 'date-fns';
+import { Paper, Center, Text } from '@mantine/core';
+import { IconCalendarOff } from '@tabler/icons-react';
 import { TIME_SLOTS, getEventGridRow, getEventRowSpan, getFieldColumn } from '../../utils/calendarHelpers.js';
 import { getEventCardStyle } from '../../utils/colorScheme.js';
 import '../../styles/calendar.css';
@@ -84,6 +86,23 @@ export default function PublicCalendarGrid({ schedule, fields, currentDay }) {
       return eventDate === dayStr;
     });
   }, [schedule, currentDay]);
+
+  // Show empty state when no events for selected day
+  if (visibleAssignments.length === 0) {
+    return (
+      <Paper withBorder p="xl" radius="md" className="public-calendar-grid" style={{ minHeight: 400 }}>
+        <Center style={{ height: 350, flexDirection: 'column' }}>
+          <IconCalendarOff size={48} stroke={1.5} color="#aaa" />
+          <Text size="lg" fw={500} mt="md" c="dimmed">
+            No practices scheduled for this day
+          </Text>
+          <Text size="sm" c="dimmed" mt="xs">
+            Check another day or contact your coach
+          </Text>
+        </Center>
+      </Paper>
+    );
+  }
 
   return (
     <div

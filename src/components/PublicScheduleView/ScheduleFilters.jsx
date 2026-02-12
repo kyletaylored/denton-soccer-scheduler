@@ -1,6 +1,9 @@
+import { Select, Group, Button, Paper } from '@mantine/core';
+
 /**
  * ScheduleFilters component
  * Provides team and division filter dropdowns for narrowing the displayed schedule
+ * Uses Mantine Select components with searchable and clearable options
  *
  * @param {Object} props
  * @param {Array} props.schedule - Full schedule array for extracting unique values
@@ -40,48 +43,54 @@ export default function ScheduleFilters({
     onDivisionChange('all');
   };
 
+  // Convert teams to Mantine Select data format
+  const teamData = [
+    { value: 'all', label: 'All Teams' },
+    ...uniqueTeams.map(team => ({ value: team, label: team }))
+  ];
+
+  // Convert divisions to Mantine Select data format
+  const divisionData = [
+    { value: 'all', label: 'All Divisions' },
+    ...uniqueDivisions.map(division => ({ value: division, label: division }))
+  ];
+
   return (
-    <div className="schedule-filters">
-      <div className="filter-group">
-        <label htmlFor="team-filter">Team:</label>
-        <select
-          id="team-filter"
+    <Paper shadow="sm" p="md" radius="md" withBorder>
+      <Group justify="center" gap="lg" wrap="wrap">
+        <Select
+          label="Filter by Team"
+          placeholder="All Teams"
+          data={teamData}
           value={selectedTeam}
-          onChange={(e) => onTeamChange(e.target.value)}
-        >
-          <option value="all">All Teams</option>
-          {uniqueTeams.map(team => (
-            <option key={team} value={team}>
-              {team}
-            </option>
-          ))}
-        </select>
-      </div>
+          onChange={onTeamChange}
+          searchable
+          clearable
+          style={{ minWidth: 200 }}
+        />
 
-      <div className="filter-group">
-        <label htmlFor="division-filter">Division:</label>
-        <select
-          id="division-filter"
+        <Select
+          label="Filter by Division"
+          placeholder="All Divisions"
+          data={divisionData}
           value={selectedDivision}
-          onChange={(e) => onDivisionChange(e.target.value)}
-        >
-          <option value="all">All Divisions</option>
-          {uniqueDivisions.map(division => (
-            <option key={division} value={division}>
-              {division}
-            </option>
-          ))}
-        </select>
-      </div>
+          onChange={onDivisionChange}
+          searchable
+          clearable
+          style={{ minWidth: 200 }}
+        />
 
-      {hasActiveFilter && (
-        <button
-          className="clear-filters-btn"
-          onClick={handleClearFilters}
-        >
-          Clear Filters
-        </button>
-      )}
-    </div>
+        {hasActiveFilter && (
+          <Button
+            variant="light"
+            color="red"
+            onClick={handleClearFilters}
+            style={{ marginTop: 24 }}
+          >
+            Clear Filters
+          </Button>
+        )}
+      </Group>
+    </Paper>
   );
 }
