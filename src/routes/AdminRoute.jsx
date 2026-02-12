@@ -227,7 +227,7 @@ function AdminRoute() {
 
   useEffect(() => {
     // Only fetch once per authentication session
-    if (isAuthenticated && !hasLoadedRef && !state.assignments.length) {
+    if (isAuthenticated && !hasLoadedRef.current) {
       hasLoadedRef.current = true;
       actions.startLoading();
 
