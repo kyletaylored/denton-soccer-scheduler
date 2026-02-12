@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-09)
 ## Current Position
 
 Phase: 6 of 7 (Public View)
-Plan: 4 of 4 in current phase
+Plan: 5 of 5 in current phase
 Status: ✓ Complete
-Last activity: 2026-02-12 — Completed Phase 6 plan 06-04 (Public View Mantine Refactor)
+Last activity: 2026-02-12 — Completed Phase 6 plan 06-05 (Admin UI Mantine Refactor)
 
-Progress: [█████████░] ~98%
+Progress: [█████████░] ~99%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 19
+- Total plans completed: 20
 - Average duration: 2.5 min
-- Total execution time: 0.91 hours
+- Total execution time: 0.95 hours
 
 **By Phase:**
 
@@ -32,10 +32,10 @@ Progress: [█████████░] ~98%
 | 03-calendar-visualization | 3 | 6 min | 2.0 min |
 | 04-drag-drop-scheduling | 3 | 7.8 min | 2.6 min |
 | 05-validation-rules | 2 | 7.4 min | 3.7 min |
-| 06-public-view | 4 | 10.9 min | 2.7 min |
+| 06-public-view | 5 | 13.2 min | 2.6 min |
 
 **Recent Trend:**
-- Last 5 plans: 06-01 (2.8 min), 06-02 (3.0 min), 06-03 (1.9 min), 06-04 (3.2 min)
+- Last 5 plans: 06-02 (3.0 min), 06-03 (1.9 min), 06-04 (3.2 min), 06-05 (2.3 min)
 - Trend: Excellent velocity maintained, consistent execution times
 
 *Updated after each plan completion*
@@ -112,6 +112,12 @@ Recent decisions affecting current work:
 - **06-04:** Replace native select with Mantine Select (searchable, clearable) for better UX
 - **06-04:** Add empty state handling with IconCalendarOff for both calendar and mobile list views
 - **06-04:** Replace week nav buttons with ActionIcon components for consistent iconography
+- **06-05:** Use Mantine LoadingOverlay to eliminate admin view loading flicker
+- **06-05:** Replace vanilla login form with Mantine PasswordInput and Button with loading state
+- **06-05:** Refactor SaveStatusBar with Mantine Badge components for all status states
+- **06-05:** Use color-coded badges: green (saved), blue (saving), gray (unsaved), yellow (blocked), red (error)
+- **06-05:** Replace ConflictPanel with Mantine Alert component (filled red variant for visibility)
+- **06-05:** Use date-fns format for timestamp display instead of custom formatTimeAgo
 
 ### Pending Todos
 
@@ -124,8 +130,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-12
-Stopped at: Completed 06-04-PLAN.md (Public View Mantine Refactor)
-Resume file: .planning/phases/06-public-view/06-04-SUMMARY.md
+Stopped at: Completed 06-05-PLAN.md (Admin UI Mantine Refactor)
+Resume file: .planning/phases/06-public-view/06-05-SUMMARY.md
 
 ## Phase 01 Status
 
@@ -194,5 +200,6 @@ Completed:
 - ✓ Public schedule view with responsive layout and auto-refresh (06-02)
 - ✓ Mantine UI library setup with custom theme (06-03)
 - ✓ Public view Mantine refactor with desktop-first design (06-04)
+- ✓ Admin view Mantine refactor with smooth loading and professional UI (06-05)
 
-**Phase goal achieved:** Public schedule view fully functional at /public with professional Mantine UI components throughout. Desktop-first responsive design with calendar visible by default. Mobile list view on screens <768px. No calendar flash on refresh - smooth LoadingOverlay on initial load only. Searchable, clearable filters using Mantine Select. Professional empty state handling with icons and helpful messages. Week navigation uses Mantine ActionIcon buttons. All PUBLIC-01 through PUBLIC-08 requirements satisfied with polished, accessible UI. Admin functionality at /admin completely unaffected.
+**Phase goal achieved:** Public schedule view fully functional at /public with professional Mantine UI components throughout. Desktop-first responsive design with calendar visible by default. Mobile list view on screens <768px. No calendar flash on refresh - smooth LoadingOverlay on initial load only. Searchable, clearable filters using Mantine Select. Professional empty state handling with icons and helpful messages. Week navigation uses Mantine ActionIcon buttons. All PUBLIC-01 through PUBLIC-08 requirements satisfied with polished, accessible UI. Admin view now also uses Mantine components with smooth LoadingOverlay, professional status indicators (color-coded badges), and Alert-based conflict display. Complete UI consistency across admin and public views.
