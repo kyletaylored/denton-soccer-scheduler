@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-09)
 ## Current Position
 
 Phase: 6 of 7 (Public View)
-Plan: 3 of 3 in current phase
+Plan: 4 of 4 in current phase
 Status: ✓ Complete
-Last activity: 2026-02-12 — Completed Phase 6 plan 06-03 (Mantine UI Setup)
+Last activity: 2026-02-12 — Completed Phase 6 plan 06-04 (Public View Mantine Refactor)
 
-Progress: [█████████░] ~95%
+Progress: [█████████░] ~98%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 18
+- Total plans completed: 19
 - Average duration: 2.5 min
-- Total execution time: 0.86 hours
+- Total execution time: 0.91 hours
 
 **By Phase:**
 
@@ -32,11 +32,11 @@ Progress: [█████████░] ~95%
 | 03-calendar-visualization | 3 | 6 min | 2.0 min |
 | 04-drag-drop-scheduling | 3 | 7.8 min | 2.6 min |
 | 05-validation-rules | 2 | 7.4 min | 3.7 min |
-| 06-public-view | 3 | 7.7 min | 2.6 min |
+| 06-public-view | 4 | 10.9 min | 2.7 min |
 
 **Recent Trend:**
-- Last 5 plans: 05-02 (2.4 min), 06-01 (2.8 min), 06-02 (3.0 min), 06-03 (1.9 min)
-- Trend: Excellent velocity maintained, fastest plan in recent history
+- Last 5 plans: 06-01 (2.8 min), 06-02 (3.0 min), 06-03 (1.9 min), 06-04 (3.2 min)
+- Trend: Excellent velocity maintained, consistent execution times
 
 *Updated after each plan completion*
 
@@ -106,6 +106,12 @@ Recent decisions affecting current work:
 - **06-03:** Configure PostCSS with .cjs extension for ESM compatibility (package.json has type: module)
 - **06-03:** Map all seven division colors (U6-U19) to Mantine color scales with 10 shades each
 - **06-03:** Wrap entire app at main.jsx level (affects both admin and public routes)
+- **06-04:** Use LoadingOverlay only on initial load (when lastUpdated is null) to prevent calendar flash
+- **06-04:** Implement desktop-first CSS: calendar visible by default, mobile list only <768px
+- **06-04:** Calendar always renders structure (no conditional rendering) to eliminate flash
+- **06-04:** Replace native select with Mantine Select (searchable, clearable) for better UX
+- **06-04:** Add empty state handling with IconCalendarOff for both calendar and mobile list views
+- **06-04:** Replace week nav buttons with ActionIcon components for consistent iconography
 
 ### Pending Todos
 
@@ -118,8 +124,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-12
-Stopped at: Completed 06-03-PLAN.md (Mantine UI Setup)
-Resume file: .planning/phases/06-public-view/06-03-SUMMARY.md
+Stopped at: Completed 06-04-PLAN.md (Public View Mantine Refactor)
+Resume file: .planning/phases/06-public-view/06-04-SUMMARY.md
 
 ## Phase 01 Status
 
@@ -187,5 +193,6 @@ Completed:
 - ✓ Routing foundation with multi-route architecture (06-01)
 - ✓ Public schedule view with responsive layout and auto-refresh (06-02)
 - ✓ Mantine UI library setup with custom theme (06-03)
+- ✓ Public view Mantine refactor with desktop-first design (06-04)
 
-**Phase goal achieved:** Public schedule view fully functional at /public with mobile-responsive design, team/division filters, 30-second auto-refresh polling, and week navigation. All PUBLIC-01 through PUBLIC-08 requirements satisfied. Mantine UI framework installed and configured with division color themes, providing foundation for future component migration. No authentication required. Admin functionality at /admin completely unaffected.
+**Phase goal achieved:** Public schedule view fully functional at /public with professional Mantine UI components throughout. Desktop-first responsive design with calendar visible by default. Mobile list view on screens <768px. No calendar flash on refresh - smooth LoadingOverlay on initial load only. Searchable, clearable filters using Mantine Select. Professional empty state handling with icons and helpful messages. Week navigation uses Mantine ActionIcon buttons. All PUBLIC-01 through PUBLIC-08 requirements satisfied with polished, accessible UI. Admin functionality at /admin completely unaffected.
