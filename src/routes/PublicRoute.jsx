@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { format } from 'date-fns';
 import { Container, Stack, Group, Title, Text, ActionIcon, Paper, LoadingOverlay, Box, Anchor } from '@mantine/core';
-import { IconChevronLeft, IconChevronRight, IconCalendarEvent } from '@tabler/icons-react';
+import { IconChevronLeft, IconChevronRight, IconCalendarEvent, IconRefresh } from '@tabler/icons-react';
 import { usePublicSchedule } from '../hooks/usePublicSchedule.js';
 import { useWeekNavigation } from '../hooks/useWeekNavigation.js';
 import ScheduleFilters from '../components/PublicScheduleView/ScheduleFilters.jsx';
@@ -17,8 +17,8 @@ import '../styles/colors.css';
  * Desktop-first: calendar always visible, mobile list on small screens
  */
 export default function PublicRoute() {
-  // Fetch schedule data with auto-refresh polling
-  const { schedule, fields, isLoading, error, lastUpdated } = usePublicSchedule();
+  // Fetch schedule data with manual refresh (no auto-polling)
+  const { schedule, fields, isLoading, error, lastUpdated, refresh } = usePublicSchedule();
 
   // Week navigation
   const {
@@ -115,11 +115,23 @@ export default function PublicRoute() {
         <Stack gap="md">
           {/* Header */}
           <Paper shadow="sm" p="xl" radius="md" withBorder>
-            <Stack align="center" gap="xs">
-              <Title order={1} c="blue">Denton Soccer Schedule</Title>
-              <Text size="lg" c="dimmed">Practice schedule for all teams</Text>
-              <Text size="sm" c="dimmed" fs="italic">All times are Central Time (CT)</Text>
-            </Stack>
+            <Group justify="space-between" align="flex-start">
+              <Stack align="center" gap="xs" style={{ flex: 1 }}>
+                <Title order={1} c="blue">Denton Soccer Schedule</Title>
+                <Text size="lg" c="dimmed">Practice schedule for all teams</Text>
+                <Text size="sm" c="dimmed" fs="italic">All times are Central Time (CT)</Text>
+              </Stack>
+              <ActionIcon
+                onClick={refresh}
+                loading={isLoading}
+                size="lg"
+                variant="light"
+                color="blue"
+                title="Refresh schedule"
+              >
+                <IconRefresh size={20} />
+              </ActionIcon>
+            </Group>
           </Paper>
 
           {/* Filters */}
@@ -198,7 +210,7 @@ export default function PublicRoute() {
           {/* Last updated indicator */}
           {lastUpdated && (
             <Text ta="center" c="dimmed" size="sm">
-              Last updated: {format(lastUpdated, 'h:mm a')}
+              Last updated: {format(lastUpdated, 'h:mm a')} · Click refresh button to update
             </Text>
           )}
 
