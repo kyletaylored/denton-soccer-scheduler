@@ -1,42 +1,18 @@
 /**
  * SaveStatusBar Component
  *
- * Visual indicator for save status with contextual states:
- * - Saving: spinner with "Saving..." message
- * - Error: warning with error message and retry button
- * - Dirty: orange dot with "Unsaved changes" and save now button
- * - Saved: green checkmark with "Last saved {timeAgo}"
+ * Visual indicator for save status with contextual states using Mantine components:
+ * - Saving: blue Badge with Loader
+ * - Error: red Badge with warning icon and retry button
+ * - Dirty: gray Badge with "Unsaved Changes" and save now button
+ * - Saved: green Badge with checkmark and "Last saved {time}"
+ * - Blocked: yellow Badge when conflicts exist
  * - Default: hidden (no bar shown)
  */
 
-/**
- * Format ISO timestamp to relative time string.
- *
- * @param {string} isoString - ISO timestamp
- * @returns {string} Formatted time string
- */
-function formatTimeAgo(isoString) {
-  const now = new Date();
-  const savedAt = new Date(isoString);
-  const diffSeconds = Math.floor((now - savedAt) / 1000);
-
-  if (diffSeconds < 60) {
-    return 'just now';
-  }
-
-  const diffMinutes = Math.floor(diffSeconds / 60);
-  if (diffMinutes < 60) {
-    return `${diffMinutes}m ago`;
-  }
-
-  const diffHours = Math.floor(diffMinutes / 60);
-  if (diffHours < 24) {
-    return `${diffHours}h ago`;
-  }
-
-  // More than 24 hours - show formatted time
-  return savedAt.toLocaleTimeString();
-}
+import { Paper, Group, Text, Badge, Button, Loader } from '@mantine/core';
+import { IconDeviceFloppy, IconAlertTriangle, IconCheck } from '@tabler/icons-react';
+import { format } from 'date-fns';
 
 /**
  * SaveStatusBar Component
@@ -59,66 +35,61 @@ export function SaveStatusBar({
   onRetry,
   onManualSave,
 }) {
-  // State priority order: Saving > Error > Conflicts > Dirty > Saved > Hidden
+  return (
+    <Paper shadow="xs" p="md" withBorder>
+      <Group justify="space-between">
+        <Group>
+          {isDirty && !isSaving && !saveError && !hasConflicts && (
+            <Badge color="gray" leftSection={<IconDeviceFloppy size={14} />}>
+              Unsaved Changes
+            </Badge>
+          )}
+          {isSaving && (
+            <Badge color="blue" leftSection={<Loader size={14} />}>
+              Saving...
+            </Badge>
+          )}
+          {!isDirty && !isSaving && lastSavedAt && !saveError && (
+            <Badge color="green" leftSection={<IconCheck size={14} />}>
+              Saved
+            </Badge>
+          )}
+          {hasConflicts && (
+            <Badge color="yellow" leftSection={<IconAlertTriangle size={14} />}>
+              Save Blocked
+            </Badge>
+          )}
+          {saveError && (
+            <Badge color="red" leftSection={<IconAlertTriangle size={14} />}>
+              Save Failed
+            </Badge>
+          )}
 
-  // 1. Saving state
-  if (isSaving) {
-    return (
-      <div className="save-status-bar saving">
-        <div className="spinner-small"></div>
-        <span className="status-message">Saving...</span>
-      </div>
-    );
-  }
+          {lastSavedAt && (
+            <Text size="sm" c="dimmed">
+              Last saved: {format(new Date(lastSavedAt), 'h:mm a')}
+            </Text>
+          )}
+        </Group>
 
-  // 2. Error state
-  if (saveError) {
-    const truncatedError = saveError.length > 80
-      ? saveError.substring(0, 80) + '...'
-      : saveError;
-
-    return (
-      <div className="save-status-bar error">
-        <span className="status-icon">⚠</span>
-        <span className="status-message">{truncatedError}</span>
-        <button onClick={onRetry}>Retry</button>
-      </div>
-    );
-  }
-
-  // 3. Conflict blocked state (cannot save)
-  if (hasConflicts) {
-    return (
-      <div className="save-status-bar conflict">
-        <span className="status-icon">&#9888;</span>
-        <span className="status-message">
-          Save blocked — resolve conflicts first
-        </span>
-      </div>
-    );
-  }
-
-  // 4. Dirty state (unsaved changes)
-  if (isDirty) {
-    return (
-      <div className="save-status-bar dirty">
-        <span className="status-icon">●</span>
-        <span className="status-message">Unsaved changes</span>
-        <button onClick={onManualSave}>Save now</button>
-      </div>
-    );
-  }
-
-  // 5. Saved state (show last saved timestamp)
-  if (lastSavedAt) {
-    return (
-      <div className="save-status-bar saved">
-        <span className="status-icon">✓</span>
-        <span className="status-message">Last saved {formatTimeAgo(lastSavedAt)}</span>
-      </div>
-    );
-  }
-
-  // 6. Default state - no bar shown
-  return null;
+        <Group>
+          {saveError && (
+            <Button onClick={onRetry} size="sm" variant="light" color="red">
+              Retry
+            </Button>
+          )}
+          {!hasConflicts && (
+            <Button
+              onClick={onManualSave}
+              size="sm"
+              variant="light"
+              leftSection={<IconDeviceFloppy size={16} />}
+            >
+              Save Now
+            </Button>
+          )}
+        </Group>
+      </Group>
+    </Paper>
+  );
 }
