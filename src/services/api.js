@@ -350,3 +350,117 @@ export async function saveSchedule(assignments) {
     };
   }
 }
+
+/**
+ * Update a practice request in Google Sheets.
+ *
+ * Requires authentication. Uses stored password hash from localStorage.
+ *
+ * @param {object} request - The request object to update
+ * @returns {Promise<{success: boolean, message?: string}>}
+ *
+ * @example
+ * const request = {
+ *   id: 'Lightning U10',
+ *   teamName: 'Lightning U10',
+ *   division: 'U9/10',
+ *   coachName: 'John Doe',
+ *   coachEmail: 'john@example.com',
+ *   firstPreference: 'Monday, Wednesday',
+ *   firstStartTime: '18:00',
+ *   firstEndTime: '19:00',
+ *   secondPreference: 'Tuesday, Thursday',
+ *   secondStartTime: '17:00',
+ *   secondEndTime: '18:00',
+ *   duration: 60,
+ *   notes: 'Prefer evening times',
+ *   status: 'Pending'
+ * };
+ * const result = await updateRequest(request);
+ */
+export async function updateRequest(request) {
+  try {
+    // Check authentication
+    const passwordHash = localStorage.getItem('schedulerPasswordHash');
+    if (!passwordHash) {
+      return {
+        success: false,
+        message: 'Not authenticated. Please log in first.',
+      };
+    }
+
+    // Validate request
+    if (!request || typeof request !== 'object') {
+      return {
+        success: false,
+        message: 'Request must be an object',
+      };
+    }
+
+    // Send to server
+    const result = await apiPost({
+      action: 'updateRequest',
+      passwordHash,
+      request,
+    });
+
+    return result;
+  } catch (error) {
+    return {
+      success: false,
+      message: `Failed to update request: ${error.message}`,
+    };
+  }
+}
+
+/**
+ * Update a field in Google Sheets.
+ *
+ * Requires authentication. Uses stored password hash from localStorage.
+ *
+ * @param {object} field - The field object to update
+ * @returns {Promise<{success: boolean, message?: string}>}
+ *
+ * @example
+ * const field = {
+ *   id: 'field-001',
+ *   name: 'North Field 1',
+ *   capacity: '20 players',
+ *   allowedDivisions: ['U7/8', 'U9/10']
+ * };
+ * const result = await updateField(field);
+ */
+export async function updateField(field) {
+  try {
+    // Check authentication
+    const passwordHash = localStorage.getItem('schedulerPasswordHash');
+    if (!passwordHash) {
+      return {
+        success: false,
+        message: 'Not authenticated. Please log in first.',
+      };
+    }
+
+    // Validate field
+    if (!field || typeof field !== 'object') {
+      return {
+        success: false,
+        message: 'Field must be an object',
+      };
+    }
+
+    // Send to server
+    const result = await apiPost({
+      action: 'updateField',
+      passwordHash,
+      field,
+    });
+
+    return result;
+  } catch (error) {
+    return {
+      success: false,
+      message: `Failed to update field: ${error.message}`,
+    };
+  }
+}
