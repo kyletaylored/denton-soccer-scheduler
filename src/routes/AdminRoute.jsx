@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { DndContext, DragOverlay, PointerSensor, KeyboardSensor, useSensor, useSensors, pointerWithin, rectIntersection } from '@dnd-kit/core';
+import { Container, Stack, Paper, Group, Title, Button, Box, LoadingOverlay, PasswordInput, Alert } from '@mantine/core';
 import { useAuth } from '../hooks/useAuth.js';
 import { useScheduleState } from '../hooks/useScheduleState.js';
 import { useAutoSave } from '../hooks/useAutoSave.js';
@@ -253,30 +254,33 @@ function AdminRoute() {
   // Render login form when not authenticated
   if (!isAuthenticated) {
     return (
-      <div className="container">
-        <h1>Denton Soccer Scheduler</h1>
-        <h2>Admin Login</h2>
+      <Container size="xs" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center' }}>
+        <Paper shadow="md" p="xl" radius="md" withBorder style={{ width: '100%' }}>
+          <Stack>
+            <Title order={2} ta="center">Denton Soccer Scheduler</Title>
+            <Title order={3} ta="center" c="dimmed">Admin Login</Title>
 
-        <form onSubmit={handleLogin}>
-          <div className="form-group">
-            <label htmlFor="password">Password:</label>
-            <input
-              type="password"
-              id="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              disabled={isLoading}
-              autoFocus
-            />
-          </div>
+            <form onSubmit={handleLogin}>
+              <Stack>
+                <PasswordInput
+                  label="Password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  disabled={isLoading}
+                  autoFocus
+                  size="md"
+                />
 
-          {error && <p className="error">{error}</p>}
+                {error && <Alert color="red">{error}</Alert>}
 
-          <button type="submit" disabled={isLoading}>
-            {isLoading ? 'Logging in...' : 'Login'}
-          </button>
-        </form>
-      </div>
+                <Button type="submit" fullWidth size="md" loading={isLoading}>
+                  Login
+                </Button>
+              </Stack>
+            </form>
+          </Stack>
+        </Paper>
+      </Container>
     );
   }
 
@@ -294,96 +298,107 @@ function AdminRoute() {
 
   // Render authenticated view
   return (
-    <div className="container">
-      <div className="header">
-        <h1>Denton Soccer Scheduler</h1>
-        <button onClick={logout}>Logout</button>
-      </div>
+    <Container size="xl" px="md">
+      <Stack gap="md">
+        {/* Header */}
+        <Paper shadow="xs" p="md" withBorder>
+          <Group justify="space-between">
+            <Title order={1}>Denton Soccer Scheduler</Title>
+            <Button onClick={logout} variant="subtle">Logout</Button>
+          </Group>
+        </Paper>
 
-      <h2>Dashboard</h2>
-
-      {state.isLoading && (
-        <div className="loading-spinner">
-          <div className="spinner"></div>
-          <p>Loading schedule data...</p>
-        </div>
-      )}
-
-      {state.loadError && <p className="error">Error loading data: {state.loadError}</p>}
-
-      {!state.isLoading && !state.loadError && (
-        <>
-          <SaveStatusBar
-            isDirty={state.isDirty}
-            isSaving={state.isSaving}
-            saveError={state.saveError}
-            lastSavedAt={state.lastSavedAt}
-            hasConflicts={hasConflicts}
-            onRetry={performSave}
-            onManualSave={performSave}
+        {/* Loading overlay - covers entire content area */}
+        <Box pos="relative" style={{ minHeight: 400 }}>
+          <LoadingOverlay
+            visible={state.isLoading}
+            zIndex={1000}
+            overlayProps={{ radius: 'sm', blur: 2 }}
+            loaderProps={{ color: 'blue', type: 'bars' }}
           />
 
-          <ConflictPanel conflicts={state.conflicts} />
-
-          <div className="undo-redo-toolbar">
-            <button
-              className="btn-secondary undo-btn"
-              onClick={actions.undo}
-              disabled={!canUndo}
-              title="Undo (Ctrl+Z)"
-            >
-              Undo
-            </button>
-            <button
-              className="btn-secondary redo-btn"
-              onClick={actions.redo}
-              disabled={!canRedo}
-              title="Redo (Ctrl+Y)"
-            >
-              Redo
-            </button>
-          </div>
-
-          <DndContext
-            sensors={sensors}
-            collisionDetection={customCollisionDetection}
-            onDragStart={handleDragStart}
-            onDragOver={handleDragOver}
-            onDragEnd={handleDragEnd}
-            onDragCancel={handleDragCancel}
-          >
-            <div className="app-layout">
-              <RequestSidebar
-                requests={unassignedRequests}
-                totalCount={state.requests.length}
+          {/* Main content */}
+          {!state.isLoading && !state.loadError && (
+            <Stack gap="md">
+              <SaveStatusBar
+                isDirty={state.isDirty}
+                isSaving={state.isSaving}
+                saveError={state.saveError}
+                lastSavedAt={state.lastSavedAt}
+                hasConflicts={hasConflicts}
+                onRetry={performSave}
+                onManualSave={performSave}
               />
 
-              <div className="main-content">
-                <CalendarHeader
-                  weekLabel={weekLabel}
-                  isCurrentWeek={isCurrentWeek}
-                  onPrevWeek={goToPreviousWeek}
-                  onNextWeek={goToNextWeek}
-                  onToday={goToToday}
-                  weekDays={weekDays}
-                  currentDay={selectedDay}
-                  onDaySelect={setSelectedDay}
-                />
-                <CalendarGrid
-                  fields={state.fields}
-                  assignments={state.assignments}
-                  weekDays={weekDays}
-                  currentDay={selectedDay}
-                  onEventClick={handleEventClick}
-                />
+              <ConflictPanel conflicts={state.conflicts} />
+
+              <div className="undo-redo-toolbar">
+                <button
+                  className="btn-secondary undo-btn"
+                  onClick={actions.undo}
+                  disabled={!canUndo}
+                  title="Undo (Ctrl+Z)"
+                >
+                  Undo
+                </button>
+                <button
+                  className="btn-secondary redo-btn"
+                  onClick={actions.redo}
+                  disabled={!canRedo}
+                  title="Redo (Ctrl+Y)"
+                >
+                  Redo
+                </button>
               </div>
-            </div>
-            <DragOverlay dropAnimation={null}>
-              {activeDragItem ? <DragPreview activeItem={activeDragItem} /> : null}
-            </DragOverlay>
-          </DndContext>
-        </>
-      )}
+
+              <DndContext
+                sensors={sensors}
+                collisionDetection={customCollisionDetection}
+                onDragStart={handleDragStart}
+                onDragOver={handleDragOver}
+                onDragEnd={handleDragEnd}
+                onDragCancel={handleDragCancel}
+              >
+                <div className="app-layout">
+                  <RequestSidebar
+                    requests={unassignedRequests}
+                    totalCount={state.requests.length}
+                  />
+
+                  <div className="main-content">
+                    <CalendarHeader
+                      weekLabel={weekLabel}
+                      isCurrentWeek={isCurrentWeek}
+                      onPrevWeek={goToPreviousWeek}
+                      onNextWeek={goToNextWeek}
+                      onToday={goToToday}
+                      weekDays={weekDays}
+                      currentDay={selectedDay}
+                      onDaySelect={setSelectedDay}
+                    />
+                    <CalendarGrid
+                      fields={state.fields}
+                      assignments={state.assignments}
+                      weekDays={weekDays}
+                      currentDay={selectedDay}
+                      onEventClick={handleEventClick}
+                    />
+                  </div>
+                </div>
+                <DragOverlay dropAnimation={null}>
+                  {activeDragItem ? <DragPreview activeItem={activeDragItem} /> : null}
+                </DragOverlay>
+              </DndContext>
+            </Stack>
+          )}
+
+          {state.loadError && (
+            <Alert color="red" title="Error loading data">
+              {state.loadError}
+            </Alert>
+          )}
+        </Box>
+      </Stack>
 
       {selectedEvent && (
         <EventDetailsModal
@@ -394,7 +409,7 @@ function AdminRoute() {
           onClose={handleCloseModal}
         />
       )}
-    </div>
+    </Container>
   );
 }
 
