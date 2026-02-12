@@ -162,9 +162,33 @@
   font-weight: 600;
 }
 
-/* Mobile Schedule List (visible on mobile) */
+/* Desktop-first: Calendar visible by default, mobile list hidden */
 .mobile-schedule-list {
-  display: block;
+  display: none; /* Hidden by default on desktop */
+}
+
+/* Public Calendar Grid (visible on desktop by default) */
+.public-calendar-grid {
+  display: grid;
+  grid-template-columns: 80px repeat(var(--field-count), minmax(120px, 1fr));
+  grid-template-rows: 48px repeat(14, 48px);
+  gap: 1px;
+  background-color: #e0e0e0;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+/* Mobile breakpoint: Hide calendar, show list */
+@media (max-width: 47.9em) { /* < 768px */
+  .public-calendar-grid {
+    display: none;
+  }
+
+  .mobile-schedule-list {
+    display: block;
+  }
 }
 
 .date-group {
@@ -220,11 +244,6 @@
   font-weight: 600;
   opacity: 0.8;
   margin-top: 0.25rem;
-}
-
-/* Public Calendar Grid (hidden on mobile) */
-.public-calendar-grid {
-  display: none;
 }
 
 /* Public Time Slot (read-only, no hover effects) */
@@ -395,23 +414,6 @@
 
   .public-day-tabs .day-tab {
     padding: 0.6rem 1.2rem;
-  }
-
-  /* Hide mobile list, show calendar grid */
-  .mobile-schedule-list {
-    display: none;
-  }
-
-  .public-calendar-grid {
-    display: grid;
-    grid-template-columns: 80px repeat(var(--field-count), minmax(120px, 1fr));
-    grid-template-rows: 48px repeat(14, 48px);
-    gap: 1px;
-    background-color: #e0e0e0;
-    border: 1px solid #e0e0e0;
-    border-radius: 4px;
-    overflow-x: auto;
-    margin-bottom: 1rem;
   }
 }
 

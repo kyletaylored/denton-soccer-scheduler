@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { format } from 'date-fns';
+import { Container, Stack, Group, Title, Text, ActionIcon, Paper, LoadingOverlay, Box, Anchor } from '@mantine/core';
+import { IconChevronLeft, IconChevronRight, IconCalendarEvent } from '@tabler/icons-react';
 import { usePublicSchedule } from '../hooks/usePublicSchedule.js';
 import { useWeekNavigation } from '../hooks/useWeekNavigation.js';
 import ScheduleFilters from '../components/PublicScheduleView/ScheduleFilters.jsx';
@@ -12,6 +14,7 @@ import '../styles/colors.css';
  * PublicRoute component
  * Public-facing schedule view with responsive mobile list / desktop calendar layout
  * Features: team/division filters, auto-refresh polling, week navigation
+ * Desktop-first: calendar always visible, mobile list on small screens
  */
 export default function PublicRoute() {
   // Fetch schedule data with auto-refresh polling
@@ -59,118 +62,152 @@ export default function PublicRoute() {
     return true;
   });
 
-  // Loading state
-  if (isLoading && !lastUpdated) {
-    return (
-      <div className="public-schedule-container">
-        <div className="loading-container">
-          <div className="spinner"></div>
-          <p>Loading schedule...</p>
-        </div>
-      </div>
-    );
-  }
-
   // Error state
   if (error) {
     return (
-      <div className="public-schedule-container">
-        <div className="error-container">
-          <h2>Failed to Load Schedule</h2>
-          <p>{error}</p>
-          <button onClick={() => window.location.reload()}>Retry</button>
-        </div>
-      </div>
+      <Container size="md" py="xl">
+        <Paper shadow="sm" p="xl" radius="md" withBorder>
+          <Stack align="center" gap="md">
+            <Title order={2} c="red">Failed to Load Schedule</Title>
+            <Text c="dimmed">{error}</Text>
+            <ActionIcon
+              size="lg"
+              variant="filled"
+              color="blue"
+              onClick={() => window.location.reload()}
+            >
+              Retry
+            </ActionIcon>
+          </Stack>
+        </Paper>
+      </Container>
     );
   }
 
   // Empty schedule state
   if (schedule.length === 0 && !isLoading) {
     return (
-      <div className="public-schedule-container">
-        <header className="public-header">
-          <h1>Denton Soccer Schedule</h1>
-          <p className="subtitle">Practice schedule for all teams</p>
-        </header>
-        <div className="empty-state">
-          <p>No events scheduled yet</p>
-        </div>
-        <footer className="public-footer">
-          <a href="/admin">Admin Login</a>
-        </footer>
-      </div>
+      <Container size="lg" py="xl">
+        <Stack gap="lg">
+          <Paper shadow="sm" p="xl" radius="md" withBorder>
+            <Stack align="center" gap="xs">
+              <Title order={1} c="blue">Denton Soccer Schedule</Title>
+              <Text size="lg" c="dimmed">Practice schedule for all teams</Text>
+            </Stack>
+          </Paper>
+          <Paper shadow="sm" p="xl" radius="md" withBorder>
+            <Text ta="center" size="lg" c="dimmed">No events scheduled yet</Text>
+          </Paper>
+          <Box ta="center" py="xl">
+            <Anchor href="/admin" size="lg" fw={500}>Admin Login</Anchor>
+          </Box>
+        </Stack>
+      </Container>
     );
   }
 
   return (
-    <div className="public-schedule-container">
-      {/* Header */}
-      <header className="public-header">
-        <h1>Denton Soccer Schedule</h1>
-        <p className="subtitle">Practice schedule for all teams</p>
-        <p className="timezone-note">All times are Central Time (CT)</p>
-      </header>
+    <Box pos="relative" style={{ minHeight: '100vh', background: '#f8f9fa' }}>
+      {/* Loading overlay - only visible on initial load */}
+      <LoadingOverlay visible={isLoading && !lastUpdated} />
 
-      {/* Filters */}
-      <ScheduleFilters
-        schedule={schedule}
-        selectedTeam={selectedTeam}
-        selectedDivision={selectedDivision}
-        onTeamChange={setSelectedTeam}
-        onDivisionChange={setSelectedDivision}
-      />
+      <Container size="xl" py="lg">
+        <Stack gap="md">
+          {/* Header */}
+          <Paper shadow="sm" p="xl" radius="md" withBorder>
+            <Stack align="center" gap="xs">
+              <Title order={1} c="blue">Denton Soccer Schedule</Title>
+              <Text size="lg" c="dimmed">Practice schedule for all teams</Text>
+              <Text size="sm" c="dimmed" fs="italic">All times are Central Time (CT)</Text>
+            </Stack>
+          </Paper>
 
-      {/* Week navigation */}
-      <div className="public-week-nav">
-        <button onClick={goToPreviousWeek}>← Prev Week</button>
-        <span className="week-label">{weekLabel}</span>
-        {!isCurrentWeek && <button onClick={goToToday}>Today</button>}
-        <button onClick={goToNextWeek}>Next Week →</button>
-      </div>
+          {/* Filters */}
+          <ScheduleFilters
+            schedule={schedule}
+            selectedTeam={selectedTeam}
+            selectedDivision={selectedDivision}
+            onTeamChange={setSelectedTeam}
+            onDivisionChange={setSelectedDivision}
+          />
 
-      {/* Day selector tabs */}
-      {selectedDay && (
-        <div className="public-day-tabs">
-          {weekDays.map(day => {
-            const isActive = day.toISOString().split('T')[0] === selectedDay.toISOString().split('T')[0];
-            return (
-              <button
-                key={day.toISOString()}
-                className={`day-tab ${isActive ? 'active' : ''}`}
-                onClick={() => setSelectedDay(day)}
+          {/* Week navigation */}
+          <Group justify="center" gap="md">
+            <ActionIcon
+              size="lg"
+              variant="default"
+              onClick={goToPreviousWeek}
+              aria-label="Previous week"
+            >
+              <IconChevronLeft size={18} />
+            </ActionIcon>
+            <Text fw={600} size="md">{weekLabel}</Text>
+            {!isCurrentWeek && (
+              <ActionIcon
+                size="lg"
+                variant="filled"
+                color="blue"
+                onClick={goToToday}
+                aria-label="Go to today"
               >
-                {format(day, 'EEE M/d')}
-              </button>
-            );
-          })}
-        </div>
-      )}
+                <IconCalendarEvent size={18} />
+              </ActionIcon>
+            )}
+            <ActionIcon
+              size="lg"
+              variant="default"
+              onClick={goToNextWeek}
+              aria-label="Next week"
+            >
+              <IconChevronRight size={18} />
+            </ActionIcon>
+          </Group>
 
-      {/* Both views always render; CSS controls visibility based on viewport */}
-      <MobileScheduleList
-        schedule={filteredSchedule}
-        fields={fields}
-        currentDay={selectedDay}
-        weekDays={weekDays}
-      />
+          {/* Day selector tabs */}
+          {selectedDay && (
+            <div className="public-day-tabs">
+              {weekDays.map(day => {
+                const isActive = day.toISOString().split('T')[0] === selectedDay.toISOString().split('T')[0];
+                return (
+                  <button
+                    key={day.toISOString()}
+                    className={`day-tab ${isActive ? 'active' : ''}`}
+                    onClick={() => setSelectedDay(day)}
+                  >
+                    {format(day, 'EEE M/d')}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
-      <PublicCalendarGrid
-        schedule={filteredSchedule}
-        fields={fields}
-        currentDay={selectedDay}
-      />
+          {/* Both views always render; CSS controls visibility based on viewport */}
+          <MobileScheduleList
+            schedule={filteredSchedule}
+            fields={fields}
+            currentDay={selectedDay}
+            weekDays={weekDays}
+          />
 
-      {/* Last updated indicator */}
-      {lastUpdated && (
-        <p className="last-updated">
-          Last updated: {format(lastUpdated, 'h:mm a')}
-        </p>
-      )}
+          <PublicCalendarGrid
+            schedule={filteredSchedule}
+            fields={fields}
+            currentDay={selectedDay}
+          />
 
-      {/* Footer */}
-      <footer className="public-footer">
-        <a href="/admin">Admin Login</a>
-      </footer>
-    </div>
+          {/* Last updated indicator */}
+          {lastUpdated && (
+            <Text ta="center" c="dimmed" size="sm">
+              Last updated: {format(lastUpdated, 'h:mm a')}
+            </Text>
+          )}
+
+          {/* Footer */}
+          <Box ta="center" py="xl">
+            <Anchor href="/admin" size="lg" fw={500}>Admin Login</Anchor>
+          </Box>
+        </Stack>
+      </Container>
+    </Box>
   );
 }
