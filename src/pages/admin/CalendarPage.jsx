@@ -155,7 +155,7 @@ export function CalendarPage({ state, actions, hasConflicts, performSave, canUnd
         </Box>
 
         {/* Calendar area - Flex takes remaining space */}
-        <Stack data-component="CalendarPage-CalendarArea" gap="md" style={{ flex: 1, minWidth: 0, overflow: 'hidden' }}>
+        <Stack data-component="CalendarPage-CalendarArea" gap="md" style={{ flex: '1 1 0', minWidth: 0 }}>
             {/* Combined Save Status and Undo/Redo Toolbar - Fixed width */}
             <SaveStatusBar
               isDirty={state.isDirty}
@@ -185,7 +185,7 @@ export function CalendarPage({ state, actions, hasConflicts, performSave, canUnd
             />
 
             {/* Calendar grid with horizontal scroll */}
-            <Box data-component="CalendarPage-GridScrollContainer" style={{ width: '100%', overflowX: 'auto', overflowY: 'visible' }}>
+            <Box data-component="CalendarPage-GridScrollContainer" style={{ overflowX: 'auto', overflowY: 'visible', minWidth: 0 }}>
               <CalendarGrid
                 fields={state.fields}
                 assignments={state.assignments}

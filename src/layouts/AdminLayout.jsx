@@ -198,7 +198,7 @@ export function AdminLayout({ children, currentPage, onNavigate, onLogout }) {
       </AppShell.Navbar>
 
       {/* Main Content */}
-      <AppShell.Main>
+      <AppShell.Main style={{ display: 'flex', flexDirection: 'column', minWidth: 0, flex: 1 }}>
         {children}
       </AppShell.Main>
     </AppShell>

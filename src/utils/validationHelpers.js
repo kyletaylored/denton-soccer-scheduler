@@ -12,6 +12,7 @@
  * @returns {number} Minutes since midnight
  */
 export function parseTimeToMinutes(timeString) {
+  if (!timeString) return 0;
   const [hours, minutes] = timeString.split(':').map(Number);
   return hours * 60 + minutes;
 }
@@ -22,6 +23,7 @@ export function parseTimeToMinutes(timeString) {
  * @returns {string} Formatted time (e.g., "3:00 PM")
  */
 export function formatTime(timeString) {
+  if (!timeString) return 'N/A';
   const [hours, minutes] = timeString.split(':').map(Number);
   const period = hours >= 12 ? 'PM' : 'AM';
   const displayHours = hours === 0 ? 12 : hours > 12 ? hours - 12 : hours;
@@ -45,6 +47,9 @@ export function hasTimeOverlap(a1, a2) {
   // Must be same field and same date
   if (a1.fieldId !== a2.fieldId) return false;
   if (a1.date !== a2.date) return false;
+
+  // Skip if either assignment has missing time data
+  if (!a1.startTime || !a1.endTime || !a2.startTime || !a2.endTime) return false;
 
   // Convert times to minutes for comparison
   const start1 = parseTimeToMinutes(a1.startTime);

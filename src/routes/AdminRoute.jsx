@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Container, Stack, Paper, PasswordInput, Button, Title, Alert, LoadingOverlay, Box, Text as MantineText } from '@mantine/core';
+import { Container, Stack, Paper, PasswordInput, Button, Title, Alert, Loader, Box, Center, Text as MantineText } from '@mantine/core';
 import { useAuth } from '../hooks/useAuth.js';
 import { useScheduleState } from '../hooks/useScheduleState.js';
 import { useAutoSave } from '../hooks/useAutoSave.js';
@@ -150,34 +150,17 @@ export default function AdminRoute() {
       onNavigate={setCurrentPage}
       onLogout={handleLogout}
     >
-      <Box data-component="AdminRoute-MainContainer" pos="relative" style={{ width: '100%', height: '100%', minHeight: '70vh' }}>
+      <Box data-component="AdminRoute-MainContainer">
         {/* Loading overlay - show during initial load and subsequent operations */}
         {state.isLoading && (
-          <Box
-            data-component="AdminRoute-LoadingOverlay"
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              minHeight: '70vh'
-            }}
-          >
-            <LoadingOverlay
-              visible={true}
-              zIndex={1}
-              overlayProps={{ radius: 'sm', blur: 0, bg: 'transparent' }}
-              loaderProps={{ color: 'blue', type: 'bars', size: 'lg' }}
-            />
-            <MantineText c="dimmed" size="sm" ta="center" style={{ marginTop: '80px' }}>
-              Loading scheduler data from Google Sheets...
-            </MantineText>
-          </Box>
+          <Center>
+            <Stack align="center" gap="md">
+              <Loader color="blue" type="bars" size="xl" />
+              <MantineText c="dimmed" size="md">
+                Loading scheduler data from Google Sheets...
+              </MantineText>
+            </Stack>
+          </Center>
         )}
 
         {/* Main content */}
