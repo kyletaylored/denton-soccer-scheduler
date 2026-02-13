@@ -44,11 +44,11 @@ export function AdminLayout({ children, currentPage, onNavigate, onLogout, user 
       padding="md"
     >
       {/* Header */}
-      <AppShell.Header>
+      <AppShell.Header style={{ backgroundColor: 'var(--mantine-color-blue-9)', borderBottom: 'none' }}>
         <Group h="100%" px="md" justify="space-between">
           <Group>
-            <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" />
-            <Title order={3} c="blue">⚽ Denton Soccer Scheduler</Title>
+            <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" color="white" />
+            <Title order={3} c="white">Denton Soccer Scheduler</Title>
           </Group>
 
           <Group>
@@ -56,6 +56,7 @@ export function AdminLayout({ children, currentPage, onNavigate, onLogout, user 
               onClick={toggleColorScheme}
               variant="subtle"
               size="lg"
+              color="white"
               title={`Switch to ${computedColorScheme === 'dark' ? 'light' : 'dark'} mode`}
             >
               {computedColorScheme === 'dark' ? <IconSun size={20} /> : <IconMoon size={20} />}

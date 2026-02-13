@@ -1,13 +1,14 @@
 /**
  * RequestCard Component
  *
- * Displays individual coach practice request with team details,
- * preferences, and division-specific visual badge.
+ * Displays individual coach practice request with collapsible details.
+ * Slim view shows team, division, day, and time. Expands to show coach, duration, and notes.
  */
 
+import { useState } from 'react';
 import { useDraggable } from '@dnd-kit/core';
-import { Paper, Badge, Group, Stack, Text } from '@mantine/core';
-import { IconClock, IconUser } from '@tabler/icons-react';
+import { Paper, Badge, Group, Stack, Text, Collapse, ActionIcon } from '@mantine/core';
+import { IconChevronDown, IconChevronUp } from '@tabler/icons-react';
 
 /**
  * Maps division string to badge color
@@ -48,6 +49,7 @@ export function RequestCard({ request }) {
     notes
   } = request;
 
+  const [expanded, setExpanded] = useState(false);
   const divisionColor = getDivisionColor(division);
 
   // Truncate notes to 50 characters with ellipsis
@@ -77,57 +79,65 @@ export function RequestCard({ request }) {
       {...listeners}
       {...attributes}
       shadow="sm"
-      p="sm"
+      p="xs"
       withBorder
       mb="xs"
     >
-      <Stack gap="xs">
-        {/* Header with team name and division */}
-        <Group justify="space-between" align="flex-start">
-          <Text fw={600} size="sm" style={{ flex: 1 }}>
-            {teamName}
-          </Text>
-          <Badge color={divisionColor} size="sm">
-            {division}
-          </Badge>
-        </Group>
-
-        {/* Coach name */}
-        <Group gap="xs">
-          <IconUser size={14} style={{ opacity: 0.6 }} />
-          <Text size="xs" c="dimmed">
-            {coachName}
-          </Text>
-        </Group>
-
-        {/* Preferences */}
-        <Stack gap={4}>
-          <Text size="xs" c="dimmed">
-            <Text span fw={500}>1st:</Text> {firstPreference}
-            {firstStartTime && ` • ${firstStartTime}`}
-          </Text>
-          {secondPreference && (
-            <Text size="xs" c="dimmed">
-              <Text span fw={500}>2nd:</Text> {secondPreference}
-              {secondStartTime && ` • ${secondStartTime}`}
+      <Stack gap={4}>
+        {/* Slim view - Always visible */}
+        <Group justify="space-between" align="flex-start" wrap="nowrap">
+          <Stack gap={2} style={{ flex: 1, minWidth: 0 }}>
+            <Group gap="xs" wrap="nowrap">
+              <Text fw={600} size="sm" truncate style={{ flex: 1 }}>
+                {teamName}
+              </Text>
+              <Badge color={divisionColor} size="sm">
+                {division}
+              </Badge>
+            </Group>
+            <Text size="xs" c="dimmed" lineClamp={1}>
+              {firstPreference} {firstStartTime && `• ${firstStartTime}`}
             </Text>
-          )}
-        </Stack>
+          </Stack>
 
-        {/* Duration */}
-        <Group gap="xs">
-          <IconClock size={14} style={{ opacity: 0.6 }} />
-          <Text size="xs" c="dimmed">
-            {duration || 60} min
-          </Text>
+          <ActionIcon
+            size="xs"
+            variant="subtle"
+            onClick={(e) => {
+              e.stopPropagation();
+              setExpanded(!expanded);
+            }}
+            style={{ flexShrink: 0 }}
+          >
+            {expanded ? <IconChevronUp size={14} /> : <IconChevronDown size={14} />}
+          </ActionIcon>
         </Group>
 
-        {/* Notes */}
-        {truncatedNotes && (
-          <Text size="xs" c="dimmed" fs="italic">
-            {truncatedNotes}
-          </Text>
-        )}
+        {/* Expanded details */}
+        <Collapse in={expanded}>
+          <Stack gap="xs" mt="xs" pt="xs" style={{ borderTop: '1px solid var(--mantine-color-gray-3)' }}>
+            <Text size="xs" c="dimmed">
+              <Text span fw={500}>Coach:</Text> {coachName}
+            </Text>
+
+            {secondPreference && (
+              <Text size="xs" c="dimmed">
+                <Text span fw={500}>2nd choice:</Text> {secondPreference}
+                {secondStartTime && ` • ${secondStartTime}`}
+              </Text>
+            )}
+
+            <Text size="xs" c="dimmed">
+              <Text span fw={500}>Duration:</Text> {duration || 60} min
+            </Text>
+
+            {truncatedNotes && (
+              <Text size="xs" c="dimmed" fs="italic">
+                <Text span fw={500}>Notes:</Text> {truncatedNotes}
+              </Text>
+            )}
+          </Stack>
+        </Collapse>
       </Stack>
     </Paper>
   );

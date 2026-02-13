@@ -20,8 +20,8 @@ export default function AdminRoute() {
   // Authentication state
   const { isAuthenticated, isLoading: authLoading, error: authError, login, logout } = useAuth();
 
-  // Timezone state
-  const { timezone } = useTimezone();
+  // Timezone and time format state
+  const { timezone, timeFormat } = useTimezone();
 
   // Password input state
   const [password, setPassword] = useState('');
@@ -41,15 +41,17 @@ export default function AdminRoute() {
   // Track if we've already loaded data to prevent repeated fetches
   const hasLoadedRef = useRef(false);
   const lastTimezoneRef = useRef(timezone);
+  const lastTimeFormatRef = useRef(timeFormat);
 
   useEffect(() => {
-    // Re-fetch if timezone changes
-    if (isAuthenticated && lastTimezoneRef.current !== timezone) {
+    // Re-fetch if timezone or time format changes
+    if (isAuthenticated && (lastTimezoneRef.current !== timezone || lastTimeFormatRef.current !== timeFormat)) {
       hasLoadedRef.current = false;
       lastTimezoneRef.current = timezone;
+      lastTimeFormatRef.current = timeFormat;
     }
 
-    // Only fetch once per authentication session or timezone change
+    // Only fetch once per authentication session or settings change
     if (isAuthenticated && !hasLoadedRef.current) {
       hasLoadedRef.current = true;
       actions.startLoading();
@@ -57,7 +59,7 @@ export default function AdminRoute() {
       Promise.all([
         fetchSchedule(),
         fetchFields(),
-        fetchRequests(timezone)
+        fetchRequests(timezone, timeFormat)
       ])
         .then(([schedule, fields, requests]) => {
           if (schedule.error) throw new Error(`Schedule: ${schedule.error}`);
@@ -71,7 +73,7 @@ export default function AdminRoute() {
           console.error('Data fetch error:', err);
         });
     }
-  }, [isAuthenticated, timezone, actions]);
+  }, [isAuthenticated, timezone, timeFormat, actions]);
 
   // Keyboard shortcuts for undo/redo
   useEffect(() => {

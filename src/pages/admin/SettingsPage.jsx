@@ -1,4 +1,5 @@
-import { Stack, Title, Text, Paper, Switch, Group, Select, Button, Badge } from '@mantine/core';
+import { useState, useEffect } from 'react';
+import { Stack, Title, Text, Paper, Switch, Group, Select, Badge, Divider } from '@mantine/core';
 import { IconCheck } from '@tabler/icons-react';
 import { useTimezone } from '../../contexts/TimezoneContext.jsx';
 
@@ -14,12 +15,37 @@ const TIMEZONE_OPTIONS = [
   { value: 'UTC', label: 'UTC (Coordinated Universal Time)' },
 ];
 
+const TIME_FORMAT_OPTIONS = [
+  { value: '12', label: '12-hour (e.g., 3:30 PM)' },
+  { value: '24', label: '24-hour (e.g., 15:30)' },
+];
+
 /**
  * SettingsPage component
  * App configuration and preferences
  */
 export function SettingsPage() {
-  const { timezone, setTimezone, browserTimezone } = useTimezone();
+  const { timezone, setTimezone, timeFormat, setTimeFormat, browserTimezone } = useTimezone();
+
+  // Load settings from localStorage
+  const [autoSaveEnabled, setAutoSaveEnabled] = useState(() => {
+    const saved = localStorage.getItem('schedulerAutoSave');
+    return saved === null ? true : saved === 'true';
+  });
+
+  const [conflictWarningsEnabled, setConflictWarningsEnabled] = useState(() => {
+    const saved = localStorage.getItem('schedulerConflictWarnings');
+    return saved === null ? true : saved === 'true';
+  });
+
+  // Save settings to localStorage
+  useEffect(() => {
+    localStorage.setItem('schedulerAutoSave', autoSaveEnabled.toString());
+  }, [autoSaveEnabled]);
+
+  useEffect(() => {
+    localStorage.setItem('schedulerConflictWarnings', conflictWarningsEnabled.toString());
+  }, [conflictWarningsEnabled]);
 
   return (
     <Stack gap="md">
@@ -52,32 +78,42 @@ export function SettingsPage() {
                 data={TIMEZONE_OPTIONS}
                 searchable
               />
+
+              <Select
+                label="Time Format"
+                description="Choose how times are displayed throughout the app"
+                value={timeFormat}
+                onChange={setTimeFormat}
+                data={TIME_FORMAT_OPTIONS}
+              />
+
               <Text size="xs" c="dimmed">
                 Your browser's detected timezone: <Text span fw={500}>{browserTimezone}</Text>
               </Text>
             </Stack>
           </div>
 
+          <Divider />
+
           <div>
-            <Title order={4} mb="xs">General</Title>
+            <Title order={4} mb="xs">Scheduling</Title>
             <Stack gap="md">
               <Switch
                 label="Enable auto-save"
-                description="Automatically save changes after 5 seconds"
-                defaultChecked
-                disabled
+                description="Automatically save changes after 5 seconds of inactivity"
+                checked={autoSaveEnabled}
+                onChange={(e) => setAutoSaveEnabled(e.currentTarget.checked)}
               />
               <Switch
                 label="Show conflict warnings"
-                description="Display real-time validation during drag-drop"
-                defaultChecked
-                disabled
+                description="Display real-time validation warnings during drag-drop operations"
+                checked={conflictWarningsEnabled}
+                onChange={(e) => setConflictWarningsEnabled(e.currentTarget.checked)}
               />
-              <Text size="xs" c="dimmed">
-                These settings are currently read-only
-              </Text>
             </Stack>
           </div>
+
+          <Divider />
 
           <div>
             <Title order={4} mb="xs">Google Apps Script API</Title>

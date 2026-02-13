@@ -1,8 +1,8 @@
 /**
  * TimezoneContext
  *
- * Provides timezone configuration for the application.
- * Defaults to the user's browser timezone.
+ * Provides timezone and time format configuration for the application.
+ * Defaults to the user's browser timezone and 12-hour format.
  */
 
 import { createContext, useContext, useState, useEffect } from 'react';
@@ -19,7 +19,7 @@ function getBrowserTimezone() {
 
 /**
  * TimezoneProvider component
- * Wraps the app to provide timezone configuration
+ * Wraps the app to provide timezone and time format configuration
  */
 export function TimezoneProvider({ children }) {
   const [timezone, setTimezone] = useState(() => {
@@ -28,14 +28,27 @@ export function TimezoneProvider({ children }) {
     return saved || getBrowserTimezone();
   });
 
+  const [timeFormat, setTimeFormat] = useState(() => {
+    // Try to load from localStorage, default to 12-hour
+    const saved = localStorage.getItem('schedulerTimeFormat');
+    return saved || '12';
+  });
+
   // Save to localStorage whenever timezone changes
   useEffect(() => {
     localStorage.setItem('schedulerTimezone', timezone);
   }, [timezone]);
 
+  // Save to localStorage whenever time format changes
+  useEffect(() => {
+    localStorage.setItem('schedulerTimeFormat', timeFormat);
+  }, [timeFormat]);
+
   const value = {
     timezone,
     setTimezone,
+    timeFormat,
+    setTimeFormat,
     browserTimezone: getBrowserTimezone(),
   };
 
@@ -48,7 +61,7 @@ export function TimezoneProvider({ children }) {
 
 /**
  * Hook to access timezone context
- * @returns {{ timezone: string, setTimezone: function, browserTimezone: string }}
+ * @returns {{ timezone: string, setTimezone: function, timeFormat: string, setTimeFormat: function, browserTimezone: string }}
  */
 export function useTimezone() {
   const context = useContext(TimezoneContext);
@@ -59,30 +72,28 @@ export function useTimezone() {
 }
 
 /**
- * Parse ISO time string to HH:MM format in the specified timezone
+ * Parse ISO time string to formatted time in the specified timezone
  * @param {string} isoString - ISO date string (e.g., "1899-12-31T01:30:00.000Z")
  * @param {string} timezone - IANA timezone identifier
- * @returns {string|null} Time in HH:MM format or null if invalid
+ * @param {string} format - '12' for 12-hour or '24' for 24-hour format
+ * @returns {string|null} Time in formatted string or null if invalid
  */
-export function parseTimeInTimezone(isoString, timezone) {
+export function parseTimeInTimezone(isoString, timezone, format = '12') {
   if (!isoString) return null;
 
   try {
     const date = new Date(isoString);
+    const use12Hour = format === '12';
 
     // Use Intl.DateTimeFormat to convert to target timezone
     const formatter = new Intl.DateTimeFormat('en-US', {
       timeZone: timezone,
-      hour: '2-digit',
+      hour: 'numeric',
       minute: '2-digit',
-      hour12: false,
+      hour12: use12Hour,
     });
 
-    const parts = formatter.formatToParts(date);
-    const hour = parts.find(p => p.type === 'hour').value;
-    const minute = parts.find(p => p.type === 'minute').value;
-
-    return `${hour}:${minute}`;
+    return formatter.format(date);
   } catch (error) {
     console.error('Error parsing time in timezone:', error);
     return null;
