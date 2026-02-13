@@ -61,23 +61,37 @@ export function hasTimeOverlap(a1, a2) {
  * Check if a division is allowed on a given field
  * @param {string} division - Division code (e.g., "U6", "U8", "U10")
  * @param {Object} field - Field object
- * @param {string} [field.allowedDivisions] - Comma-separated list of allowed divisions, "ALL", or empty
+ * @param {string|Array} [field.allowedDivisions] - Array of allowed divisions, or comma-separated string, "ALL", or empty
  * @returns {boolean} True if division is allowed
  */
 export function isDivisionAllowedOnField(division, field) {
-  // No restrictions if field has no allowedDivisions property or empty string
-  if (!field.allowedDivisions || field.allowedDivisions.trim() === '') {
+  // No restrictions if field has no allowedDivisions property
+  if (!field.allowedDivisions) {
     return true;
   }
 
-  // "ALL" means any division allowed
-  if (field.allowedDivisions.trim() === 'ALL') {
-    return true;
+  // Handle array format (from normalized API data)
+  if (Array.isArray(field.allowedDivisions)) {
+    // Empty array means all divisions allowed
+    if (field.allowedDivisions.length === 0) {
+      return true;
+    }
+    return field.allowedDivisions.includes(division);
   }
 
-  // Parse comma-separated list and check for division
-  const allowed = field.allowedDivisions.split(',').map(d => d.trim());
-  return allowed.includes(division);
+  // Handle string format (legacy or direct from API)
+  if (typeof field.allowedDivisions === 'string') {
+    // Empty string means all divisions allowed
+    if (field.allowedDivisions.trim() === '' || field.allowedDivisions.trim() === 'ALL') {
+      return true;
+    }
+    // Parse comma-separated list and check for division
+    const allowed = field.allowedDivisions.split(',').map(d => d.trim());
+    return allowed.includes(division);
+  }
+
+  // Default to allowed if unexpected format
+  return true;
 }
 
 /**

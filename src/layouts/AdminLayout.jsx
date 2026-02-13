@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { AppShell, Burger, Group, Title, ActionIcon, Text, NavLink, Stack, Box, Avatar, useMantineColorScheme, useComputedColorScheme } from '@mantine/core';
+import { AppShell, Burger, Group, Title, ActionIcon, Text, NavLink, Stack, Box, Avatar, useMantineColorScheme, useComputedColorScheme, Button } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import {
   IconCalendar,
@@ -14,10 +13,10 @@ import {
 
 /**
  * AdminLayout component
- * Full-width app shell with header, sidebar, and main content area
+ * Full-width app shell with header, collapsible sidebar, and main content area
  * Provides navigation between admin pages and dark mode toggle
  */
-export function AdminLayout({ children, currentPage, onNavigate, onLogout, user }) {
+export function AdminLayout({ children, currentPage, onNavigate, onLogout }) {
   const [opened, { toggle }] = useDisclosure();
   const { setColorScheme } = useMantineColorScheme();
   const computedColorScheme = useComputedColorScheme('light', { getInitialValueInEffect: true });
@@ -105,17 +104,17 @@ export function AdminLayout({ children, currentPage, onNavigate, onLogout, user 
                   <Text size="xs" c="dimmed">Authenticated</Text>
                 </Stack>
               </Group>
-              <ActionIcon
+              <Button
                 onClick={onLogout}
                 variant="subtle"
                 color="red"
                 size="sm"
-                mt="xs"
                 fullWidth
                 leftSection={<IconLogout size={16} />}
+                mt="xs"
               >
-                <Text size="sm">Logout</Text>
-              </ActionIcon>
+                Logout
+              </Button>
             </Box>
           </Stack>
         </AppShell.Section>

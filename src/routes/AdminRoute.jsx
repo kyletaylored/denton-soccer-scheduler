@@ -132,11 +132,33 @@ export default function AdminRoute() {
 
                 {authError && <Alert color="red">{authError}</Alert>}
 
-                <Button type="submit" fullWidth size="md" loading={authLoading}>
+                <Button type="submit" size="md" loading={authLoading}>
                   Login
                 </Button>
               </Stack>
             </form>
+          </Stack>
+        </Paper>
+      </Container>
+    );
+  }
+
+  // Show loading screen while initial data loads
+  if (isAuthenticated && state.isLoading && !state.loadError) {
+    return (
+      <Container size="xs" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center' }}>
+        <Paper shadow="md" p="xl" radius="md" withBorder style={{ width: '100%' }}>
+          <Stack align="center" gap="lg">
+            <Title order={3}>Loading Scheduler Data...</Title>
+            <LoadingOverlay
+              visible={true}
+              zIndex={1}
+              overlayProps={{ radius: 'sm', blur: 0, bg: 'transparent' }}
+              loaderProps={{ color: 'blue', type: 'bars', size: 'lg' }}
+            />
+            <Text c="dimmed" size="sm" ta="center" mt={60}>
+              Fetching schedule, fields, and requests from Google Sheets
+            </Text>
           </Stack>
         </Paper>
       </Container>
@@ -151,7 +173,7 @@ export default function AdminRoute() {
       onLogout={handleLogout}
     >
       <Box pos="relative" style={{ minHeight: 400 }}>
-        {/* Loading overlay - covers entire content area */}
+        {/* Loading overlay for subsequent operations */}
         <LoadingOverlay
           visible={state.isLoading}
           zIndex={1000}
