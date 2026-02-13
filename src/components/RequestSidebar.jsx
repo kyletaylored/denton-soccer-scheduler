@@ -6,6 +6,8 @@
  */
 
 import { useDroppable } from '@dnd-kit/core';
+import { Stack, Paper, Badge, Group, Title, Text, Box } from '@mantine/core';
+import { IconCheck } from '@tabler/icons-react';
 import { RequestCard } from './RequestCard.jsx';
 
 /**
@@ -22,35 +24,56 @@ export function RequestSidebar({ requests, totalCount }) {
   });
 
   return (
-    <div className="request-sidebar">
-      <h3>
-        Unassigned Requests
-        <span className="request-count-badge">
-          {requests.length} of {totalCount}
-        </span>
-      </h3>
+    <Stack gap="md" style={{ height: '100%' }}>
+      {/* Header */}
+      <Paper shadow="xs" p="md" withBorder>
+        <Group justify="space-between" align="center">
+          <Title order={4}>Unassigned Requests</Title>
+          <Badge size="lg" variant="filled" color="blue">
+            {requests.length} / {totalCount}
+          </Badge>
+        </Group>
+      </Paper>
 
-      {requests.length === 0 ? (
-        <div className="sidebar-empty">
-          All requests have been assigned!
-        </div>
-      ) : (
-        <div className="request-list">
-          {requests.map((request, index) => (
-            <RequestCard
-              key={request.id || request.teamName || index}
-              request={request}
-            />
-          ))}
-        </div>
-      )}
+      {/* Request list */}
+      <Box style={{ flex: 1, overflowY: 'auto', paddingRight: '8px' }}>
+        {requests.length === 0 ? (
+          <Paper shadow="sm" p="xl" withBorder style={{ textAlign: 'center' }}>
+            <IconCheck size={48} style={{ opacity: 0.3, margin: '0 auto 16px' }} />
+            <Text c="dimmed" size="sm">
+              All requests have been assigned!
+            </Text>
+          </Paper>
+        ) : (
+          <Stack gap="xs">
+            {requests.map((request, index) => (
+              <RequestCard
+                key={request.id || request.teamName || index}
+                request={request}
+              />
+            ))}
+          </Stack>
+        )}
+      </Box>
 
-      <div
+      {/* Unassign drop zone */}
+      <Paper
         ref={setUnassignRef}
-        className={`unassign-zone ${isOverUnassign ? 'drag-over' : ''}`}
+        shadow={isOverUnassign ? 'md' : 'xs'}
+        p="md"
+        withBorder
+        style={{
+          backgroundColor: isOverUnassign ? 'var(--mantine-color-blue-0)' : 'transparent',
+          borderColor: isOverUnassign ? 'var(--mantine-color-blue-6)' : undefined,
+          borderStyle: 'dashed',
+          textAlign: 'center',
+          transition: 'all 0.2s ease'
+        }}
       >
-        Drop here to unassign
-      </div>
-    </div>
+        <Text size="sm" c={isOverUnassign ? 'blue' : 'dimmed'} fw={500}>
+          Drop here to unassign
+        </Text>
+      </Paper>
+    </Stack>
   );
 }

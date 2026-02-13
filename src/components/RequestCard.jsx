@@ -6,26 +6,28 @@
  */
 
 import { useDraggable } from '@dnd-kit/core';
+import { Paper, Badge, Group, Stack, Text } from '@mantine/core';
+import { IconClock, IconUser } from '@tabler/icons-react';
 
 /**
- * Maps division string to CSS class for badge styling
+ * Maps division string to badge color
  * @param {string} division - Division string (e.g., "U10", "U8")
- * @returns {string} CSS class name for division badge
+ * @returns {string} Mantine color name for badge
  */
-function getDivisionClass(division) {
-  if (!division) return 'division-default';
+function getDivisionColor(division) {
+  if (!division) return 'gray';
 
   // Extract age number from division string
   const match = division.match(/U?(\d+)/i);
-  if (!match) return 'division-default';
+  if (!match) return 'gray';
 
   const age = parseInt(match[1], 10);
 
-  if (age <= 6) return 'division-u6';
-  if (age <= 8) return 'division-u8';
-  if (age <= 10) return 'division-u10';
-  if (age <= 12) return 'division-u12';
-  return 'division-u14';
+  if (age <= 6) return 'pink';
+  if (age <= 8) return 'orange';
+  if (age <= 10) return 'blue';
+  if (age <= 12) return 'green';
+  return 'violet';
 }
 
 /**
@@ -38,15 +40,15 @@ export function RequestCard({ request }) {
     teamName,
     division,
     coachName,
-    preferredDay,
-    preferredTime,
-    secondDay,
-    secondTime,
+    firstPreference,
+    firstStartTime,
+    secondPreference,
+    secondStartTime,
     duration,
     notes
   } = request;
 
-  const divisionClass = getDivisionClass(division);
+  const divisionColor = getDivisionColor(division);
 
   // Truncate notes to 50 characters with ellipsis
   const truncatedNotes = notes && notes.length > 50
@@ -69,46 +71,64 @@ export function RequestCard({ request }) {
   };
 
   return (
-    <div
+    <Paper
       ref={setNodeRef}
       style={style}
       {...listeners}
       {...attributes}
-      className="request-card"
+      shadow="sm"
+      p="sm"
+      withBorder
+      mb="xs"
     >
-      <div className="request-card-header">
-        <span className="request-team-name">{teamName}</span>
-        <span className={`division-badge ${divisionClass}`}>
-          {division}
-        </span>
-      </div>
+      <Stack gap="xs">
+        {/* Header with team name and division */}
+        <Group justify="space-between" align="flex-start">
+          <Text fw={600} size="sm" style={{ flex: 1 }}>
+            {teamName}
+          </Text>
+          <Badge color={divisionColor} size="sm">
+            {division}
+          </Badge>
+        </Group>
 
-      <div className="request-coach">
-        {coachName}
-      </div>
+        {/* Coach name */}
+        <Group gap="xs">
+          <IconUser size={14} style={{ opacity: 0.6 }} />
+          <Text size="xs" c="dimmed">
+            {coachName}
+          </Text>
+        </Group>
 
-      <div className="request-preferences">
-        <div>
-          <span className="pref-label">1st: </span>
-          {preferredDay} {preferredTime}
-        </div>
-        {secondDay && (
-          <div>
-            <span className="pref-label">2nd: </span>
-            {secondDay} {secondTime}
-          </div>
+        {/* Preferences */}
+        <Stack gap={4}>
+          <Text size="xs" c="dimmed">
+            <Text span fw={500}>1st:</Text> {firstPreference}
+            {firstStartTime && ` • ${firstStartTime}`}
+          </Text>
+          {secondPreference && (
+            <Text size="xs" c="dimmed">
+              <Text span fw={500}>2nd:</Text> {secondPreference}
+              {secondStartTime && ` • ${secondStartTime}`}
+            </Text>
+          )}
+        </Stack>
+
+        {/* Duration */}
+        <Group gap="xs">
+          <IconClock size={14} style={{ opacity: 0.6 }} />
+          <Text size="xs" c="dimmed">
+            {duration || 60} min
+          </Text>
+        </Group>
+
+        {/* Notes */}
+        {truncatedNotes && (
+          <Text size="xs" c="dimmed" fs="italic">
+            {truncatedNotes}
+          </Text>
         )}
-      </div>
-
-      <div className="request-duration">
-        {duration} min
-      </div>
-
-      {truncatedNotes && (
-        <div className="request-notes">
-          {truncatedNotes}
-        </div>
-      )}
-    </div>
+      </Stack>
+    </Paper>
   );
 }

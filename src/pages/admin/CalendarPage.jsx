@@ -83,20 +83,26 @@ export function CalendarPage({ state, actions, hasConflicts, performSave, canUnd
     const endMin = h * 60 + m + duration;
     const endTime = `${Math.floor(endMin / 60)}:${(endMin % 60).toString().padStart(2, '0')}`;
 
+    // Build hypothetical assignment object
+    const hypothetical = {
+      fieldId: dropTarget.fieldId,
+      date: dropTarget.date,
+      startTime: dropTarget.time,
+      endTime: endTime,
+      division: division
+    };
+
     // Validate drop using synchronous mutation pattern
-    const isValid = validateDrop(
-      dropTarget.date,
-      dropTarget.fieldId,
-      dropTarget.time,
-      endTime,
-      division,
+    const validationResult = validateDrop(
+      hypothetical,
       state.assignments,
       state.fields,
       draggedItem.type === 'event' ? draggedItem.event.id : null
     );
 
     // Mutate data.current directly (synchronous, no React re-render delay)
-    over.data.current.isValid = isValid;
+    over.data.current.isValid = validationResult.isValid;
+    over.data.current.validationReason = validationResult.reason;
   };
 
   // Handle drag end events
