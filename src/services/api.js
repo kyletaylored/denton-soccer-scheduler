@@ -202,15 +202,41 @@ export async function fetchFields() {
  * Normalize request data from API response
  * Transforms space-separated property names to camelCase
  * Calculates duration from start/end times
+ * Converts times to specified timezone
+ *
+ * @param {object} request - Raw request from API
+ * @param {string} timezone - IANA timezone identifier (e.g., "America/Chicago")
+ * @returns {object} Normalized request object
  */
-function normalizeRequest(request) {
-  // Parse time from ISO string (format: "1899-12-31T01:30:00.000Z")
+function normalizeRequest(request, timezone) {
+  // Parse time from ISO string using specified timezone
   const parseTime = (isoString) => {
     if (!isoString) return null;
-    const date = new Date(isoString);
-    const hours = date.getUTCHours();
-    const minutes = date.getUTCMinutes();
-    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+
+    try {
+      const date = new Date(isoString);
+
+      // Use Intl.DateTimeFormat to convert to target timezone
+      const formatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: timezone,
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      });
+
+      const parts = formatter.formatToParts(date);
+      const hour = parts.find(p => p.type === 'hour').value;
+      const minute = parts.find(p => p.type === 'minute').value;
+
+      return `${hour}:${minute}`;
+    } catch (error) {
+      console.error('Error parsing time in timezone:', error);
+      // Fallback to UTC if timezone parsing fails
+      const date = new Date(isoString);
+      const hours = date.getUTCHours();
+      const minutes = date.getUTCMinutes();
+      return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+    }
   };
 
   // Calculate duration in minutes from start/end times
@@ -249,6 +275,7 @@ function normalizeRequest(request) {
 /**
  * Fetch all practice time requests from Google Sheets.
  *
+ * @param {string} timezone - IANA timezone identifier (e.g., "America/Chicago")
  * @returns {Promise<Array<object>>} Array of practice requests
  *
  * Request structure:
@@ -269,11 +296,11 @@ function normalizeRequest(request) {
  *   status: string
  * }
  */
-export async function fetchRequests() {
+export async function fetchRequests(timezone = 'UTC') {
   try {
     const data = await apiGet('getRequests');
     if (Array.isArray(data)) {
-      return data.map(normalizeRequest);
+      return data.map(req => normalizeRequest(req, timezone));
     }
     return [];
   } catch (error) {

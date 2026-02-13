@@ -3,6 +3,7 @@ import { Container, Stack, Paper, PasswordInput, Button, Title, Alert, LoadingOv
 import { useAuth } from '../hooks/useAuth.js';
 import { useScheduleState } from '../hooks/useScheduleState.js';
 import { useAutoSave } from '../hooks/useAutoSave.js';
+import { useTimezone } from '../contexts/TimezoneContext.jsx';
 import { fetchSchedule, fetchFields, fetchRequests } from '../services/api.js';
 import { AdminLayout } from '../layouts/AdminLayout.jsx';
 import { CalendarPage } from '../pages/admin/CalendarPage.jsx';
@@ -18,6 +19,9 @@ import { SettingsPage } from '../pages/admin/SettingsPage.jsx';
 export default function AdminRoute() {
   // Authentication state
   const { isAuthenticated, isLoading: authLoading, error: authError, login, logout } = useAuth();
+
+  // Timezone state
+  const { timezone } = useTimezone();
 
   // Password input state
   const [password, setPassword] = useState('');
@@ -36,9 +40,16 @@ export default function AdminRoute() {
 
   // Track if we've already loaded data to prevent repeated fetches
   const hasLoadedRef = useRef(false);
+  const lastTimezoneRef = useRef(timezone);
 
   useEffect(() => {
-    // Only fetch once per authentication session
+    // Re-fetch if timezone changes
+    if (isAuthenticated && lastTimezoneRef.current !== timezone) {
+      hasLoadedRef.current = false;
+      lastTimezoneRef.current = timezone;
+    }
+
+    // Only fetch once per authentication session or timezone change
     if (isAuthenticated && !hasLoadedRef.current) {
       hasLoadedRef.current = true;
       actions.startLoading();
@@ -46,7 +57,7 @@ export default function AdminRoute() {
       Promise.all([
         fetchSchedule(),
         fetchFields(),
-        fetchRequests()
+        fetchRequests(timezone)
       ])
         .then(([schedule, fields, requests]) => {
           if (schedule.error) throw new Error(`Schedule: ${schedule.error}`);
@@ -60,7 +71,7 @@ export default function AdminRoute() {
           console.error('Data fetch error:', err);
         });
     }
-  }, [isAuthenticated]);
+  }, [isAuthenticated, timezone, actions]);
 
   // Keyboard shortcuts for undo/redo
   useEffect(() => {
