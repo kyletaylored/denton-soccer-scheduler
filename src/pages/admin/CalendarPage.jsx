@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Stack, Paper, Group, ActionIcon, Text, Title } from '@mantine/core';
+import { Stack, Box, Group } from '@mantine/core';
 import { DndContext, DragOverlay, PointerSensor, KeyboardSensor, useSensor, useSensors, pointerWithin, rectIntersection } from '@dnd-kit/core';
-import { IconArrowBack, IconArrowForward } from '@tabler/icons-react';
 import { useWeekNavigation } from '../../hooks/useWeekNavigation.js';
 import { validateDrop } from '../../utils/validationHelpers.js';
 import { RequestSidebar } from '../../components/RequestSidebar.jsx';
@@ -9,7 +8,6 @@ import { SaveStatusBar } from '../../components/SaveStatusBar.jsx';
 import { ConflictPanel } from '../../components/ConflictPanel.jsx';
 import { CalendarGrid } from '../../components/Calendar/CalendarGrid.jsx';
 import { CalendarHeader } from '../../components/Calendar/CalendarHeader.jsx';
-import { EventDetailsModal } from '../../components/EventDetailsModal.jsx';
 import { DragPreview } from '../../components/DragPreview.jsx';
 
 /**
@@ -151,7 +149,7 @@ export function CalendarPage({ state, actions, hasConflicts, performSave, canUnd
       onDragEnd={handleDragEnd}
     >
       <Stack gap="md">
-        {/* Save status and conflicts */}
+        {/* Combined Save Status and Undo/Redo Toolbar */}
         <SaveStatusBar
           isDirty={state.isDirty}
           isSaving={state.isSaving}
@@ -160,60 +158,43 @@ export function CalendarPage({ state, actions, hasConflicts, performSave, canUnd
           hasConflicts={hasConflicts}
           onRetry={performSave}
           onManualSave={performSave}
+          canUndo={canUndo}
+          canRedo={canRedo}
+          onUndo={actions.undo}
+          onRedo={actions.redo}
         />
 
         <ConflictPanel conflicts={state.conflicts} />
 
-        {/* Undo/Redo Toolbar */}
-        <Paper shadow="xs" p="md" withBorder>
-          <Group>
-            <ActionIcon
-              onClick={actions.undo}
-              disabled={!canUndo}
-              variant="light"
-              title="Undo (Ctrl+Z)"
-            >
-              <IconArrowBack size={18} />
-            </ActionIcon>
-            <ActionIcon
-              onClick={actions.redo}
-              disabled={!canRedo}
-              variant="light"
-              title="Redo (Ctrl+Y)"
-            >
-              <IconArrowForward size={18} />
-            </ActionIcon>
-            <Text size="sm" c="dimmed">
-              {canUndo ? 'Changes can be undone' : 'No changes to undo'}
-            </Text>
-          </Group>
-        </Paper>
-
         {/* Main Layout: Sidebar + Calendar */}
         <Group align="flex-start" gap="md" style={{ flexWrap: 'nowrap' }}>
-          {/* Request Sidebar */}
-          <RequestSidebar requests={unassignedRequests} />
+          {/* Request Sidebar - Fixed width, prevents scroll during drag */}
+          <Box style={{ flexShrink: 0, width: '320px', touchAction: 'none' }}>
+            <RequestSidebar requests={unassignedRequests} totalCount={state.requests.length} />
+          </Box>
 
-          {/* Calendar */}
-          <Stack gap="md" style={{ flex: 1, minWidth: 0 }}>
-            <CalendarHeader
-              weekLabel={weekLabel}
-              isCurrentWeek={isCurrentWeek}
-              onPreviousWeek={goToPreviousWeek}
-              onNextWeek={goToNextWeek}
-              onToday={goToToday}
-              weekDays={weekDays}
-              selectedDay={selectedDay}
-              onSelectDay={setSelectedDay}
-            />
+          {/* Calendar - Scrollable area */}
+          <Box style={{ flex: 1, minWidth: 0, overflow: 'auto' }}>
+            <Stack gap="md">
+              <CalendarHeader
+                weekLabel={weekLabel}
+                isCurrentWeek={isCurrentWeek}
+                onPreviousWeek={goToPreviousWeek}
+                onNextWeek={goToNextWeek}
+                onToday={goToToday}
+                weekDays={weekDays}
+                selectedDay={selectedDay}
+                onSelectDay={setSelectedDay}
+              />
 
-            <CalendarGrid
-              fields={state.fields}
-              assignments={state.assignments}
-              currentDay={selectedDay}
-              onEditEvent={(id) => console.log('Edit event:', id)}
-            />
-          </Stack>
+              <CalendarGrid
+                fields={state.fields}
+                assignments={state.assignments}
+                currentDay={selectedDay}
+                onEditEvent={(id) => console.log('Edit event:', id)}
+              />
+            </Stack>
+          </Box>
         </Group>
       </Stack>
 

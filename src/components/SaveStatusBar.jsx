@@ -1,17 +1,14 @@
 /**
  * SaveStatusBar Component
  *
- * Visual indicator for save status with contextual states using Mantine components:
- * - Saving: blue Badge with Loader
- * - Error: red Badge with warning icon and retry button
- * - Dirty: gray Badge with "Unsaved Changes" and save now button
- * - Saved: green Badge with checkmark and "Last saved {time}"
- * - Blocked: yellow Badge when conflicts exist
- * - Default: hidden (no bar shown)
+ * Combined toolbar with save status and undo/redo controls:
+ * - Save status: Badges for saving, saved, errors, conflicts
+ * - Undo/Redo: Controls with keyboard shortcuts
+ * - Save actions: Manual save and retry buttons
  */
 
-import { Paper, Group, Text, Badge, Button, Loader } from '@mantine/core';
-import { IconDeviceFloppy, IconAlertTriangle, IconCheck } from '@tabler/icons-react';
+import { Paper, Group, Text, Badge, Button, Loader, ActionIcon, Divider } from '@mantine/core';
+import { IconDeviceFloppy, IconAlertTriangle, IconCheck, IconArrowBack, IconArrowForward } from '@tabler/icons-react';
 import { format } from 'date-fns';
 
 /**
@@ -25,6 +22,10 @@ import { format } from 'date-fns';
  * @param {boolean} props.hasConflicts - Scheduling conflicts exist
  * @param {function} props.onRetry - Callback to retry failed save
  * @param {function} props.onManualSave - Callback to trigger immediate save
+ * @param {boolean} props.canUndo - Can undo state
+ * @param {boolean} props.canRedo - Can redo state
+ * @param {function} props.onUndo - Undo callback
+ * @param {function} props.onRedo - Redo callback
  */
 export function SaveStatusBar({
   isDirty,
@@ -34,11 +35,16 @@ export function SaveStatusBar({
   hasConflicts,
   onRetry,
   onManualSave,
+  canUndo,
+  canRedo,
+  onUndo,
+  onRedo,
 }) {
   return (
     <Paper shadow="xs" p="md" withBorder>
-      <Group justify="space-between">
-        <Group>
+      <Group justify="space-between" wrap="nowrap">
+        {/* Left: Save Status */}
+        <Group gap="md" wrap="nowrap">
           {isDirty && !isSaving && !saveError && !hasConflicts && (
             <Badge color="gray" leftSection={<IconDeviceFloppy size={14} />}>
               Unsaved Changes
@@ -67,12 +73,38 @@ export function SaveStatusBar({
 
           {lastSavedAt && (
             <Text size="sm" c="dimmed">
-              Last saved: {format(new Date(lastSavedAt), 'h:mm a')}
+              {format(new Date(lastSavedAt), 'h:mm a')}
             </Text>
           )}
         </Group>
 
-        <Group>
+        {/* Center: Undo/Redo */}
+        <Group gap="xs">
+          <ActionIcon
+            onClick={onUndo}
+            disabled={!canUndo}
+            variant="light"
+            title="Undo (Ctrl+Z)"
+            size="lg"
+          >
+            <IconArrowBack size={18} />
+          </ActionIcon>
+          <ActionIcon
+            onClick={onRedo}
+            disabled={!canRedo}
+            variant="light"
+            title="Redo (Ctrl+Y)"
+            size="lg"
+          >
+            <IconArrowForward size={18} />
+          </ActionIcon>
+          <Text size="sm" c="dimmed">
+            {canUndo ? 'Changes can be undone' : 'No changes'}
+          </Text>
+        </Group>
+
+        {/* Right: Action Buttons */}
+        <Group gap="xs">
           {saveError && (
             <Button onClick={onRetry} size="sm" variant="light" color="red">
               Retry

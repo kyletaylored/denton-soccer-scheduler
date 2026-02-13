@@ -71,20 +71,28 @@ export function CalendarGrid({ fields, assignments, weekDays, currentDay, onEven
 
   // Filter assignments to only those on the current day
   const visibleAssignments = useMemo(() => {
-    if (!assignments || !currentDay) {
+    if (!assignments || !currentDay || !(currentDay instanceof Date) || isNaN(currentDay.getTime())) {
       return [];
     }
 
     const dayStr = currentDay.toISOString().split('T')[0];
 
     return assignments.filter(assignment => {
-      const eventDate = new Date(assignment.date).toISOString().split('T')[0];
-      return eventDate === dayStr;
+      if (!assignment.date) return false;
+      try {
+        const eventDate = new Date(assignment.date);
+        if (isNaN(eventDate.getTime())) return false;
+        return eventDate.toISOString().split('T')[0] === dayStr;
+      } catch {
+        return false;
+      }
     });
   }, [assignments, currentDay]);
 
   // Format current day as ISO date string for TimeSlotCell
-  const currentDayStr = currentDay ? currentDay.toISOString().split('T')[0] : '';
+  const currentDayStr = (currentDay && currentDay instanceof Date && !isNaN(currentDay.getTime()))
+    ? currentDay.toISOString().split('T')[0]
+    : '';
 
   return (
     <div

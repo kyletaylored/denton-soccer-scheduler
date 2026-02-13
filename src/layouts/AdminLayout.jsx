@@ -146,9 +146,9 @@ export function AdminLayout({ children, currentPage, onNavigate, onLogout }) {
               <Box
                 p="sm"
                 style={(theme) => ({
-                  borderTop: `1px solid ${theme.colors.gray[3]}`,
                   backgroundColor: computedColorScheme === 'dark' ? theme.colors.dark[6] : theme.colors.gray[0],
                   borderRadius: theme.radius.md,
+                  marginBlock: "1em",
                 })}
               >
                 <Group>
@@ -165,12 +165,12 @@ export function AdminLayout({ children, currentPage, onNavigate, onLogout }) {
                     e.stopPropagation();
                     onLogout();
                   }}
-                  variant="subtle"
+                  // variant="subtle"
                   color="red"
                   size="sm"
                   fullWidth
                   leftSection={<IconLogout size={16} />}
-                  mt="xs"
+                  mt="sm"
                 >
                   Logout
                 </Button>

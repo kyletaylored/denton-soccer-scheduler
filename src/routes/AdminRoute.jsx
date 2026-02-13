@@ -143,29 +143,7 @@ export default function AdminRoute() {
     );
   }
 
-  // Show loading screen while initial data loads
-  if (isAuthenticated && state.isLoading && !state.loadError) {
-    return (
-      <Container size="xs" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center' }}>
-        <Paper shadow="md" p="xl" radius="md" withBorder style={{ width: '100%' }}>
-          <Stack align="center" gap="lg">
-            <Title order={3}>Loading Scheduler Data...</Title>
-            <LoadingOverlay
-              visible={true}
-              zIndex={1}
-              overlayProps={{ radius: 'sm', blur: 0, bg: 'transparent' }}
-              loaderProps={{ color: 'blue', type: 'bars', size: 'lg' }}
-            />
-            <MantineText c="dimmed" size="sm" ta="center" mt={60}>
-              Fetching schedule, fields, and requests from Google Sheets
-            </MantineText>
-          </Stack>
-        </Paper>
-      </Container>
-    );
-  }
-
-  // Render authenticated admin view with layout
+  // Render authenticated admin view with layout (always show layout)
   return (
     <AdminLayout
       currentPage={currentPage}
@@ -173,13 +151,27 @@ export default function AdminRoute() {
       onLogout={handleLogout}
     >
       <Box pos="relative" style={{ minHeight: 400 }}>
-        {/* Loading overlay for subsequent operations */}
-        <LoadingOverlay
-          visible={state.isLoading}
-          zIndex={1000}
-          overlayProps={{ radius: 'sm', blur: 2 }}
-          loaderProps={{ color: 'blue', type: 'bars' }}
-        />
+        {/* Loading overlay - show during initial load and subsequent operations */}
+        {state.isLoading && (
+          <Box style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            minHeight: 400,
+            gap: '1rem'
+          }}>
+            <LoadingOverlay
+              visible={true}
+              zIndex={1}
+              overlayProps={{ radius: 'sm', blur: 0, bg: 'transparent' }}
+              loaderProps={{ color: 'blue', type: 'bars', size: 'lg' }}
+            />
+            <MantineText c="dimmed" size="sm" ta="center" mt={80}>
+              Loading scheduler data from Google Sheets...
+            </MantineText>
+          </Box>
+        )}
 
         {/* Main content */}
         {!state.isLoading && !state.loadError && (
