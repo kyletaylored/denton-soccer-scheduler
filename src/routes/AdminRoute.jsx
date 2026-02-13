@@ -150,15 +150,21 @@ export default function AdminRoute() {
       onNavigate={setCurrentPage}
       onLogout={handleLogout}
     >
-      <Box pos="relative" style={{ minHeight: 400 }}>
+      <Box pos="relative" style={{ width: '100%', height: '100%', minHeight: '70vh' }}>
         {/* Loading overlay - show during initial load and subsequent operations */}
         {state.isLoading && (
-          <Stack
-            align="center"
-            justify="center"
+          <Box
             style={{
-              minHeight: '60vh',
-              width: '100%'
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              minHeight: '70vh'
             }}
           >
             <LoadingOverlay
@@ -170,7 +176,7 @@ export default function AdminRoute() {
             <MantineText c="dimmed" size="sm" ta="center" style={{ marginTop: '80px' }}>
               Loading scheduler data from Google Sheets...
             </MantineText>
-          </Stack>
+          </Box>
         )}
 
         {/* Main content */}

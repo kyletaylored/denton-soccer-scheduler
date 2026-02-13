@@ -148,16 +148,14 @@ export function CalendarPage({ state, actions, hasConflicts, performSave, canUnd
       onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
     >
-      <Stack gap="md" style={{ width: '100%', maxWidth: '100%' }}>
-        {/* Main Layout: Sidebar + Calendar */}
-        <Group align="flex-start" gap="md" style={{ flexWrap: 'nowrap', width: '100%' }}>
-          {/* Request Sidebar - Fixed width, prevents scroll during drag */}
-          <Box style={{ flexShrink: 0, width: '320px', touchAction: 'none' }}>
-            <RequestSidebar requests={unassignedRequests} totalCount={state.requests.length} />
-          </Box>
+      <Group align="flex-start" gap="md" style={{ flexWrap: 'nowrap', width: '100%', overflow: 'hidden' }}>
+        {/* Request Sidebar - Fixed width, prevents scroll during drag */}
+        <Box style={{ flexShrink: 0, width: '320px', touchAction: 'none' }}>
+          <RequestSidebar requests={unassignedRequests} totalCount={state.requests.length} />
+        </Box>
 
-          {/* Calendar area - Constrained width with horizontal scroll */}
-          <Stack gap="md" style={{ flex: 1, minWidth: 0, maxWidth: 'calc(100vw - 420px)' }}>
+        {/* Calendar area - Flex takes remaining space */}
+        <Stack gap="md" style={{ flex: 1, minWidth: 0, overflow: 'hidden' }}>
             {/* Combined Save Status and Undo/Redo Toolbar - Fixed width */}
             <SaveStatusBar
               isDirty={state.isDirty}
@@ -187,7 +185,7 @@ export function CalendarPage({ state, actions, hasConflicts, performSave, canUnd
             />
 
             {/* Calendar grid with horizontal scroll */}
-            <Box style={{ overflowX: 'auto', overflowY: 'visible' }}>
+            <Box style={{ width: '100%', overflowX: 'auto', overflowY: 'visible' }}>
               <CalendarGrid
                 fields={state.fields}
                 assignments={state.assignments}
@@ -197,7 +195,6 @@ export function CalendarPage({ state, actions, hasConflicts, performSave, canUnd
             </Box>
           </Stack>
         </Group>
-      </Stack>
 
       {/* Drag overlay for ghost preview */}
       <DragOverlay dropAnimation={null}>
