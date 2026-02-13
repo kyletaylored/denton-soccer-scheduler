@@ -1,4 +1,4 @@
-import { AppShell, Burger, Group, Title, ActionIcon, Text, NavLink, Stack, Box, Avatar, useMantineColorScheme, useComputedColorScheme, Button } from '@mantine/core';
+import { AppShell, Burger, Group, Title, ActionIcon, Text, NavLink, Stack, Box, Avatar, useMantineColorScheme, useComputedColorScheme, Button, Tooltip } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import {
   IconCalendar,
@@ -8,7 +8,9 @@ import {
   IconSun,
   IconMoon,
   IconUser,
-  IconLogout
+  IconLogout,
+  IconChevronLeft,
+  IconChevronRight
 } from '@tabler/icons-react';
 
 /**
@@ -37,9 +39,9 @@ export function AdminLayout({ children, currentPage, onNavigate, onLogout }) {
     <AppShell
       header={{ height: 60 }}
       navbar={{
-        width: 300,
+        width: desktopOpened ? 300 : 60,
         breakpoint: 'sm',
-        collapsed: { mobile: !mobileOpened, desktop: !desktopOpened },
+        collapsed: { mobile: !mobileOpened },
       }}
       padding="md"
     >
@@ -48,7 +50,6 @@ export function AdminLayout({ children, currentPage, onNavigate, onLogout }) {
         <Group h="100%" px="md" justify="space-between">
           <Group>
             <Burger opened={mobileOpened} onClick={toggleMobile} hiddenFrom="sm" size="sm" color="white" />
-            <Burger opened={desktopOpened} onClick={toggleDesktop} visibleFrom="sm" size="sm" color="white" />
             <Title order={3} c="white">Denton Soccer Scheduler</Title>
           </Group>
 
@@ -67,21 +68,73 @@ export function AdminLayout({ children, currentPage, onNavigate, onLogout }) {
       </AppShell.Header>
 
       {/* Sidebar */}
-      <AppShell.Navbar p="md">
+      <AppShell.Navbar p={desktopOpened ? "md" : "xs"} onClick={() => !desktopOpened && toggleDesktop()}>
         <AppShell.Section grow>
           <Stack gap="xs">
-            <Text size="xs" fw={700} c="dimmed" tt="uppercase" px="sm" pt="sm">
-              Navigation
-            </Text>
+            {desktopOpened ? (
+              <Group justify="space-between" px="sm" pt="sm">
+                <Text size="xs" fw={700} c="dimmed" tt="uppercase">
+                  Navigation
+                </Text>
+                <ActionIcon
+                  size="sm"
+                  variant="subtle"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleDesktop();
+                  }}
+                  visibleFrom="sm"
+                >
+                  <IconChevronLeft size={16} />
+                </ActionIcon>
+              </Group>
+            ) : (
+              <Group justify="center" pt="sm" visibleFrom="sm">
+                <ActionIcon
+                  size="sm"
+                  variant="subtle"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleDesktop();
+                  }}
+                >
+                  <IconChevronRight size={16} />
+                </ActionIcon>
+              </Group>
+            )}
+
             {navItems.map((item) => (
-              <NavLink
-                key={item.value}
-                active={currentPage === item.value}
-                label={item.label}
-                description={item.description}
-                leftSection={<item.icon size={20} stroke={1.5} />}
-                onClick={() => onNavigate(item.value)}
-              />
+              desktopOpened ? (
+                <NavLink
+                  key={item.value}
+                  active={currentPage === item.value}
+                  label={item.label}
+                  description={item.description}
+                  leftSection={<item.icon size={20} stroke={1.5} />}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onNavigate(item.value);
+                  }}
+                />
+              ) : (
+                <Tooltip
+                  key={item.value}
+                  label={item.label}
+                  position="right"
+                  withArrow
+                  visibleFrom="sm"
+                >
+                  <NavLink
+                    active={currentPage === item.value}
+                    leftSection={<item.icon size={20} stroke={1.5} />}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onNavigate(item.value);
+                    }}
+                    style={{ justifyContent: 'center' }}
+                  />
+                </Tooltip>
+              )
             ))}
           </Stack>
         </AppShell.Section>
@@ -89,35 +142,57 @@ export function AdminLayout({ children, currentPage, onNavigate, onLogout }) {
         {/* User profile section at bottom */}
         <AppShell.Section>
           <Stack gap="xs">
-            <Box
-              p="sm"
-              style={(theme) => ({
-                borderTop: `1px solid ${theme.colors.gray[3]}`,
-                backgroundColor: computedColorScheme === 'dark' ? theme.colors.dark[6] : theme.colors.gray[0],
-                borderRadius: theme.radius.md,
-              })}
-            >
-              <Group>
-                <Avatar color="blue" radius="xl" size="md">
-                  <IconUser size={20} />
-                </Avatar>
-                <Stack gap={0} style={{ flex: 1 }}>
-                  <Text size="sm" fw={500}>Admin User</Text>
-                  <Text size="xs" c="dimmed">Authenticated</Text>
-                </Stack>
-              </Group>
-              <Button
-                onClick={onLogout}
-                variant="subtle"
-                color="red"
-                size="sm"
-                fullWidth
-                leftSection={<IconLogout size={16} />}
-                mt="xs"
+            {desktopOpened ? (
+              <Box
+                p="sm"
+                style={(theme) => ({
+                  borderTop: `1px solid ${theme.colors.gray[3]}`,
+                  backgroundColor: computedColorScheme === 'dark' ? theme.colors.dark[6] : theme.colors.gray[0],
+                  borderRadius: theme.radius.md,
+                })}
               >
-                Logout
-              </Button>
-            </Box>
+                <Group>
+                  <Avatar color="blue" radius="xl" size="md">
+                    <IconUser size={20} />
+                  </Avatar>
+                  <Stack gap={0} style={{ flex: 1 }}>
+                    <Text size="sm" fw={500}>Admin User</Text>
+                    <Text size="xs" c="dimmed">Authenticated</Text>
+                  </Stack>
+                </Group>
+                <Button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onLogout();
+                  }}
+                  variant="subtle"
+                  color="red"
+                  size="sm"
+                  fullWidth
+                  leftSection={<IconLogout size={16} />}
+                  mt="xs"
+                >
+                  Logout
+                </Button>
+              </Box>
+            ) : (
+              <Tooltip label="Admin User" position="right" withArrow visibleFrom="sm">
+                <Box
+                  p="xs"
+                  style={(theme) => ({
+                    borderTop: `1px solid ${theme.colors.gray[3]}`,
+                    backgroundColor: computedColorScheme === 'dark' ? theme.colors.dark[6] : theme.colors.gray[0],
+                    borderRadius: theme.radius.md,
+                    display: 'flex',
+                    justifyContent: 'center',
+                  })}
+                >
+                  <Avatar color="blue" radius="xl" size="md">
+                    <IconUser size={20} />
+                  </Avatar>
+                </Box>
+              </Tooltip>
+            )}
           </Stack>
         </AppShell.Section>
       </AppShell.Navbar>
