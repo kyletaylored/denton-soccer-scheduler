@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Container, Stack, Paper, PasswordInput, Button, Title, Alert, LoadingOverlay, Box } from '@mantine/core';
+import { Container, Stack, Paper, PasswordInput, Button, Title, Alert, LoadingOverlay, Box, Text as MantineText } from '@mantine/core';
 import { useAuth } from '../hooks/useAuth.js';
 import { useScheduleState } from '../hooks/useScheduleState.js';
 import { useAutoSave } from '../hooks/useAutoSave.js';
@@ -156,9 +156,9 @@ export default function AdminRoute() {
               overlayProps={{ radius: 'sm', blur: 0, bg: 'transparent' }}
               loaderProps={{ color: 'blue', type: 'bars', size: 'lg' }}
             />
-            <Text c="dimmed" size="sm" ta="center" mt={60}>
+            <MantineText c="dimmed" size="sm" ta="center" mt={60}>
               Fetching schedule, fields, and requests from Google Sheets
-            </Text>
+            </MantineText>
           </Stack>
         </Paper>
       </Container>
