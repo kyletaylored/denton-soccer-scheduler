@@ -17,7 +17,8 @@ import {
  * Provides navigation between admin pages and dark mode toggle
  */
 export function AdminLayout({ children, currentPage, onNavigate, onLogout }) {
-  const [opened, { toggle }] = useDisclosure();
+  const [mobileOpened, { toggle: toggleMobile }] = useDisclosure();
+  const [desktopOpened, { toggle: toggleDesktop }] = useDisclosure(true);
   const { setColorScheme } = useMantineColorScheme();
   const computedColorScheme = useComputedColorScheme('light', { getInitialValueInEffect: true });
 
@@ -38,7 +39,7 @@ export function AdminLayout({ children, currentPage, onNavigate, onLogout }) {
       navbar={{
         width: 300,
         breakpoint: 'sm',
-        collapsed: { mobile: !opened },
+        collapsed: { mobile: !mobileOpened, desktop: !desktopOpened },
       }}
       padding="md"
     >
@@ -46,7 +47,8 @@ export function AdminLayout({ children, currentPage, onNavigate, onLogout }) {
       <AppShell.Header style={{ backgroundColor: 'var(--mantine-color-blue-9)', borderBottom: 'none' }}>
         <Group h="100%" px="md" justify="space-between">
           <Group>
-            <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" color="white" />
+            <Burger opened={mobileOpened} onClick={toggleMobile} hiddenFrom="sm" size="sm" color="white" />
+            <Burger opened={desktopOpened} onClick={toggleDesktop} visibleFrom="sm" size="sm" color="white" />
             <Title order={3} c="white">Denton Soccer Scheduler</Title>
           </Group>
 
