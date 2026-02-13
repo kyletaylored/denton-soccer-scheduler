@@ -153,24 +153,24 @@ export default function AdminRoute() {
       <Box pos="relative" style={{ minHeight: 400 }}>
         {/* Loading overlay - show during initial load and subsequent operations */}
         {state.isLoading && (
-          <Box style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            minHeight: 400,
-            gap: '1rem'
-          }}>
+          <Stack
+            align="center"
+            justify="center"
+            style={{
+              minHeight: '60vh',
+              width: '100%'
+            }}
+          >
             <LoadingOverlay
               visible={true}
               zIndex={1}
               overlayProps={{ radius: 'sm', blur: 0, bg: 'transparent' }}
               loaderProps={{ color: 'blue', type: 'bars', size: 'lg' }}
             />
-            <MantineText c="dimmed" size="sm" ta="center" mt={80}>
+            <MantineText c="dimmed" size="sm" ta="center" style={{ marginTop: '80px' }}>
               Loading scheduler data from Google Sheets...
             </MantineText>
-          </Box>
+          </Stack>
         )}
 
         {/* Main content */}

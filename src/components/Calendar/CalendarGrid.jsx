@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, Fragment } from 'react';
 import { generateTimeSlots, getEventGridRow, getEventRowSpan, getFieldColumn } from '../../utils/calendarHelpers.js';
 import { formatDayHeader } from '../../utils/dateHelpers.js';
 import { EventCard } from './EventCard.jsx';
@@ -122,7 +122,7 @@ export function CalendarGrid({ fields, assignments, weekDays, currentDay, onEven
         const isHourStart = slot.minute === 0;
 
         return (
-          <div key={`slot-${slotIndex}`}>
+          <Fragment key={`slot-${slotIndex}`}>
             {/* Time label (column 1) */}
             <div
               className="time-label"
@@ -144,7 +144,7 @@ export function CalendarGrid({ fields, assignments, weekDays, currentDay, onEven
                 style={{ gridRow, gridColumn: fieldIndex + 2 }}
               />
             ))}
-          </div>
+          </Fragment>
         );
       })}
 

@@ -148,53 +148,54 @@ export function CalendarPage({ state, actions, hasConflicts, performSave, canUnd
       onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
     >
-      <Stack gap="md">
-        {/* Combined Save Status and Undo/Redo Toolbar */}
-        <SaveStatusBar
-          isDirty={state.isDirty}
-          isSaving={state.isSaving}
-          saveError={state.saveError}
-          lastSavedAt={state.lastSavedAt}
-          hasConflicts={hasConflicts}
-          onRetry={performSave}
-          onManualSave={performSave}
-          canUndo={canUndo}
-          canRedo={canRedo}
-          onUndo={actions.undo}
-          onRedo={actions.redo}
-        />
-
-        <ConflictPanel conflicts={state.conflicts} />
-
+      <Stack gap="md" style={{ width: '100%', maxWidth: '100%' }}>
         {/* Main Layout: Sidebar + Calendar */}
-        <Group align="flex-start" gap="md" style={{ flexWrap: 'nowrap' }}>
+        <Group align="flex-start" gap="md" style={{ flexWrap: 'nowrap', width: '100%' }}>
           {/* Request Sidebar - Fixed width, prevents scroll during drag */}
           <Box style={{ flexShrink: 0, width: '320px', touchAction: 'none' }}>
             <RequestSidebar requests={unassignedRequests} totalCount={state.requests.length} />
           </Box>
 
-          {/* Calendar - Scrollable area */}
-          <Box style={{ flex: 1, minWidth: 0, overflow: 'auto' }}>
-            <Stack gap="md">
-              <CalendarHeader
-                weekLabel={weekLabel}
-                isCurrentWeek={isCurrentWeek}
-                onPreviousWeek={goToPreviousWeek}
-                onNextWeek={goToNextWeek}
-                onToday={goToToday}
-                weekDays={weekDays}
-                selectedDay={selectedDay}
-                onSelectDay={setSelectedDay}
-              />
+          {/* Calendar area - Constrained width with horizontal scroll */}
+          <Stack gap="md" style={{ flex: 1, minWidth: 0, maxWidth: 'calc(100vw - 420px)' }}>
+            {/* Combined Save Status and Undo/Redo Toolbar - Fixed width */}
+            <SaveStatusBar
+              isDirty={state.isDirty}
+              isSaving={state.isSaving}
+              saveError={state.saveError}
+              lastSavedAt={state.lastSavedAt}
+              hasConflicts={hasConflicts}
+              onRetry={performSave}
+              onManualSave={performSave}
+              canUndo={canUndo}
+              canRedo={canRedo}
+              onUndo={actions.undo}
+              onRedo={actions.redo}
+            />
 
+            <ConflictPanel conflicts={state.conflicts} />
+
+            <CalendarHeader
+              weekLabel={weekLabel}
+              isCurrentWeek={isCurrentWeek}
+              onPreviousWeek={goToPreviousWeek}
+              onNextWeek={goToNextWeek}
+              onToday={goToToday}
+              weekDays={weekDays}
+              selectedDay={selectedDay}
+              onSelectDay={setSelectedDay}
+            />
+
+            {/* Calendar grid with horizontal scroll */}
+            <Box style={{ overflowX: 'auto', overflowY: 'visible' }}>
               <CalendarGrid
                 fields={state.fields}
                 assignments={state.assignments}
                 currentDay={selectedDay}
                 onEditEvent={(id) => console.log('Edit event:', id)}
               />
-            </Stack>
-          </Box>
+            </Box>
+          </Stack>
         </Group>
       </Stack>
 
