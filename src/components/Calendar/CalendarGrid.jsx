@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
-import { TIME_SLOTS, getEventGridRow, getEventRowSpan, getFieldColumn } from '../../utils/calendarHelpers.js';
+import { generateTimeSlots, getEventGridRow, getEventRowSpan, getFieldColumn } from '../../utils/calendarHelpers.js';
 import { formatDayHeader } from '../../utils/dateHelpers.js';
 import { EventCard } from './EventCard.jsx';
 import { TimeSlotCell } from './TimeSlotCell.jsx';
+import { useSettings } from '../../contexts/SettingsContext.jsx';
 import '../../styles/calendar.css';
 import '../../styles/colors.css';
 
@@ -54,6 +55,11 @@ function parseEventStartTime(event) {
  * @param {Function} props.onEventClick - Event click handler
  */
 export function CalendarGrid({ fields, assignments, weekDays, currentDay, onEventClick }) {
+  const { timeIncrement } = useSettings();
+
+  // Generate time slots based on settings
+  const timeSlots = useMemo(() => generateTimeSlots(timeIncrement), [timeIncrement]);
+
   // Handle empty fields case
   if (!fields || fields.length === 0) {
     return (
@@ -83,7 +89,10 @@ export function CalendarGrid({ fields, assignments, weekDays, currentDay, onEven
   return (
     <div
       className="calendar-grid"
-      style={{ '--field-count': fields.length }}
+      style={{
+        '--field-count': fields.length,
+        '--slot-count': timeSlots.length,
+      }}
     >
       {/* Corner cell (row 1, col 1) */}
       <div className="corner-cell">Time</div>
@@ -100,7 +109,7 @@ export function CalendarGrid({ fields, assignments, weekDays, currentDay, onEven
       ))}
 
       {/* Time labels and time slot cells */}
-      {TIME_SLOTS.map((slot, slotIndex) => {
+      {timeSlots.map((slot, slotIndex) => {
         const gridRow = slotIndex + 2; // Row 2+ (row 1 is header)
         const isHourStart = slot.minute === 0;
 
@@ -135,8 +144,8 @@ export function CalendarGrid({ fields, assignments, weekDays, currentDay, onEven
       {visibleAssignments.map(assignment => {
         try {
           const startTime = parseEventStartTime(assignment);
-          const gridRow = getEventGridRow(startTime);
-          const rowSpan = getEventRowSpan(assignment.duration);
+          const gridRow = getEventGridRow(startTime, timeIncrement);
+          const rowSpan = getEventRowSpan(assignment.duration, timeIncrement);
           const gridColumn = getFieldColumn(assignment.fieldId, fields);
 
           return (

@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
 import { Stack, Title, Text, Paper, Switch, Group, Select, Badge, Divider } from '@mantine/core';
 import { IconCheck } from '@tabler/icons-react';
 import { useTimezone } from '../../contexts/TimezoneContext.jsx';
+import { useSettings } from '../../contexts/SettingsContext.jsx';
 
 // Common US timezones
 const TIMEZONE_OPTIONS = [
@@ -20,32 +20,26 @@ const TIME_FORMAT_OPTIONS = [
   { value: '24', label: '24-hour (e.g., 15:30)' },
 ];
 
+const TIME_INCREMENT_OPTIONS = [
+  { value: '15', label: '15 minutes' },
+  { value: '30', label: '30 minutes' },
+  { value: '60', label: '60 minutes (1 hour)' },
+];
+
 /**
  * SettingsPage component
  * App configuration and preferences
  */
 export function SettingsPage() {
   const { timezone, setTimezone, timeFormat, setTimeFormat, browserTimezone } = useTimezone();
-
-  // Load settings from localStorage
-  const [autoSaveEnabled, setAutoSaveEnabled] = useState(() => {
-    const saved = localStorage.getItem('schedulerAutoSave');
-    return saved === null ? true : saved === 'true';
-  });
-
-  const [conflictWarningsEnabled, setConflictWarningsEnabled] = useState(() => {
-    const saved = localStorage.getItem('schedulerConflictWarnings');
-    return saved === null ? true : saved === 'true';
-  });
-
-  // Save settings to localStorage
-  useEffect(() => {
-    localStorage.setItem('schedulerAutoSave', autoSaveEnabled.toString());
-  }, [autoSaveEnabled]);
-
-  useEffect(() => {
-    localStorage.setItem('schedulerConflictWarnings', conflictWarningsEnabled.toString());
-  }, [conflictWarningsEnabled]);
+  const {
+    timeIncrement,
+    setTimeIncrement,
+    autoSaveEnabled,
+    setAutoSaveEnabled,
+    conflictWarningsEnabled,
+    setConflictWarningsEnabled,
+  } = useSettings();
 
   return (
     <Stack gap="md">
@@ -85,6 +79,14 @@ export function SettingsPage() {
                 value={timeFormat}
                 onChange={setTimeFormat}
                 data={TIME_FORMAT_OPTIONS}
+              />
+
+              <Select
+                label="Calendar Time Increments"
+                description="Time slot granularity for scheduling"
+                value={timeIncrement.toString()}
+                onChange={setTimeIncrement}
+                data={TIME_INCREMENT_OPTIONS}
               />
 
               <Text size="xs" c="dimmed">

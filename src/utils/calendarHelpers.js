@@ -3,42 +3,57 @@ import { formatTimeSlot } from './dateHelpers.js';
 // Calendar time range constants
 export const CALENDAR_START_HOUR = 15; // 3pm
 export const CALENDAR_END_HOUR = 22;   // 10pm
-export const SLOT_DURATION_MINUTES = 30;
 
 /**
- * Pre-computed array of time slots from 3pm to 9:30pm (14 slots total)
- * Each slot has hour, minute, and formatted label
+ * Generate time slots based on increment setting
+ * @param {number} incrementMinutes - Time increment in minutes (15, 30, or 60)
+ * @returns {Array} Array of time slot objects with hour, minute, and label
  */
-export const TIME_SLOTS = [];
-for (let hour = CALENDAR_START_HOUR; hour < CALENDAR_END_HOUR; hour++) {
-  for (let minute of [0, 30]) {
-    TIME_SLOTS.push({
+export function generateTimeSlots(incrementMinutes = 30) {
+  const slots = [];
+  const startMinutes = CALENDAR_START_HOUR * 60;
+  const endMinutes = CALENDAR_END_HOUR * 60;
+
+  for (let totalMinutes = startMinutes; totalMinutes < endMinutes; totalMinutes += incrementMinutes) {
+    const hour = Math.floor(totalMinutes / 60);
+    const minute = totalMinutes % 60;
+    slots.push({
       hour,
       minute,
       label: formatTimeSlot(hour, minute)
     });
   }
+
+  return slots;
 }
+
+/**
+ * Pre-computed array of time slots with 30-minute increments (default)
+ * Use generateTimeSlots() for dynamic increments
+ */
+export const TIME_SLOTS = generateTimeSlots(30);
 
 /**
  * Get the CSS grid row number for an event based on its start time
  * @param {Date} startTime - Event start time
+ * @param {number} slotDurationMinutes - Time slot duration in minutes
  * @returns {number} Grid row number (1-indexed, row 1 is header)
  */
-export function getEventGridRow(startTime) {
+export function getEventGridRow(startTime, slotDurationMinutes = 30) {
   const startHour = startTime.getHours();
   const startMinute = startTime.getMinutes();
   const minutesFromCalendarStart = (startHour - CALENDAR_START_HOUR) * 60 + startMinute;
-  return Math.floor(minutesFromCalendarStart / SLOT_DURATION_MINUTES) + 2;
+  return Math.floor(minutesFromCalendarStart / slotDurationMinutes) + 2;
 }
 
 /**
  * Get the number of grid rows an event should span
  * @param {number} durationMinutes - Event duration in minutes
+ * @param {number} slotDurationMinutes - Time slot duration in minutes
  * @returns {number} Number of rows to span
  */
-export function getEventRowSpan(durationMinutes) {
-  return Math.ceil(durationMinutes / SLOT_DURATION_MINUTES);
+export function getEventRowSpan(durationMinutes, slotDurationMinutes = 30) {
+  return Math.ceil(durationMinutes / slotDurationMinutes);
 }
 
 /**
