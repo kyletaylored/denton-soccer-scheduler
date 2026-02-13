@@ -41,7 +41,7 @@ export function SaveStatusBar({
   onRedo,
 }) {
   return (
-    <Paper shadow="xs" p="md" withBorder>
+    <Paper data-component="SaveStatusBar" shadow="xs" p="md" withBorder>
       <Group justify="space-between" wrap="nowrap">
         {/* Left: Save Status */}
         <Group gap="md" wrap="nowrap">

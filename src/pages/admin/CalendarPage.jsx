@@ -148,14 +148,14 @@ export function CalendarPage({ state, actions, hasConflicts, performSave, canUnd
       onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
     >
-      <Group align="flex-start" gap="md" style={{ flexWrap: 'nowrap', width: '100%', overflow: 'hidden' }}>
+      <Group data-component="CalendarPage-Root" align="flex-start" gap="md" style={{ flexWrap: 'nowrap', width: '100%', overflow: 'hidden' }}>
         {/* Request Sidebar - Fixed width, prevents scroll during drag */}
-        <Box style={{ flexShrink: 0, width: '320px', touchAction: 'none' }}>
+        <Box data-component="CalendarPage-SidebarContainer" style={{ flexShrink: 0, width: '320px', touchAction: 'none' }}>
           <RequestSidebar requests={unassignedRequests} totalCount={state.requests.length} />
         </Box>
 
         {/* Calendar area - Flex takes remaining space */}
-        <Stack gap="md" style={{ flex: 1, minWidth: 0, overflow: 'hidden' }}>
+        <Stack data-component="CalendarPage-CalendarArea" gap="md" style={{ flex: 1, minWidth: 0, overflow: 'hidden' }}>
             {/* Combined Save Status and Undo/Redo Toolbar - Fixed width */}
             <SaveStatusBar
               isDirty={state.isDirty}
@@ -185,7 +185,7 @@ export function CalendarPage({ state, actions, hasConflicts, performSave, canUnd
             />
 
             {/* Calendar grid with horizontal scroll */}
-            <Box style={{ width: '100%', overflowX: 'auto', overflowY: 'visible' }}>
+            <Box data-component="CalendarPage-GridScrollContainer" style={{ width: '100%', overflowX: 'auto', overflowY: 'visible' }}>
               <CalendarGrid
                 fields={state.fields}
                 assignments={state.assignments}

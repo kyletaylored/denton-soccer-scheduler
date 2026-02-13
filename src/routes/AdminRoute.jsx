@@ -150,10 +150,11 @@ export default function AdminRoute() {
       onNavigate={setCurrentPage}
       onLogout={handleLogout}
     >
-      <Box pos="relative" style={{ width: '100%', height: '100%', minHeight: '70vh' }}>
+      <Box data-component="AdminRoute-MainContainer" pos="relative" style={{ width: '100%', height: '100%', minHeight: '70vh' }}>
         {/* Loading overlay - show during initial load and subsequent operations */}
         {state.isLoading && (
           <Box
+            data-component="AdminRoute-LoadingOverlay"
             style={{
               position: 'absolute',
               top: 0,
@@ -181,7 +182,7 @@ export default function AdminRoute() {
 
         {/* Main content */}
         {!state.isLoading && !state.loadError && (
-          <>
+          <Box data-component="AdminRoute-ContentArea">
             {currentPage === 'calendar' && (
               <CalendarPage
                 state={state}
@@ -201,7 +202,7 @@ export default function AdminRoute() {
             {currentPage === 'settings' && (
               <SettingsPage />
             )}
-          </>
+          </Box>
         )}
 
         {state.loadError && (

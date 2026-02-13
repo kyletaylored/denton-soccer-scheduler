@@ -96,6 +96,7 @@ export function CalendarGrid({ fields, assignments, weekDays, currentDay, onEven
 
   return (
     <div
+      data-component="CalendarGrid"
       className="calendar-grid"
       style={{
         '--field-count': fields.length,

@@ -24,7 +24,7 @@ export function RequestSidebar({ requests, totalCount }) {
   });
 
   return (
-    <Stack gap="md" style={{ height: '100%' }}>
+    <Stack data-component="RequestSidebar" gap="md" style={{ height: '100%' }}>
       {/* Header */}
       <Paper shadow="xs" p="md" withBorder>
         <Group justify="space-between" align="center">
