@@ -195,6 +195,43 @@ function writeSchedule(assignments) {
   }
 }
 
+/**
+ * Adds a short UUID for a new row added by a Google Form submission.
+ * This function must be linked to an 'On form submit' trigger.
+ * @param {GoogleAppsScript.Events.SheetsOnFormSubmit} e The form submit event object.
+ */
+function addUuidToRequest(e) {
+  // SETTINGS
+  const ID_COLUMN_INDEX = 15; // Column O is the 15th column (1-indexed)
+
+  // The event object 'e' provides the range of the newly submitted row.
+  const range = e.range;
+  const sheet = range.getSheet();
+
+  // The form submission range is typically the entire row of new data.
+  // We can get the row number from this range.
+  const newRow = range.getRow();
+
+  // Target the 'ID' column cell (Column O) in the new row
+  const idCell = sheet.getRange(newRow, ID_COLUMN_INDEX);
+
+  // Set the value in the ID cell
+  idCell.setValue(generateShortUuid());
+}
+
+/**
+ * Generates a short UUID.
+ */
+function generateShortUuid() {
+  // Generate a full UUID
+  const fullUuid = Utilities.getUuid();
+
+  // Slice to get the first 8 characters for a shorter ID.
+  const shortUuid = fullUuid.substring(0, 8);
+
+  return shortUuid;
+}
+
 // ============================================================================
 // HTTP HANDLERS
 // ============================================================================

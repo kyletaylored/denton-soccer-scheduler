@@ -148,14 +148,14 @@ export function CalendarPage({ state, actions, hasConflicts, performSave, canUnd
       onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
     >
-      <Group data-component="CalendarPage-Root" align="flex-start" gap="md" style={{ flexWrap: 'nowrap', width: '100%', overflow: 'hidden' }}>
+      <Group data-component="CalendarPage-Root" align="flex-start" gap="md" style={{ flexWrap: 'nowrap', width: '100%' }}>
         {/* Request Sidebar - Fixed width, prevents scroll during drag */}
         <Box data-component="CalendarPage-SidebarContainer" style={{ flexShrink: 0, width: '320px', touchAction: 'none' }}>
           <RequestSidebar requests={unassignedRequests} totalCount={state.requests.length} />
         </Box>
 
-        {/* Calendar area - Flex takes remaining space */}
-        <Stack data-component="CalendarPage-CalendarArea" gap="md" style={{ flex: '1 1 0', minWidth: 0 }}>
+        {/* Calendar area - Flex takes remaining space, allows horizontal scroll */}
+        <Stack data-component="CalendarPage-CalendarArea" gap="md" style={{ flex: '1 1 0', minWidth: 0, maxWidth: '100%' }}>
             {/* Combined Save Status and Undo/Redo Toolbar - Fixed width */}
             <SaveStatusBar
               isDirty={state.isDirty}

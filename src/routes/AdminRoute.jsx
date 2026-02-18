@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Container, Stack, Paper, PasswordInput, Button, Title, Alert, Loader, Box, Center, Text as MantineText } from '@mantine/core';
+import { Container, Stack, Paper, PasswordInput, Button, Title, Alert, Loader, Box, Text as MantineText } from '@mantine/core';
 import { useAuth } from '../hooks/useAuth.js';
 import { useScheduleState } from '../hooks/useScheduleState.js';
 import { useAutoSave } from '../hooks/useAutoSave.js';
@@ -150,17 +150,17 @@ export default function AdminRoute() {
       onNavigate={setCurrentPage}
       onLogout={handleLogout}
     >
-      <Box data-component="AdminRoute-MainContainer">
+      <Box data-component="AdminRoute-MainContainer" style={{ width: '100%', display: 'flex', flexDirection: 'column', minHeight: '80vh' }}>
         {/* Loading overlay - show during initial load and subsequent operations */}
         {state.isLoading && (
-          <Center>
+          <Box style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '80vh' }}>
             <Stack align="center" gap="md">
               <Loader color="blue" type="bars" size="xl" />
               <MantineText c="dimmed" size="md">
                 Loading scheduler data from Google Sheets...
               </MantineText>
             </Stack>
-          </Center>
+          </Box>
         )}
 
         {/* Main content */}

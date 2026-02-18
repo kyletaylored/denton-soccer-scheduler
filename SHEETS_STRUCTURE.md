@@ -7,6 +7,7 @@ This document describes the actual structure of the Google Sheets database for t
 ## Overview
 
 The Google Sheet "Denton Soccer Scheduler DB" serves as the database backend with four tabs:
+
 - **Requests:** Team practice requests (Google Form-powered)
 - **Fields:** Available field resources (28 fields)
 - **Schedule:** Assigned practice times
@@ -19,6 +20,7 @@ The Google Sheet "Denton Soccer Scheduler DB" serves as the database backend wit
 This tab receives submissions from a Google Form with first/second choice preferences for flexible scheduling.
 
 **Columns:**
+
 - `Timestamp` - Auto-populated by Google Form
 - `Team Name` - Name of the team requesting practice time
 - `Age Division` - Division level (U4-U8, U9-U12, U13+, etc.)
@@ -31,9 +33,11 @@ This tab receives submissions from a Google Form with first/second choice prefer
 - `Start Time (second choice)` - Alternative start time
 - `End Time (second choice)` - Alternative end time for second choice
 - `Comments` - Additional notes or special requests
+- `Season` - Current season being scheduled (ie, Spring 2026)
 - `Status` - Processing status (unassigned, assigned, etc.)
 
 **Key Features:**
+
 - First/second choice preferences enable flexible scheduling algorithm
 - Form-driven input ensures consistent data format
 - Email field enables automated notifications
@@ -43,6 +47,7 @@ This tab receives submissions from a Google Form with first/second choice prefer
 Field resources with realistic geographic splits and age-appropriate divisions.
 
 **Columns:**
+
 - `Field ID` - Unique identifier for the field
 - `Field Name` - Human-readable name (includes location hints: North/South, East/West)
 - `Capacity` - Number of teams that can use simultaneously
@@ -50,6 +55,7 @@ Field resources with realistic geographic splits and age-appropriate divisions.
 
 **Sample Data:**
 28 fields with realistic attributes:
+
 - Geographic distribution (North/South, East/West indicators)
 - Capacity variations (1-2 teams per field)
 - Age-appropriate division assignments
@@ -59,6 +65,7 @@ Field resources with realistic geographic splits and age-appropriate divisions.
 Assigned practice times resulting from the scheduling algorithm.
 
 **Columns:**
+
 - `ID` - Unique schedule entry ID
 - `Request ID` - Reference to originating request
 - `Team Name` - Name of the scheduled team
@@ -79,11 +86,13 @@ Assigned practice times resulting from the scheduling algorithm.
 Application configuration and settings.
 
 **Columns:**
+
 - `Key` - Configuration parameter name
 - `Value` - Configuration value
 - `Description` - Explanation of the parameter
 
 **Current Values:**
+
 - `admin_password_hash`: (blank) - SHA-256 hash of admin password
 - `app_version`: 1.0.0 - Current application version
 - `season_name`: Fall 2026 - Current season identifier
@@ -93,17 +102,19 @@ Application configuration and settings.
 ### Apps Script Access
 
 The spreadsheet is accessed via Google Apps Script using:
+
 ```javascript
 const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-const requestsSheet = ss.getSheetByName('Requests');
-const fieldsSheet = ss.getSheetByName('Fields');
-const scheduleSheet = ss.getSheetByName('Schedule');
-const configSheet = ss.getSheetByName('Config');
+const requestsSheet = ss.getSheetByName("Requests");
+const fieldsSheet = ss.getSheetByName("Fields");
+const scheduleSheet = ss.getSheetByName("Schedule");
+const configSheet = ss.getSheetByName("Config");
 ```
 
 ### Environment Configuration
 
 The spreadsheet ID is stored in `.env.local`:
+
 ```
 VITE_SPREADSHEET_ID=1KLLvXhegfPb_JHmiys2881PEl1618vVIKa26RlQ_I7c
 ```

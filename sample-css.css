@@ -1,0 +1,170 @@
+:root {
+  --cell-height: 50px;
+  --time-col-width: 80px;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #f4f7f6;
+  margin: 0;
+  padding: 20px;
+}
+
+.scheduler-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  overflow: hidden;
+}
+
+/* Update the grid container for many fields */
+.grid-wrapper {
+  overflow: auto;
+  max-height: 700px;
+  border: 1px solid #cbd5e1;
+  background: white;
+}
+
+.grid-container {
+  display: grid;
+  /* Use minmax to ensure columns don't squash */
+  grid-template-columns: var(--time-col-width) repeat(28, minmax(120px, 1fr));
+}
+
+/* Ensure headers stay put during scroll */
+.header-cell {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #1e293b;
+}
+
+.time-cell {
+  position: sticky;
+  left: 0;
+  z-index: 20;
+  background: #f8fafc;
+}
+
+.slot {
+  height: var(--cell-height);
+  border-right: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  position: relative;
+  transition: all 0.1s ease;
+  cursor: crosshair;
+}
+
+/* The Ghost/Preview Element */
+.ghost-preview {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  right: 4px;
+  bottom: 2px;
+  background: #3b82f6;
+  color: white;
+  border-radius: 4px;
+  font-size: 11px;
+  padding: 4px;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+  pointer-events: none; /* Allows hover to still hit slots underneath */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.invalid-preview {
+  background: #ef4444 !important;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4) !important;
+}
+
+.slot.highlighted {
+  background-color: #eff6ff;
+}
+
+.dashboard-container {
+  display: flex;
+  gap: 20px;
+  height: 90vh;
+}
+
+.sidebar {
+  width: 300px;
+  overflow-y: auto;
+  background: #f1f5f9;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.request-card {
+  background: white;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: transform 0.1s;
+}
+
+.request-card:hover { border-color: #3b82f6; transform: translateY(-2px); }
+.request-card.active { border: 2px solid #3b82f6; background: #eff6ff; }
+
+.main-content { flex: 1; display: flex; flex-direction: column; }
+
+.day-pager {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.day-btn {
+  padding: 8px 16px;
+  border: none;
+  background: #e2e8f0;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.day-btn.active { background: #1e293b; color: white; }
+
+/* The Locked/Saved Practice Slot */
+.booked-slot {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  right: 4px;
+  bottom: 2px;
+  background: #1e293b; /* Darker for saved state */
+  color: white;
+  border-radius: 4px;
+  font-size: 11px;
+  padding: 4px;
+  z-index: 5;
+  border-left: 4px solid #3b82f6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.booked-slot .team-name { font-weight: bold; white-space: nowrap; text-overflow: ellipsis; }
+.booked-slot .division-tag { font-size: 9px; opacity: 0.8; }
+
+/* Visual indicator for field compatibility */
+.header-cell .field-info {
+  display: block;
+  font-size: 10px;
+  font-weight: normal;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+/* Conflict state */
+.conflict {
+  background: #fecaca !important;
+  border: 1px solid #ef4444;
+}
